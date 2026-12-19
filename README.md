@@ -1,2 +1,0 @@
-# PTE-learning
-Обучение 
