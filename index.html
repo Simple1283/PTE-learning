@@ -2,496 +2,576 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ПТЭ Метрополитена — Обучение и экзамен</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta property="og:title" content="🚇 ПТЭ Метрополитена — Обучение">
+<meta property="og:description" content="Теория, шпаргалки и тест по ПТЭ метро. 112 вопросов, разбор ошибок, статистика.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#007aff">
+<title>ПТЭ Метро</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:#0a0a1a;color:#e0e0e0;min-height:100vh}
-.wrap{max-width:960px;margin:0 auto;padding:16px}
-header{text-align:center;padding:24px 12px 16px}
-header h1{font-size:26px;background:linear-gradient(135deg,#667eea,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-header p{color:#777;font-size:13px;margin-top:6px}
-.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;justify-content:center}
-.tab{padding:12px 22px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);cursor:pointer;font-size:14px;font-weight:600;transition:.2s;color:#aaa}
-.tab:hover{background:rgba(255,255,255,.1)}
-.tab.active{background:linear-gradient(135deg,#667eea,#ec4899);color:#fff;border-color:transparent}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#f0f0f0;color:#000;padding:12px;max-width:600px;margin:0 auto}
+h1{text-align:center;color:#007aff;font-size:20px;margin:15px 0}
+.tabs{display:flex;gap:6px;margin-bottom:15px}
+.tab{flex:1;padding:10px;border-radius:8px;background:#fff;border:1px solid #ddd;text-align:center;font-size:13px;font-weight:600;cursor:pointer}
+.tab.active{background:#007aff;color:#fff;border-color:#007aff}
 .view{display:none}
-.view.active{display:block;animation:fade .4s}
-@keyframes fade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
-.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:22px;margin-bottom:18px}
-.card h2{font-size:19px;color:#fff;margin-bottom:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.ptag{font-size:11px;background:rgba(236,72,153,.2);color:#f9a8d4;border:1px solid rgba(236,72,153,.3);padding:3px 10px;border-radius:20px;font-weight:600}
-.card h3{font-size:15px;color:#a5b4fc;margin:16px 0 8px}
-.card p,.card li{font-size:14px;line-height:1.7;color:#c8c8d8}
-.card ul{padding-left:20px;margin:8px 0}
-.fig{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px;margin:14px 0;display:flex;justify-content:center;overflow-x:auto}
-.note{background:rgba(251,191,36,.08);border-left:3px solid #fbbf24;border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0;font-size:13px;color:#fde68a}
-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
-th,td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}
-th{color:#a5b4fc;font-weight:600;background:rgba(255,255,255,.03)}
-.mini{margin-top:14px;border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
-.mini-q{font-weight:600;color:#fff;margin-bottom:10px;font-size:14px}
-.mini-ans{display:flex;flex-direction:column;gap:8px}
-.mbtn{padding:10px 14px;border:1px solid rgba(255,255,255,.15);border-radius:10px;background:rgba(255,255,255,.03);cursor:pointer;text-align:left;font-size:13px;color:#ddd;transition:.2s}
-.mbtn:hover:not(:disabled){border-color:#667eea}
-.mbtn.ok{border-color:#10b981;background:rgba(16,185,129,.15);color:#6ee7b7}
-.mbtn.no{border-color:#ef4444;background:rgba(239,68,68,.15);color:#fca5a5}
-.mexp{margin-top:8px;font-size:12px;color:#fcd34d;display:none}
-.mexp.show{display:block}
-/* cheat */
-.cheat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-.cheat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px}
-.cheat h3{font-size:15px;color:#fff;margin-bottom:10px;display:flex;gap:8px;align-items:center}
-.cheat .big{font-size:22px;font-weight:800;color:#ec4899;margin:6px 0;letter-spacing:.5px}
-.cheat p{font-size:13px;color:#bbb;line-height:1.6}
-.cheat .row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px}
-.cheat .row span:first-child{color:#a5b4fc}
-/* exam */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-.stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;text-align:center}
-.stat .v{font-size:24px;font-weight:800;background:linear-gradient(135deg,#667eea,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.stat .l{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:1px;margin-top:4px}
-.pbar{height:8px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden;margin-bottom:18px}
-.pfill{height:100%;background:linear-gradient(90deg,#667eea,#ec4899);transition:width .4s;border-radius:10px}
-.qmeta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.qb{padding:5px 12px;border-radius:18px;font-size:12px;font-weight:600}
-.qb.pt{background:rgba(102,126,234,.2);color:#a5b4fc;border:1px solid rgba(102,126,234,.3)}
-.qb.cat{background:rgba(236,72,153,.2);color:#f9a8d4;border:1px solid rgba(236,72,153,.3)}
-.qtext{font-size:18px;font-weight:600;color:#fff;line-height:1.5;margin-bottom:16px}
-.ans{display:flex;flex-direction:column;gap:10px}
-.abtn{padding:14px 16px;border:2px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.03);cursor:pointer;text-align:left;font-size:15px;color:#ddd;display:flex;align-items:center;gap:12px;transition:.2s}
-.abtn:hover:not(:disabled){border-color:#667eea;transform:translateX(6px)}
-.abtn .lt{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
-.abtn.ok{border-color:#10b981;background:rgba(16,185,129,.15);color:#6ee7b7}
-.abtn.ok .lt{background:#10b981;color:#fff}
-.abtn.no{border-color:#ef4444;background:rgba(239,68,68,.15);color:#fca5a5}
-.abtn.no .lt{background:#ef4444;color:#fff}
-.abtn:disabled{cursor:default}
-.exp{margin-top:14px;padding:14px;background:rgba(251,191,36,.08);border-left:3px solid #fbbf24;border-radius:0 10px 10px 0;display:none;font-size:13px;line-height:1.6;color:#d0d0d0}
+.view.active{display:block}
+.card{background:#fff;border-radius:10px;padding:15px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card h2{font-size:16px;color:#007aff;margin-bottom:10px}
+.card h3{font-size:14px;color:#333;margin:12px 0 6px}
+.card p,.card li{font-size:13px;line-height:1.5;color:#333}
+.card ul{padding-left:18px;margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12px}
+th,td{padding:6px;border-bottom:1px solid #eee;text-align:left}
+th{background:#f5f5f5;font-weight:600}
+.note{background:#fff9c4;border-left:3px solid #ffc107;padding:8px;border-radius:0 6px 6px 0;margin:8px 0;font-size:12px}
+.def{background:#e3f2fd;border-left:3px solid #007aff;padding:10px;border-radius:0 6px 6px 0;margin:8px 0;font-size:13px}
+.def b{color:#007aff}
+.cheat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cheat{background:#fff;border-radius:8px;padding:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.cheat h3{font-size:12px;margin-bottom:4px;color:#333}
+.cheat .big{font-size:16px;font-weight:800;color:#e91e63;margin:4px 0}
+.cheat p{font-size:11px;color:#666}
+.qcard{background:#fff;border-radius:10px;padding:15px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.qmeta{display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap}
+.qb{padding:3px 8px;border-radius:10px;font-size:10px;font-weight:600}
+.qb.pt{background:#e3f2fd;color:#1976d2}
+.qb.cat{background:#fce4ec;color:#c2185b}
+.qtext{font-size:14px;font-weight:600;margin-bottom:10px}
+.abtn{display:block;width:100%;padding:10px;margin-bottom:6px;border:1px solid #ddd;border-radius:6px;background:#fff;text-align:left;font-size:13px;cursor:pointer}
+.abtn:active{background:#f0f0f0}
+.abtn.ok{border-color:#4caf50;background:#e8f5e9;color:#2e7d32;font-weight:600}
+.abtn.no{border-color:#f44336;background:#ffebee;color:#c62828}
+.exp{margin-top:8px;padding:8px;background:#fff9c4;border-radius:6px;font-size:12px;display:none}
 .exp.show{display:block}
-.exp b{color:#fcd34d}
-.nbtn{margin-top:16px;padding:12px 28px;background:linear-gradient(135deg,#667eea,#ec4899);color:#fff;border:none;border-radius:12px;cursor:pointer;font-size:15px;font-weight:600;display:none}
+.nbtn{padding:10px 20px;background:#007aff;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;margin-top:10px;cursor:pointer;display:none}
 .nbtn.show{display:inline-block}
-.nbtn:hover{transform:scale(1.04)}
-.start{text-align:center;padding:50px 20px}
-.start h2{font-size:24px;color:#fff;margin-bottom:12px}
-.start p{color:#888;margin-bottom:24px;line-height:1.6}
-.bigbtn{padding:16px 44px;background:linear-gradient(135deg,#667eea,#ec4899);color:#fff;border:none;border-radius:14px;cursor:pointer;font-size:17px;font-weight:700}
-.bigbtn:hover{transform:scale(1.05)}
-.res{text-align:center}
-.res .circ{width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,#667eea,#ec4899);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:20px auto;color:#fff}
-.res .circ .n{font-size:42px;font-weight:800}
-.res .circ .p{font-size:16px;opacity:.8}
-.res h2{font-size:22px;color:#fff;margin-bottom:8px}
-.res .msg{color:#aaa;margin-bottom:20px}
-.bstat{display:flex;align-items:center;gap:12px;padding:12px;background:rgba(255,255,255,.04);border-radius:12px;margin-bottom:8px;text-align:left}
-.bstat .bi{font-size:22px;width:36px;text-align:center}
-.bstat .bn{flex:1;font-size:13px}
-.bstat .bb{height:6px;background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden;margin-top:5px}
-.bstat .bf{height:100%;border-radius:10px}
-.bstat .bs{font-weight:700;min-width:50px;text-align:right}
-.mist{background:rgba(239,68,68,.08);border-left:3px solid #ef4444;border-radius:0 10px 10px 0;padding:12px;margin-bottom:8px;text-align:left;font-size:13px}
-.mist .mq{color:#fff;font-weight:600;margin-bottom:4px}
-.mist .ma{color:#fca5a5;margin-bottom:2px}
-.mist .mc{color:#6ee7b7}
-@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.qtext{font-size:16px}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.stat{background:#fff;border-radius:8px;padding:8px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.stat .v{font-size:18px;font-weight:800;color:#007aff}
+.stat .l{font-size:9px;color:#999}
+.pbar{height:4px;background:#e0e0e0;border-radius:4px;overflow:hidden;margin-bottom:12px}
+.pfill{height:100%;background:#007aff;transition:width .3s}
+.bigbtn{padding:12px 24px;background:#007aff;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer}
+.start{text-align:center;padding:30px 15px;background:#fff;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.start h2{font-size:18px;margin-bottom:10px}
+.start p{color:#666;margin-bottom:15px;font-size:13px}
+.res{text-align:center;background:#fff;border-radius:10px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.circ{width:100px;height:100px;border-radius:50%;background:#007aff;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:15px auto;color:#fff}
+.circ .n{font-size:28px;font-weight:800}
+.circ .p{font-size:12px}
+.bstat{display:flex;align-items:center;gap:8px;padding:8px;background:#fff;border-radius:8px;margin-bottom:6px;box-shadow:0 1px 3px rgba(0,0,0,.08);text-align:left}
+.bstat .bn{flex:1;font-size:12px}
+.bstat .bb{height:4px;background:#e0e0e0;border-radius:4px;overflow:hidden;margin-top:4px}
+.bstat .bf{height:100%;border-radius:4px}
+.bstat .bs{font-weight:700;font-size:12px;min-width:40px;text-align:right}
+.mist{background:#ffebee;border-left:3px solid #f44336;border-radius:0 6px 6px 0;padding:8px;margin-bottom:6px;text-align:left;font-size:12px}
+.mist .mq{color:#1c1c1e;font-weight:600;margin-bottom:3px}
+.mist .ma{color:#c62828;margin-bottom:2px}
+.mist .mc{color:#2e7d32}
+h2.title{font-size:17px;color:#007aff;margin:15px 0 10px}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-<h1>🚇 ПТЭ Метрополитена г. Москвы</h1>
-<p>ПП-468/20 от 28.04.2020 · Обучение · Шпаргалки · Экзамен</p>
-</header>
+<h1>🚇 ПТЭ Метрополитена</h1>
 <div class="tabs">
-<div class="tab active" onclick="go('theory',this)">📚 Теория</div>
-<div class="tab" onclick="go('cheat',this)">📝 Шпаргалки</div>
-<div class="tab" onclick="go('exam',this)">🎓 Экзамен</div>
+<div class="tab active" id="tab1" onclick="showView(1)">📚 Теория</div>
+<div class="tab" id="tab2" onclick="showView(2)">📝 Шпаргалки</div>
+<div class="tab" id="tab3" onclick="showView(3)">🎓 Тест</div>
 </div>
 
-<div id="theory" class="view active"></div>
-<div id="cheat" class="view"></div>
-<div id="exam" class="view"></div>
+<div id="view1" class="view active">
+
+<div class="card"><h2>📖 Определение сигнала</h2>
+<div class="def"><b>Сигнал</b> — условный видимый или звуковой знак, при помощи которого подается определенный приказ.</div>
+<p>Сигналы бывают <b>видимые</b> (цвет, форма, положение, число показаний, цифры, буквы) и <b>звуковые</b> (гудки, свистки, сирены, рожки).</p>
+</div>
+
+<div class="card"><h2>П. 3.3 Уклоны станций и путей</h2>
+<table>
+<tr><th>Объект</th><th>Уклон</th></tr>
+<tr><td>Станции тоннельных и закрытых наземных участков строящихся линий</td><td>односкатный продольный <b>0,003</b></td></tr>
+<tr><td>То же, для трудных условий (допускается)</td><td>до <b>0,005</b></td></tr>
+<tr><td>В обоснованных случаях (при обеспечении отвода воды)</td><td>горизонтальная площадка</td></tr>
+<tr><td>Пути для оборота и отстоя (подъем в сторону пассажирской платформы)</td><td><b>0,003</b></td></tr>
+<tr><td>То же, на станциях построенных до 1980 г.</td><td>может быть с подъемом в сторону тупиковых упоров</td></tr>
+<tr><td>Парковые пути</td><td>горизонтальная площадка или уклон не более <b>0,0015</b></td></tr>
+</table>
+<div class="note">Логика: уклон нужен для отвода воды. Станции — 0,003, парковые — почти горизонт (0,0015).</div>
+</div>
+
+<div class="card"><h2>П. 5.1 Путевое развитие станций</h2>
+<p>Путевое развитие и техническое оснащение станций должны обеспечивать:</p>
+<ul>
+<li>заданную пропускную способность линий</li>
+<li>безопасность движения поездов</li>
+<li>безопасность производства маневров</li>
+</ul>
+<h3>Полезная длина пути оборота</h3>
+<p>От светофора, ограждающего выход с пути, до изолирующего стыка у призмы тупикового упора — должна превышать расчетную длину поезда на перспективное развитие не менее чем на <b>40 м</b>.</p>
+</div>
+
+<div class="card"><h2>П. 5.3 Платформы</h2>
+<h3>Длина платформы (запас к расчетной длине поезда)</h3>
+<table>
+<tr><th>Тип станции</th><th>Запас</th></tr>
+<tr><td>Тоннельная или закрытый наземный участок</td><td>не менее <b>6 м</b></td></tr>
+<tr><td>Открытые наземные и приравненные (до 300 м от открытого)</td><td>не менее <b>10 м</b></td></tr>
+<tr><td>Станции по проектам до 1981 г. (до реконструкции)</td><td>не менее <b>4 м</b></td></tr>
+</table>
+<h3>Высота платформы</h3>
+<p>От уровня головок рельсов — <b>1100 мм</b>.</p>
+<h3>Наблюдение за посадкой</h3>
+<p>На платформе могут устанавливаться станционные <b>зеркала или мониторы</b> для наблюдения за высадкой/посадкой и проследованием поезда.</p>
+</div>
+
+<div class="card"><h2>П. 90 Осмотры и габариты</h2>
+<h3>Сроки</h3>
+<table>
+<tr><th>Объект</th><th>Период</th></tr>
+<tr><td>Сооружения станции</td><td><b>1 раз в месяц</b></td></tr>
+<tr><td>Узлы подвесных устройств</td><td><b>1 раз в квартал</b></td></tr>
+<tr><td>План/профиль пути (путеизмеритель)</td><td><b>1 раз в месяц</b></td></tr>
+<tr><td>Габариты оборудования (габвагон)</td><td><b>1 раз в год</b></td></tr>
+</table>
+<h3>Три габарита</h3>
+<ul>
+<li><b>Состав</b> — поезд помещается внутрь</li>
+<li><b>Оборудование</b> — не лезет к поезду (кроме частей для взаимодействия)</li>
+<li><b>Строения</b> — не лезут к оборудованию (кроме упоров затворов)</li>
+</ul>
+</div>
+
+<div class="card"><h2>П. 91 Тоннель, колея, рельсы</h2>
+<h3>Обделка</h3>
+<p>Материалы: прочность, долговечность, пожарная безопасность, химстойкость, без токсичных выделений.</p>
+<p><b>Нивелирование:</b> до 5 лет — 1/год; 5-10 — 1/3года; >10 — 1/5лет.</p>
+<h3>Ширина колеи</h3>
+<p>Номинал: <b>1520 мм</b>. Запрет: &lt;1512 и &gt;1548 мм.</p>
+<table>
+<tr><th>Радиус</th><th>Ширина</th></tr>
+<tr><td>>600 до 1200 м</td><td>1524 мм</td></tr>
+<tr><td>>400 до 600 м</td><td>1530 мм</td></tr>
+<tr><td>>125 до 400 м</td><td>1535 мм</td></tr>
+<tr><td>>100 до 125 м</td><td>1540 мм</td></tr>
+<tr><td>&lt;100 м</td><td>1544 мм</td></tr>
+</table>
+<p>Отклонения: сужение <b>-4 мм</b>, уширение <b>+8 мм</b>, парковые <b>+10 мм</b>.</p>
+<h3>Рельсы</h3>
+<ul>
+<li>Разница высот на прямых: <b>6 мм</b></li>
+<li>Возвышение наружной на кривых: <b>120 мм</b></li>
+<li>Отклонение уровня на кривых: <b>4 мм</b></li>
+<li>Отступ от конструкций: <b>30 мм</b></li>
+<li>Деповские пути: электрически изолированы</li>
+</ul>
+</div>
+
+<div class="card"><h2>П. 92 Стрелки</h2>
+<table>
+<tr><th>Где</th><th>Марка</th></tr>
+<tr><td>Все, кроме парковых</td><td><b>1/9</b></td></tr>
+<tr><td>Парковые</td><td><b>1/5</b></td></tr>
+<tr><td>Кроме главных</td><td><b>1/6</b></td></tr>
+<tr><td>Глухие пересечения</td><td><b>2/9</b></td></tr>
+</table>
+</div>
+
+<div class="card"><h2>П. 105-108 Сигналы</h2>
+<h3>Приборы (п.105)</h3>
+<p>Светофоры, АЛС-АРС, щиты, фонари, диски, флаги, знаки.</p>
+<h3>Виды сигналов (п.106)</h3>
+<ul>
+<li><b>Ночные</b> — тоннели, тёмное время</li>
+<li><b>Круглосуточные</b> — светофоры, АЛС, щиты со светоотражателями</li>
+<li><b>Дневные</b> — светлое время на наземных</li>
+</ul>
+<h3>Правило 200 м (п.107)</h3>
+<p>Ночные днём при тумане/метели, если видимость &lt; <b>200 м</b>.</p>
+</div>
+
+<div class="card"><h2>П. 109-113 Светофоры</h2>
+<table>
+<tr><th>Тип</th><th>Где</th></tr>
+<tr><td>Входной</td><td>Перед станцией</td></tr>
+<tr><td>Выходной</td><td>На станции</td></tr>
+<tr><td>Проходной</td><td>На перегоне</td></tr>
+<tr><td>Маневровый</td><td>Для манёвров</td></tr>
+<tr><td>Повторительный</td><td>1 полоса</td></tr>
+<tr><td>Резервный</td><td>2 полосы</td></tr>
+<tr><td>Предупредительный</td><td>3 полосы</td></tr>
+</table>
+<p>Обозначения: АВ — цифры, ПА — буквы. Ограждение: «М» (правильное), «МК» (неправильное). «Г» — габаритные. «Н/Ч» — нечёт/чёт.</p>
+</div>
+
+<div class="card"><h2>П. 122-124 Опасность</h2>
+<ul>
+<li><b>«ОП»</b> — постоянно красный «Стой!»</li>
+<li><b>«ДОП»</b> — красный мигающий (по главному — выключен)</li>
+<li>Недействующие — <b>2 планки</b></li>
+</ul>
+</div>
+
+<div class="card"><h2>П. 125-127 АЛС-АРС</h2>
+<h3>Показания</h3>
+<ul>
+<li>Цифра — едь не выше</li>
+<li>«0» — Стой!</li>
+<li>«ОЧ» — Стой! + причина</li>
+<li>Чередование «0» и «ОЧ» — Стой!</li>
+</ul>
+<h3>Автоблокировка</h3>
+<table>
+<tr><th>Сигнал</th><th>Значение</th></tr>
+<tr><td>🟢 Зелёный</td><td>Уст. скорость</td></tr>
+<tr><td>🟡 Жёлтый</td><td>Готовность, след. закрыт</td></tr>
+<tr><td>🟡🟢 Ж+З</td><td>≤60 (назем ≤25)</td></tr>
+<tr><td>🟡🟡 Два ж</td><td>≤35, след. закрыт</td></tr>
+<tr><td>🟡🟡⚡ Верх миг</td><td>≤35, след. открыт</td></tr>
+<tr><td>🟡⚡ Жёлтый миг</td><td>Парковые, след. открыт</td></tr>
+<tr><td>🔴🟡 Кр+Ж</td><td>Стой!</td></tr>
+<tr><td>🔴 Красный</td><td>Стой!</td></tr>
+</table>
+<p>АЛС &gt; светофора → по светофору. Без АЛС → по АВ.</p>
+</div>
+
+<div class="card"><h2>П. 128-130 Синий и пригласительный</h2>
+<h3>Синий (п.128)</h3>
+<ul>
+<li>Исправный АЛС → по АЛС</li>
+<li>«0/ОЧ» → после остановки ≤20</li>
+<li>Сломанный АЛС → Стой, включи АВ</li>
+</ul>
+<h3>Пригласительный (п.129)</h3>
+<p>Лунно-белый мигающий, ≤20 после остановки. Тоннель — фонарь «20 км». Не открывается: неправильный главный + стрелки без контроля.</p>
+</div>
+
+<div class="card"><h2>П. 135-137 Двери</h2>
+<ul>
+<li><b>Красный + сирена</b> = Открыть</li>
+<li><b>Зелёный</b> = Закрыть</li>
+<li>Неисправность: <b>2 длинных + 2 коротких</b></li>
+</ul>
+</div>
+
+<div class="card"><h2>П. 188 Оповестительный</h2>
+<p>Один длинный: станция без остановки, люди у края/в тоннеле, фонарь группы, туман/дым (повторяется).</p>
+</div>
+
+<div class="card"><h2>П. 190-195 Тревоги</h2>
+<table>
+<tr><th>Тревога</th><th>Формула</th></tr>
+<tr><td>Общая</td><td>1Д + 3К</td></tr>
+<tr><td>Пожарная</td><td>1Д + 2К</td></tr>
+<tr><td>Воздушная</td><td>Сирена ≥2 мин</td></tr>
+<tr><td>Рад/Хим</td><td>1Д + 1К (≥2 мин)</td></tr>
+</table>
+<p>Отбой — только голосом.</p>
+</div>
+
+<div class="card"><h2>П. 200-201 Аварийный</h2>
+<p>Мигание света <b>1 минуту</b> → связаться с диспетчером.</p>
+</div>
+
+</div>
+
+<div id="view2" class="view">
+<div class="card"><h2>📝 Шпаргалки</h2><p>Пропиши от руки — моторная память закрепляет лучше чтения.</p></div>
+<div class="cheat-grid">
+<div class="cheat"><h3>Определение сигнала</h3><div class="big">ЗНАК = ПРИКАЗ</div><p>Условный видимый или звуковой знак, при помощи которого подается приказ</p></div>
+<div class="cheat"><h3>Уклоны станций (3.3)</h3><div class="big">0,003</div><p>Станции и оборот/отстой = 0,003. Трудные = 0,005. Парковые = 0,0015</p></div>
+<div class="cheat"><h3>Полезная длина (5.1)</h3><div class="big">+40 м</div><p>Путь оборота должен превышать поезд на 40 м (до изолирующего стыка у призмы)</p></div>
+<div class="cheat"><h3>Запас платформы (5.3)</h3><div class="big">6 / 10 / 4</div><p>Тоннель=6м · Наземный=10м · До 1981=4м. Высота = 1100 мм</p></div>
+<div class="cheat"><h3>Осмотры (п.90)</h3><div class="big">М·К·М·Г</div><p>Станция=Мес · Подвесы=Квартал · Путь=Мес · Габ=Год</p></div>
+<div class="cheat"><h3>Нивелирование (п.91)</h3><div class="big">1·3·5</div><p>до5→1/год · 5-10→1/3г · >10→1/5л</p></div>
+<div class="cheat"><h3>Колея (п.91)</h3><div class="big">1524-30-35-40-44</div><p>R>600→24 · >400→30 · >125→35 · >100→40 · <100→44</p></div>
+<div class="cheat"><h3>Отклонения колеи</h3><div class="big">-4/+8/+10</div><p>суж -4 · ушир +8 · парк +10</p></div>
+<div class="cheat"><h3>Рельсы (п.91)</h3><div class="big">6-120-4-30</div><p>6мм разн. · 120мм возвыш. · 4мм уровень · 30мм отступ</p></div>
+<div class="cheat"><h3>Стрелки (п.92)</h3><div class="big">9/5/6/2-9</div><p>все→1/9 · парк→1/5 · не глав→1/6 · глух→2/9</p></div>
+<div class="cheat"><h3>Таблички</h3><div class="big">1-2-3</div><p>1=Повт · 2=Рез · 3=Пред</p></div>
+<div class="cheat"><h3>Скорости АВ</h3><div class="big">60-35-35-20</div><p>ж+з=60(назем 25) · 2ж=35 · пригл=20</p></div>
+<div class="cheat"><h3>Синий (п.128)</h3><div class="big">20 / СТОЙ</div><p>испр+0/ОЧ→20 · слом→СТОЙ, включи АВ</p></div>
+<div class="cheat"><h3>Звуки тревог</h3><div class="big">—··· / —·· / —·</div><p>Общ 1Д+3К · Пож 1Д+2К · Рад 1Д+1К · Двери 2Д+2К</p></div>
+<div class="cheat"><h3>Двери (п.135)</h3><div class="big">КРАС=ОТКР</div><p>Крас+сир=открыть · Зел=закрыть (перевёрнутая логика!)</p></div>
+<div class="cheat"><h3>Виды сигналов</h3><div class="big">Н·К·Д</div><p>Ночь · Круг · День. Туман → ночные при &lt;200м</p></div>
+<div class="cheat"><h3>Материалы обделки</h3><div class="big">П-Д-П-Х-Т</div><p>Прочность · Долговечность · Пожарная · Химстойкость · Токсичность(нет)</p></div>
+</div>
+</div>
+
+<div id="view3" class="view">
+<div id="startScreen" class="start">
+<h2>🎓 Тест ПТЭ</h2>
+<p><b>112 вопросов</b><br>Пункты 3.3, 5.1, 5.3, 90-92, 105-130, 135-137, 188-201<br>Случайный порядок · разбор ошибок</p>
+<button class="bigbtn" onclick="startTest()">Начать тест</button>
+</div>
+<div id="testScreen" style="display:none">
+<div class="stats">
+<div class="stat"><div class="v" id="sC">0</div><div class="l">Верно</div></div>
+<div class="stat"><div class="v" id="sW">0</div><div class="l">Ошибок</div></div>
+<div class="stat"><div class="v" id="sP">0%</div><div class="l">Точность</div></div>
+<div class="stat"><div class="v" id="sN">1</div><div class="l">Вопрос</div></div>
+</div>
+<div class="pbar"><div class="pfill" id="pf"></div></div>
+<div id="qArea"></div>
+</div>
+<div id="resultScreen" style="display:none" class="res"></div>
 </div>
 
 <script>
-/* ================= SVG-ФИГУРЫ ================= */
-const FIG = {
-traffic:`<svg width="300" height="110" viewBox="0 0 300 110"><rect x="5" y="5" width="60" height="100" rx="8" fill="#1a1a2e" stroke="#444"/><circle cx="35" cy="30" r="13" fill="#ef4444"/><circle cx="35" cy="55" r="13" fill="#fbbf24"/><circle cx="35" cy="80" r="13" fill="#10b981"/><text x="35" y="105" fill="#888" font-size="9" text-anchor="middle">светофор</text><rect x="90" y="30" width="80" height="50" rx="6" fill="#1a1a2e" stroke="#444"/><circle cx="115" cy="55" r="10" fill="#ef4444"/><circle cx="145" cy="55" r="10" fill="#10b981"/><text x="130" y="95" fill="#888" font-size="9" text-anchor="middle">входной/выходной</text><rect x="195" y="30" width="80" height="50" rx="6" fill="#1a1a2e" stroke="#444"/><circle cx="220" cy="55" r="10" fill="#10b981"/><circle cx="250" cy="55" r="10" fill="#fbbf24"/><text x="235" y="95" fill="#888" font-size="9" text-anchor="middle">проходной</text></svg>`,
-plates:`<svg width="320" height="90" viewBox="0 0 320 90"><g transform="translate(10,10)"><rect width="80" height="60" rx="6" fill="#fff" stroke="#444"/><line x1="20" y1="50" x2="60" y2="10" stroke="#000" stroke-width="4"/><text x="40" y="78" fill="#a5b4fc" font-size="10" text-anchor="middle">1 полоса</text></g><g transform="translate(120,10)"><rect width="80" height="60" rx="6" fill="#fff" stroke="#444"/><line x1="15" y1="50" x2="45" y2="10" stroke="#000" stroke-width="4"/><line x1="35" y1="50" x2="65" y2="10" stroke="#000" stroke-width="4"/><text x="40" y="78" fill="#a5b4fc" font-size="10" text-anchor="middle">2 полосы</text></g><g transform="translate(230,10)"><rect width="80" height="60" rx="6" fill="#fff" stroke="#444"/><line x1="12" y1="50" x2="32" y2="10" stroke="#000" stroke-width="4"/><line x1="30" y1="50" x2="50" y2="10" stroke="#000" stroke-width="4"/><line x1="48" y1="50" x2="68" y2="10" stroke="#000" stroke-width="4"/><text x="40" y="78" fill="#a5b4fc" font-size="10" text-anchor="middle">3 полосы</text></g></svg>`,
-stairs:`<svg width="300" height="160" viewBox="0 0 300 160">${[['#10b981','зелёный','уст. скор.'],['#fbbf24','жёлтый','готовность останов.'],['#fbbf24','жёлт.+зелёный','≤60 / назем ≤25'],['#fbbf24','два жёлтых','≤35, след. закрыт'],['#fbbf24','два жёлтых, верх миг.','≤35, след. открыт'],['#fbbf24','жёлтый мигающий','парковые пути'],['#ef4444','красный+жёлтый','СТОЙ'],['#ef4444','красный','СТОЙ']].map((r,i)=>`<circle cx="20" cy="${15+i*18}" r="6" fill="${r[0]}"/><text x="35" y="${19+i*18}" fill="#ddd" font-size="10">${r[1]}</text><text x="160" y="${19+i*18}" fill="#888" font-size="10">${r[2]}</text>`).join('')}</svg>`,
-gauge:`<svg width="300" height="120" viewBox="0 0 300 120"><line x1="20" y1="40" x2="280" y2="40" stroke="#667eea" stroke-width="4"/><line x1="20" y1="80" x2="280" y2="80" stroke="#667eea" stroke-width="4"/><line x1="150" y1="40" x2="150" y2="80" stroke="#ec4899" stroke-width="2" stroke-dasharray="4"/><text x="150" y="30" fill="#f9a8d4" font-size="11" text-anchor="middle">1520 мм</text><text x="40" y="105" fill="#888" font-size="10">R≥1200 / прямые</text><text x="200" y="105" fill="#888" font-size="10">R&lt;100 → 1544</text></svg>`,
-sound:`<svg width="300" height="120" viewBox="0 0 300 120">${[['Общая','— ···','#fbbf24'],['Пожарная','— ··','#ef4444'],['Воздушная','——————','#667eea'],['Рад/Хим','— ·','#10b981'],['Оповестит.','—','#a5b4fc'],['Неиспр. дверей','— — · ·','#ec4899']].map((r,i)=>`<text x="10" y="${22+i*20}" fill="#ddd" font-size="11">${r[0]}</text><text x="130" y="${22+i*20}" fill="${r[2]}" font-size="14" font-family="monospace">${r[1]}</text>`).join('')}</svg>`,
-gab:`<svg width="280" height="160" viewBox="0 0 280 160"><rect x="20" y="20" width="240" height="120" rx="20" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="6"/><rect x="50" y="40" width="180" height="80" rx="16" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6"/><rect x="80" y="60" width="120" height="40" rx="10" fill="none" stroke="#10b981" stroke-width="2"/><text x="140" y="85" fill="#10b981" font-size="11" text-anchor="middle">состав</text><text x="140" y="55" fill="#fbbf24" font-size="10" text-anchor="middle">оборудование</text><text x="140" y="35" fill="#ef4444" font-size="10" text-anchor="middle">строения</text></svg>`,
-doors:`<svg width="300" height="110" viewBox="0 0 300 110"><circle cx="60" cy="40" r="22" fill="#ef4444"/><text x="60" y="80" fill="#fca5a5" font-size="11" text-anchor="middle">КРАСНЫЙ</text><text x="60" y="95" fill="#888" font-size="10" text-anchor="middle">+сирена → ОТКРЫТЬ</text><circle cx="220" cy="40" r="22" fill="#10b981"/><text x="220" y="80" fill="#6ee7b7" font-size="11" text-anchor="middle">ЗЕЛЁНЫЙ</text><text x="220" y="95" fill="#888" font-size="10" text-anchor="middle">→ ЗАКРЫТЬ</text></svg>`,
-switch:`<svg width="300" height="90" viewBox="0 0 300 90"><line x1="20" y1="45" x2="280" y2="45" stroke="#667eea" stroke-width="3"/><line x1="120" y1="45" x2="240" y2="20" stroke="#ec4899" stroke-width="3"/><text x="150" y="70" fill="#888" font-size="10">1/9 — все пути (кроме парк.)</text><text x="150" y="83" fill="#888" font-size="10">1/5 — парковые · 1/6 — кроме главных · 2/9 — глухие</text></svg>`
-};
-
-/* ================= ТЕОРИЯ ================= */
-const theory=[
-{id:'t1',title:'П. 1–4 · Общие положения',tags:['п.1','п.2','п.3','п.4'],fig:'',intro:'<p><b>ОЗНАКОМИТЕЛЬНО.</b> Эти пункты задают рамки документа — что такое ПТЭ, кого называют перевозчиком, кто управляет приборами. В экзамен не входят.</p>',body:`
-<h3>П. 1 — Что устанавливают Правила</h3>
-<p>ПТЭ устанавливают: порядок движения подвижного состава и организации маневровой работы; функционирование объектов инфраструктуры; систему сигналов; типы сигнальных приборов; действия работников перевозчика.</p>
-<h3>П. 3 — Порядок движения устанавливает правила</h3>
-<ul>
-<li>подготовки заключения о готовности электроподвижного состава и состава спецназначения к движению;</li>
-<li>приёма, отправления, пропуска поездов, производства манёвров при различных устройствах сигнализации и связи — как в нормальных условиях, так и при неисправности;</li>
-<li>движения хозяйственного поезда;</li>
-<li>предупреждения машинистов об особых условиях движения;</li>
-<li>подачи поезда на пути строящихся участков.</li>
-</ul>
-<h3>П. 4 — Уполномоченные работники</h3>
-<p>Перечень лиц, управляющих приборами сигнализации, централизации, блокировки и открытием/закрытием светофоров (кроме автоматически действующих), устанавливает перевозчик.</p>
-<table><tr><th>Условие</th><th>Уполномоченный работник</th></tr>
-<tr><td>Станции без диспетчерской централизации, или при местном управлении ЭЦ</td><td><b>Дежурный поста централизации (ДПЦ)</b> — в пределах одной станции или электродепо</td></tr>
-<tr><td>Станции с диспетчерской централизацией, при диспетчерском управлении</td><td><b>Поездной диспетчер</b></td></tr></table>
-<p>Перечень станций, где обязанности ДПЦ и дежурного по станции исполняет одно лицо, утверждает перевозчик.</p>`,
-mini:[{q:'Что из перечисленного НЕ входит в предмет регулирования ПТЭ (п.1)?',a:['Порядок движения поездов','Система сигналов','Размер заработной платы машиниста','Действия работников перевозчика'],c:2,e:'ПТЭ регулируют движение, сигнализацию, приборы и действия работников — но не зарплату.'},
-{q:'Кто управляет приборами на станции с диспетчерской централизацией при диспетчерском управлении (п.4)?',a:['Дежурный поста централизации','Поездной диспетчер','Машинист','Начальник станции'],c:1,e:'При диспетчерском управлении — поездной диспетчер. При местном — ДПЦ.'}]},
-
-{id:'t90',title:'П. 90 · Осмотры и габариты',tags:['п.90'],fig:FIG.gab,body:`
-<h3>Сроки осмотров и проверок</h3>
-<table><tr><th>Объект</th><th>Периодичность</th></tr>
-<tr><td>Сооружения и устройства станции</td><td>не реже <b>1 раза в месяц</b> (комиссией, состав утверждает перевозчик)</td></tr>
-<tr><td>Узлы крепления подвесных устройств</td><td>не реже <b>1 раза в квартал</b></td></tr>
-<tr><td>План/профиль пути и обделка — путеизмерителем/тележкой</td><td>не реже <b>1 раза в месяц</b></td></tr>
-<tr><td>Габариты приближения оборудования — габвагоном/рамой</td><td>не реже <b>1 раза в год</b></td></tr></table>
-<h3>Три габарита (вложенные контуры)</h3>
-<ul>
-<li><b>Габарит подвижного состава</b> — предельное поперечное очертание, внутрь которого должен помещаться сам поезд (с учётом допусков, износов, бокового наклона на рессорах; в ненагруженном и нагруженном состоянии; на прямом и в кривой расчётного радиуса).</li>
-<li><b>Габарит приближения оборудования</b> — внутрь не должны заходить части оборудования и устройств, <i>кроме частей для непосредственного взаимодействия с составом</i>.</li>
-<li><b>Габарит приближения строений</b> — внутрь не должны заходить стационарные сооружения и строительные конструкции, <i>кроме упоров тоннельных затворов</i>.</li>
-</ul>
-<div class="note">Логика: поезд вписан в свой габарит → оборудование не лезет к поезду → строения не лезут к оборудованию.</div>`,
-mini:[{q:'Как часто осматриваются сооружения и устройства станции (п.90)?',a:['1 раз в квартал','1 раз в месяц','1 раз в год','1 раз в сутки'],c:1,e:'Комиссией не реже 1 раза в месяц.'},
-{q:'Какое исключение из габарита приближения строений (п.90)?',a:['Упоры тоннельных затворов','Светофоры','Кабели','Трубопроводы'],c:0,e:'Кроме упоров тоннельных затворов (с нормируемыми допусками).'}]},
-
-{id:'t91',title:'П. 91 · Тоннель, колея, рельсы',tags:['п.91'],fig:FIG.gauge,body:`
-<h3>Тоннельная обделка</h3>
-<p>Материалы обделок, ограждающих и несущих конструкций, гидроизоляции, отделки должны отвечать: прочности, долговечности, пожарной безопасности, устойчивости к химической агрессивности грунтовых вод, не выделять токсичных соединений. В тоннелях на всём протяжении — водоотвод.</p>
-<p><b>Проверка сплошным нивелированием:</b> до 5 лет — 1 раз в год; от 5 до 10 лет — 1 раз в 3 года; более 10 лет — 1 раз в 5 лет. Эксплуатация тоннелей с повреждённой или непроверенной в срок обделкой запрещается. Рельсы проверяются дефектоскопным вагоном и/или тележками по графику.</p>
-<h3>Ширина колеи</h3>
-<p>Номинал на прямых и кривых R≥1200 м — <b>1520 мм</b>. Не допускается &lt;1512 и &gt;1548 мм.</p>
-<table><tr><th>Радиус кривой</th><th>Ширина колеи</th></tr>
-<tr><td>свыше 600 до 1200 м</td><td>1524 мм</td></tr>
-<tr><td>свыше 400 до 600 м вкл.</td><td>1530 мм</td></tr>
-<tr><td>свыше 125 до 400 м вкл.</td><td>1535 мм</td></tr>
-<tr><td>свыше 100 до 125 м вкл.</td><td>1540 мм</td></tr>
-<tr><td>менее 100 м</td><td>1544 мм</td></tr></table>
-<p>Отклонения, не требующие устранения: сужение <b>-4 мм</b>, уширение <b>+8 мм</b>, на парковых по уширению <b>+10 мм</b>.</p>
-<h3>Рельсовые нити</h3>
-<ul>
-<li>На прямых одна нить не выше другой более чем на <b>6 мм</b>.</li>
-<li>Возвышение наружной нити на кривых — не более <b>120 мм</b> (при проектировании новых участков может быть больше при обеспечении габаритов).</li>
-<li>Отклонение в уровне нитей на кривых — не более <b>4 мм</b>.</li>
-<li>Рельсы и элементы стрелочных переводов, уравнительных стыков, перекрёстных съездов — не менее <b>30 мм</b> от металлических конструкций, оборудования, трубопроводов, оболочек кабелей, путевого бетона и балласта.</li>
-<li>Рельсы на деповских путях — электрически изолированы от конструкций и заземлённых устройств.</li>
-</ul>`,
-mini:[{q:'Ширина колеи на кривой с радиусом менее 100 м (п.91)?',a:['1530 мм','1540 мм','1544 мм','1548 мм'],c:2,e:'На самых крутых кривых (R<100 м) — 1544 мм.'},
-{q:'Максимальное возвышение наружной рельсовой нити на кривых (п.91)?',a:['60 мм','90 мм','120 мм','150 мм'],c:2,e:'Не более 120 мм.'}]},
-
-{id:'t92',title:'П. 92 · Стрелочные переводы',tags:['п.92'],fig:FIG.switch,body:`
-<p>Стрелочные переводы и глухие пересечения должны соответствовать типу рельсов, уложенных в путь.</p>
-<table><tr><th>Где</th><th>Марка крестовины</th></tr>
-<tr><td>Все пути, кроме парковых и прочих</td><td>не круче <b>1/9</b></td></tr>
-<tr><td>Парковые и прочие пути</td><td>не круче <b>1/5</b></td></tr>
-<tr><td>Все пути, кроме главных (укладка)</td><td>допускается <b>1/6</b></td></tr>
-<tr><td>Глухие пересечения перекрёстных съездов</td><td>не круче <b>2/9</b></td></tr></table>
-<div class="note">Чем меньше знаменатель — тем круче поворот. 1/5 круче, чем 1/9.</div>`,
-mini:[{q:'Какая марка крестовины допускается на парковых путях (п.92)?',a:['Не круче 1/9','Не круче 1/5','Не круче 1/6','Не круче 2/9'],c:1,e:'На парковых и прочих — не круче 1/5.'}]},
-
-{id:'t105',title:'П. 105–108 · Сигнальные приборы и виды сигналов',tags:['п.105','п.106','п.107','п.108'],fig:FIG.traffic,body:`
-<h3>П. 105 — приборы</h3>
-<p>Сигнальные приборы: светофоры, указатели АЛС-АРС, щиты, фонари, диски (в т.ч. ручные), флаги, сигнальные указатели и знаки.</p>
-<h3>П. 106 — три вида видимых сигналов</h3>
-<ul>
-<li><b>Ночные</b> — подаваемые в тоннелях и в тёмное время суток на наземных путях.</li>
-<li><b>Круглосуточные</b> — подаваемые в светлое и тёмное время: сигналы светофоров, показания АЛС-АРС, квадратные щиты жёлтого и зелёного цвета со светоотражателями, маршрутные и другие световые указатели и знаки.</li>
-<li><b>Дневные</b> — подаваемые в светлое время на наземных и парковых путях.</li>
-</ul>
-<h3>П. 107 — правило 200 м</h3>
-<p>На наземных путях ночные сигналы применяются днём при тумане, метели и других неблагоприятных условиях, если видимость дневных сигналов менее 200 м.</p>
-<h3>П. 108</h3>
-<p>Перевозчик обязан не допускать нахождения в тоннелях и на наземных участках объектов (конструкций), мешающих восприятию сигналов и/или искажающих их показания.</p>`,
-mini:[{q:'При какой видимости дневных сигналов на наземных путях применяются ночные днём (п.107)?',a:['Менее 100 м','Менее 200 м','Менее 300 м','Менее 500 м'],c:1,e:'Менее 200 м.'}]},
-
-{id:'t109',title:'П. 109–113 · Типы светофоров',tags:['п.109','п.110','п.111','п.112','п.113'],fig:FIG.plates,body:`
-<table><tr><th>Тип</th><th>Назначение</th></tr>
-<tr><td>Входной</td><td>Перед станцией — разрешить/запретить въезд с перегона на станцию</td></tr>
-<tr><td>Выходной</td><td>На станции — разрешить/запретить отправление на перегон</td></tr>
-<tr><td>Проходной</td><td>На перегоне — разрешить/запретить проследование с блок-участка на блок-участок</td></tr>
-<tr><td>Маневровый</td><td>Разрешить/запретить манёвры</td></tr>
-<tr><td>Повторительный</td><td>Дублирует показания основного, когда видимость не обеспечена</td></tr>
-<tr><td>Резервный</td><td>Включается при отсутствии показаний на основном; на правосторонних кривых в створе с основным левосторонним; при исправном основном выключен</td></tr>
-<tr><td>Предупредительный</td><td>Предупреждает о показаниях впереди расположенного светофора</td></tr></table>
-<p>Один светофор может совмещать несколько назначений (входной+маневровый, проходной+ограждения, выходной+ограждения). Допускается использование светофоров автоматического и полуавтоматического действия.</p>
-<h3>Таблички</h3>
-<p>Повторительный — <b>1</b> наклонная полоса · Резервный — <b>2</b> · Предупредительный — <b>3</b>.</p>`,
-mini:[{q:'Сколько наклонных полос на табличке предупредительного светофора (п.121)?',a:['1','2','3','4'],c:2,e:'Три полосы = предупредительный.'}]},
-
-{id:'t115',title:'П. 114–118 · Обозначения и сигналы ограждения',tags:['п.114','п.115','п.116','п.117','п.118'],fig:'',body:`
-<p>Сигналы на светофорах: нормально включённые/выключенные; немигающие/мигающие.</p>
-<ul>
-<li>Светофоры автоблокировки — <b>цифрами</b>; полуавтоматического действия — <b>буквами</b> с цифрами или буквами.</li>
-<li>Совмещённые со светофорами ограждения — буква <b>«М»</b>; связанные с контрольно-габаритными устройствами — <b>«Г»</b>.</li>
-<li>Ограждение в правильном направлении — <b>«М»</b> + номер; в неправильном — <b>«МК»</b> + номер.</li>
-<li>На путях с двухсторонним движением — <b>«Н»</b> (нечётное) или <b>«Ч»</b> (чётное).</li>
-</ul>
-<h3>Сигналы ограждения (п.117)</h3>
-<p>Подаётся один красный (допускается два) — «Стой! Запрещается проезжать». Нормально показаний не имеют. На светофорах ограждения в неправильном направлении допускается один нормально горящий жёлтый — «Металлоконструкция исправна, разрешается проезжать».</p>`,
-mini:[{q:'Как обозначается светофор ограждения металлоконструкции в неправильном направлении (п.116)?',a:['«М» + номер','«МК» + номер','«Г» + номер','«Н» + номер'],c:1,e:'МК = неправильное направление.'}]},
-
-{id:'t122',title:'П. 122–124 · Сигналы опасности',tags:['п.122','п.123','п.124'],fig:'',body:`
-<ul>
-<li><b>«ОП»</b> — сигнал опасности. Устанавливается на станции с путевым развитием для указания конца маршрута подачи составов на главный путь в неправильном направлении. Постоянно подаёт один красный — «Стой!».</li>
-<li><b>«ДОП»</b> — дополнительный сигнал опасности на промежуточных станциях с путевым развитием, где маршрут подачи на главный путь в неправильном направлении таблицей не предусмотрен. При стрелке по главному пути выключен и значения не имеет. При стрелке не по главному и занятом изолированном участке перед ним — один красный мигающий.</li>
-<li>Недействующие светофоры выключены и закреплены <b>двумя планками</b>.</li>
-</ul>`,
-mini:[{q:'Что подаёт «ДОП», когда стрелка стоит по главному пути (п.123)?',a:['Красный мигающий','Красный постоянный','Выключен и значения не имеет','Жёлтый'],c:2,e:'По главному пути ДОП погашен.'}]},
-
-{id:'t125',title:'П. 125–127 · АЛС-АРС и сигналы автоблокировки',tags:['п.125','п.126','п.127'],fig:FIG.stairs,body:`
-<h3>АЛС-АРС (п.125–126)</h3>
-<p>Обеспечивает индикацию максимально допустимой скорости на пульте управления. Показания: цифра — «разрешается движение со скоростью не выше указанной»; «0» — «Стой! Требуется остановка»; «ОЧ» — «Стой! Требуется остановка. Впереди путь занят, неисправность путевых/поездных устройств, излом рельса, не задан маршрут, не кодируемая рельсовая цепь»; чередование «0» и «ОЧ» — «Стой! Требуется остановка».</p>
-<h3>Сигналы автоблокировки (п.127)</h3>
-<table><tr><th>Показание</th><th>Значение</th></tr>
-<tr><td>Один зелёный</td><td>Разрешается движение с установленной скоростью</td></tr>
-<tr><td>Один жёлтый</td><td>С готовностью остановиться, следующий закрыт</td></tr>
-<tr><td>Жёлтый + зелёный</td><td>≤60 км/ч, следующий ≤35 (на наземных ≤25)</td></tr>
-<tr><td>Два жёлтых</td><td>≤35 км/ч, отклонение по стрелке, следующий закрыт</td></tr>
-<tr><td>Два жёлтых, верхний мигающий</td><td>≤35 км/ч, отклонение по стрелке, следующий открыт</td></tr>
-<tr><td>Один жёлтый мигающий</td><td>С уст. скоростью на парковые (деповские) пути, следующий попутный открыт</td></tr>
-<tr><td>Красный + жёлтый</td><td>Стой! Запрещается проезжать</td></tr>
-<tr><td>Один красный</td><td>Стой! Запрещается проезжать</td></tr></table>
-<p>Состав с АЛС-АРС следует со скоростью, не превышающей показание АЛС-АРС. Если показание АЛС-АРС превышает разрешённую светофором скорость — скорость должна соответствовать сигналу светофора. Состав без АЛС-АРС следует по сигналам автоблокировки.</p>`,
-mini:[{q:'Что означает показание «ОЧ» на АЛС-АРС (п.126)?',a:['Движение ≤20 км/ч','Стой! Требуется остановка','Движение с уст. скоростью','Готовность к манёвру'],c:1,e:'«ОЧ» = Стой! + впереди беда (занято/излом/нет маршрута).'},
-{q:'Скорость при жёлтом+зелёном на наземных участках (п.127)?',a:['≤60 км/ч','≤35 км/ч','≤25 км/ч','Установленная'],c:2,e:'На наземных — ≤25 км/ч.'}]},
-
-{id:'t128',title:'П. 128–130 · Синий сигнал и пригласительный',tags:['п.128','п.129','п.130'],fig:FIG.doors,body:`
-<h3>П. 128 — АЛС-АРС как основное средство</h3>
-<p>Автоблокировка нормально отключена. Входными и выходными светофорами полуавтоматического действия подаётся <b>один синий сигнал</b> — «разрешается движение по показаниям АЛС-АРС». При показании АЛС-АРС «0» или «ОЧ» движение после остановки разрешается со скоростью не более 20 км/ч до появления разрешающего показания. Для поезда с неисправными (отсутствующими) АЛС-АРС синий = «Стой! Запрещается проезжать. Требуется включение сигналов автоблокировки».</p>
-<h3>П. 129 — пригласительный сигнал</h3>
-<p>Один лунно-белый мигающий. Разрешает поезду после остановки проследовать светофор с запрещающим показанием со скоростью не более 20 км/ч до появления разрешающего показания АЛС-АРС (или до следующего светофора). В тоннелях допускается немигающий фонарь прямоугольной формы с надписью «20 км» на стекле молочно-белого цвета. Не открывается: для передвижения на главный путь в неправильном направлении; если стрелки не имеют контроля положения. На парковых путях допускаются маневровые светофоры без пригласительных.</p>
-<h3>П. 130 — размещение</h3>
-<p>На карликовых и на кронштейнах/мостиках — в светофорной головке. На мачтовых — в дополнительной однозначной головке под основной; при наличии маршрутного указателя — под маршрутным указателем.</p>`,
-mini:[{q:'Что означает синий сигнал для поезда с неисправным АЛС-АРС (п.128)?',a:['Движение по АЛС','Стой! Требуется включение автоблокировки','Движение ≤20 км/ч','Манёвр разрешён'],c:1,e:'Синий + сломанный АЛС = стой, включи светофоры АВ.'}]},
-
-{id:'t135',title:'П. 135–137 · Двери станции',tags:['п.135','п.136','п.137'],fig:FIG.doors,body:`
-<h3>П. 135 — пульт</h3>
-<p>В тоннеле напротив знака «Остановка первого вагона» со стороны автоматических дверей станции установлен пульт дистанционного управления дверьми со световой сигнализацией (красный и зелёный). Управление — уполномоченным работником перевозчика.</p>
-<h3>Цвета (внимание — обратная логика!)</h3>
-<ul>
-<li><b>Красный</b> сигнал лампы пульта с одновременным включением сирены = «Открыть двери станции и поезда» (немедленно).</li>
-<li><b>Зелёный</b> сигнал = «Закрыть двери поезда и станции» (разрешение машинисту).</li>
-</ul>
-<h3>П. 137 — неисправность автодверей станции</h3>
-<p>Если двери не открылись после нажатия кнопки на пульте, машинист подаёт звуковой сигнал — два длинных и два коротких. Уполномоченный работник открывает первую действующую дверь станции, убеждается в расположении дверей вагонов напротив дверей станции и открывает двери станции.</p>`,
-mini:[{q:'Какой сигнал пульта означает «Открыть двери станции и поезда» (п.135)?',a:['Зелёный','Красный с сиреной','Жёлтый','Лунно-белый'],c:1,e:'Красный + сирена = открыть. Зелёный = закрыть.'}]},
-
-{id:'t188',title:'П. 188 · Оповестительный сигнал',tags:['п.188'],fig:FIG.sound,body:`
-<p>Оповестительный сигнал (один длинный) подаётся машинистом при:</p>
-<ul>
-<li>проследовании станции без остановки;</li>
-<li>нахождении пассажиров у края платформы за линией ограничения;</li>
-<li>нахождении людей в тоннеле;</li>
-<li>приближении к группе людей с прозрачно-белым сигналом фонаря;</li>
-<li>следовании в неправильном направлении, а также во время тумана, задымления и при других неблагоприятных условиях, снижающих видимость (повторяется периодически).</li>
-</ul>
-<div class="note">Смысл: один длинный гудок = предупреждение «внимание, поезд», а не тревога.</div>`,
-mini:[{q:'Как подается оповестительный сигнал при следовании в туман/задымление (п.188)?',a:['Однократно','Повторяется периодически','Не подается','Три длинных'],c:1,e:'При плохой видимости повторяется периодически.'}]},
-
-{id:'t190',title:'П. 190–195 · Тревоги',tags:['п.190','п.191','п.192','п.193','п.194','п.195'],fig:FIG.sound,body:`
-<p>Сигналы тревоги подаются гудками силовых установок, звуковыми сигналами подвижного состава, сиренами, рожками.</p>
-<table><tr><th>Тревога</th><th>Формула</th><th>Когда / примечание</th></tr>
-<tr><td>Общая</td><td>1 длинный + 3 коротких</td><td>Препятствие/неисправность, угрожающая безопасности; необходимость снять напряжение с контактного рельса; крушение/авария/когда нужна помощь; потеря тормозного эффекта с угрозой наезда</td></tr>
-<tr><td>Пожарная</td><td>1 длинный + 2 коротких</td><td>—</td></tr>
-<tr><td>Воздушная</td><td>Протяжное звучание сирен или ряд коротких непрерывно ≥ 2 мин</td><td>На станциях сигнал, поданный в городе или переданный по радиотрансляции, немедленно повторяется сиренами; на наземных путях — звуковыми сигналами и гудками силовых установок; объявляется по громкоговорящему оповещению</td></tr>
-<tr><td>Радиационная / Химическая</td><td>На наземных путях свистками группами 1 длинный + 1 короткий (≥2 мин)</td><td>На станциях, в электродепо и других объектах — по распоряжению уполномоченных работников, объявляется по громкоговорящему оповещению</td></tr></table>
-<h3>П. 195 — отбой</h3>
-<p>Сигнал об окончании воздушной тревоги и миновании угрозы поражения радиоактивными или отравляющими веществами подаётся: на станциях, в электродепо и других объектах — по указанию уполномоченных работников по сети громкоговорящего оповещения и другим средствам связи; в поездах — по указанию работника, регулирующего движение, через устройство громкоговорящего оповещения.</p>`,
-mini:[{q:'Как подается сигнал «Пожарная тревога» (п.192)?',a:['1 длинный + 1 короткий','1 длинный + 2 коротких','1 длинный + 3 коротких','Протяжная сирена'],c:1,e:'Пожарная = 1 длинный + 2 коротких.'}]},
-
-{id:'t200',title:'П. 200–201 · Аварийно-оповестительный сигнал',tags:['п.200','п.201'],fig:'',body:`
-<p>Служит для вызова определённых категорий работников, находящихся в тоннеле в период перерыва в движении пассажирских поездов со снятием напряжения с контактной сети.</p>
-<p>На перегон подаётся путём отключения и включения (мигания) рабочего освещения в течение <b>1 минуты</b>. По этому сигналу ответственные за производство любых работ, работники, единолично производящие работы (осмотры), а также машинисты хозяйственных поездов, на которых отсутствует поездная радиосвязь, должны немедленно связаться с поездным диспетчером по тоннельной связи.</p>`,
-mini:[{q:'Как подается аварийно-оповестительный сигнал на перегон (п.201)?',a:['Серией гудков','Миганием рабочего освещения 1 минуту','Красными вспышками','Звуком сирены'],c:1,e:'Мигание освещения в течение 1 минуты.'}]}
-];
-
-/* ================= ШПАРГАЛКИ ================= */
-const cheats=[
-{t:'🔢 Ритм осмотров (п.90)',big:'М · К · М · Г',p:'Станция = Месяц · Подвесы = Квартал · Путеизмеритель = Месяц · Габвагон = Год'},
-{t:'📐 Нивелирование тоннеля (п.91)',big:'1 · 3 · 5',p:'до 5 лет → 1 раз/год · 5–10 лет → 1 раз/3 года · >10 лет → 1 раз/5 лет'},
-{t:'📏 Ширина колеи на кривых (п.91)',big:'1524-1530-1535-1540-1544',p:'R>600→24 · >400→30 · >125→35 · >100→40 · <100→44. Номинал 1520, запрет <1512 и >1548'},
-{t:'⚖️ Отклонения колеи (п.91)',big:'-4 / +8 / +10',p:'сужение -4 · уширение +8 · парковые +10'},
-{t:'🛤️ Четыре цифры рельсов (п.91)',big:'6-120-4-30',p:'6 мм разн. высот на прямых · 120 мм возвышение наружной · 4 мм откл. уровня на кривых · 30 мм отступ от конструкций'},
-{t:'🔀 Марки стрелок (п.92)',big:'9 / 5 / 6 / 2-9',p:'все кроме парк. → 1/9 · парковые → 1/5 · кроме главных → 1/6 · глухие пересечения → 2/9'},
-{t:'🚦 Таблички (п.111,119-121)',big:'1-2-3',p:'1 полоса = Повторительный · 2 = Резервный · 3 = Предупредительный'},
-{t:'🟢🟡🔴 Скорости автоблокировки (п.127)',big:'60-35-35-20',p:'ж+з=60 (назем 25) · два ж=35 · два ж миг=35 · пригласительный=20'},
-{t:'🔵 Синий сигнал (п.128)',big:'исправен→20 · сломан→СТОЙ',p:'АЛС рабочий + «0/ОЧ» → после остановки ≤20. АЛС сломан → Стой, включи АВ'},
-{t:'🌕 Пригласительный (п.129)',big:'≤20 после остановки',p:'Лунно-белый мигающий. Не открывается: неправильный главный + стрелки без контроля'},
-{t:'🔊 Звуковые формулы (п.191-194,137)',big:'— ··· / — ·· / — ·',p:'Общая 1Д+3К · Пожарная 1Д+2К · Рад/Хим 1Д+1К · Воздушная сирена ≥2 мин · Неиспр. дверей 2Д+2К'},
-{t:'🚪 Двери станции (п.135-136)',big:'КРАСНЫЙ=открыть',p:'Красный+сирена → открыть двери. Зелёный → закрыть. Пульт напротив знака «Остановка первого вагона»'},
-{t:'📡 Виды сигналов (п.106)',big:'Н · К · Д',p:'Ночные · Круглосуточные · Дневные. Туман → ночные днём при видимости <200 м'},
-{t:'🧱 Материалы обделки (п.91)',big:'П-Д-П-Х-Т',p:'Прочность · Долговечность · Пожарная безопасность · Химстойкость · Токсичность (не выделять)'}
-];
-
-/* ================= ЭКЗАМЕН ================= */
-const exam=[
-// п.90
-{pt:'п.90',cat:'Осмотры',q:'Как часто осматриваются сооружения и устройства станции?',a:['1 раз в квартал','1 раз в месяц','1 раз в год','1 раз в 2 месяца'],c:1,e:'Комиссией не реже 1 раза в месяц.'},
-{pt:'п.90',cat:'Осмотры',q:'Как часто осматриваются узлы крепления подвесных устройств?',a:['1 раз в месяц','1 раз в квартал','1 раз в год','1 раз в неделю'],c:1,e:'Не реже 1 раза в квартал.'},
-{pt:'п.90',cat:'Осмотры',q:'Как часто проверяются план, профиль пути и обделка путеизмерителем/тележкой?',a:['1 раз в квартал','1 раз в месяц','1 раз в год','1 раз в сутки'],c:1,e:'Не реже 1 раза в месяц.'},
-{pt:'п.90',cat:'Осмотры',q:'Как часто проверяются габариты приближения оборудования габаритным вагоном/рамой?',a:['1 раз в месяц','1 раз в квартал','1 раз в год','1 раз в 2 года'],c:2,e:'Не реже 1 раза в год.'},
-{pt:'п.90',cat:'Габариты',q:'Какое исключение из габарита приближения строений?',a:['Светофоры','Упоры тоннельных затворов','Кабели','Двери'],c:1,e:'Кроме упоров тоннельных затворов с нормируемыми допусками.'},
-{pt:'п.90',cat:'Габариты',q:'Какое исключение из габарита приближения оборудования?',a:['Упоры затворов','Части устройств для непосредственного взаимодействия с составом','Фонари','Знаки'],c:1,e:'Кроме частей для непосредственного взаимодействия с подвижным составом.'},
-{pt:'п.90',cat:'Габариты',q:'Габарит подвижного состава — это очертание, внутрь которого должен помещаться:',a:['Оборудование','Сам подвижной состав','Строения','Только головной вагон'],c:1,e:'Внутрь должен помещаться подвижной состав с учётом допусков, износов и наклона на рессорах.'},
-// п.91
-{pt:'п.91',cat:'Тоннель',q:'Какое требование НЕ предъявляется к материалам тоннельной обделки?',a:['Прочность','Долговечность','Звукоизоляция','Пожарная безопасность'],c:2,e:'Требования: прочность, долговечность, пожарная безопасность, химстойкость, отсутствие токсичных выделений.'},
-{pt:'п.91',cat:'Тоннель',q:'Проверка обделки нивелированием для тоннелей до 5 лет:',a:['1 раз в год','1 раз в 3 года','1 раз в 5 лет','1 раз в квартал'],c:0,e:'До 5 лет — не реже 1 раза в год.'},
-{pt:'п.91',cat:'Тоннель',q:'Проверка обделки нивелированием для тоннелей от 5 до 10 лет:',a:['1 раз в год','1 раз в 2 года','1 раз в 3 года','1 раз в 5 лет'],c:2,e:'От 5 до 10 лет — 1 раз в 3 года.'},
-{pt:'п.91',cat:'Тоннель',q:'Проверка обделки нивелированием для тоннелей более 10 лет:',a:['1 раз в 3 года','1 раз в 5 лет','1 раз в год','1 раз в 10 лет'],c:1,e:'Более 10 лет — 1 раз в 5 лет.'},
-{pt:'п.91',cat:'Тоннель',q:'Разрешается ли эксплуатация тоннелей с повреждённой обделкой?',a:['Да, с ограничением скорости','Запрещается','Да, по распоряжению','Да, при скорости ≤20 км/ч'],c:1,e:'Эксплуатация тоннелей с повреждённой или непроверенной в срок обделкой запрещается.'},
-{pt:'п.91',cat:'Тоннель',q:'Чем проверяются рельсы по утверждённому графику?',a:['Визуально','Дефектоскопным вагоном и/или тележками','Только вручную','Ультразвуком'],c:1,e:'Дефектоскопным вагоном и (или) дефектоскопными тележками.'},
-{pt:'п.91',cat:'Колея',q:'Номинальная ширина колеи на прямых и кривых R≥1200 м:',a:['1500 мм','1520 мм','1524 мм','1548 мм'],c:1,e:'1520 мм.'},
-{pt:'п.91',cat:'Колея',q:'Какие значения ширины колеи не допускаются?',a:['<1512 и >1548 мм','<1520 и >1540 мм','<1500 и >1550 мм','<1515 и >1545 мм'],c:0,e:'Менее 1512 мм и более 1548 мм не допускается.'},
-{pt:'п.91',cat:'Колея',q:'Ширина колеи на кривой R свыше 600 до 1200 м:',a:['1520 мм','1524 мм','1530 мм','1535 мм'],c:1,e:'1524 мм.'},
-{pt:'п.91',cat:'Колея',q:'Ширина колеи на кривой R свыше 400 до 600 м:',a:['1524 мм','1530 мм','1535 мм','1540 мм'],c:1,e:'1530 мм.'},
-{pt:'п.91',cat:'Колея',q:'Ширина колеи на кривой R свыше 125 до 400 м:',a:['1530 мм','1535 мм','1540 мм','1544 мм'],c:1,e:'1535 мм.'},
-{pt:'п.91',cat:'Колея',q:'Ширина колеи на кривой R свыше 100 до 125 м:',a:['1535 мм','1540 мм','1544 мм','1548 мм'],c:1,e:'1540 мм.'},
-{pt:'п.91',cat:'Колея',q:'Ширина колеи на кривой R менее 100 м:',a:['1540 мм','1544 мм','1548 мм','1535 мм'],c:1,e:'1544 мм.'},
-{pt:'п.91',cat:'Колея',q:'Допустимое отклонение по сужению колеи:',a:['-2 мм','-4 мм','-6 мм','-8 мм'],c:1,e:'По сужению -4 мм.'},
-{pt:'п.91',cat:'Колея',q:'Допустимое отклонение по уширению на главных путях:',a:['+4 мм','+8 мм','+10 мм','+12 мм'],c:1,e:'По уширению +8 мм.'},
-{pt:'п.91',cat:'Колея',q:'Допустимое отклонение по уширению на парковых путях:',a:['+8 мм','+10 мм','+12 мм','+6 мм'],c:1,e:'На парковых по уширению +10 мм.'},
-{pt:'п.91',cat:'Рельсы',q:'На сколько одна рельсовая нить может быть выше другой на прямых:',a:['4 мм','6 мм','8 мм','10 мм'],c:1,e:'Не более чем на 6 мм.'},
-{pt:'п.91',cat:'Рельсы',q:'Максимальное возвышение наружной нити на кривых:',a:['60 мм','90 мм','120 мм','150 мм'],c:2,e:'Не более 120 мм.'},
-{pt:'п.91',cat:'Рельсы',q:'Допустимое отклонение в уровне нитей на кривых:',a:['2 мм','4 мм','6 мм','8 мм'],c:1,e:'Не более 4 мм.'},
-{pt:'п.91',cat:'Рельсы',q:'Минимальное расстояние рельсов до конструкций/кабелей/трубопроводов:',a:['10 мм','20 мм','30 мм','50 мм'],c:2,e:'Не менее 30 мм.'},
-{pt:'п.91',cat:'Рельсы',q:'Как должны быть уложены рельсы на деповских путях?',a:['Заземлены','Электрически изолированы от конструкций и заземлённых устройств','Сварены','Соединены с трубопроводами'],c:1,e:'Электрически изолированы.'},
-// п.92
-{pt:'п.92',cat:'Стрелки',q:'Марка крестовины на всех путях, кроме парковых:',a:['Не круче 1/5','Не круче 1/6','Не круче 1/9','Не круче 2/9'],c:2,e:'Не круче 1/9.'},
-{pt:'п.92',cat:'Стрелки',q:'Марка крестовины на парковых и прочих путях:',a:['Не круче 1/9','Не круче 1/6','Не круче 1/5','Не круче 2/9'],c:2,e:'Не круче 1/5.'},
-{pt:'п.92',cat:'Стрелки',q:'Марка стрелочного перевода на всех путях, кроме главных:',a:['1/9','1/6','1/5','2/9'],c:1,e:'Допускается укладка марки 1/6.'},
-{pt:'п.92',cat:'Стрелки',q:'Марка крестовины глухих пересечений перекрёстных съездов:',a:['Не круче 1/9','Не круче 1/6','Не круче 1/5','Не круче 2/9'],c:3,e:'Не круче 2/9.'},
-{pt:'п.92',cat:'Стрелки',q:'Стрелочные переводы должны соответствовать:',a:['Скорости движения','Типу рельсов, уложенных в путь','Длине поезда','Напряжению сети'],c:1,e:'Соответствие типу рельсов, уложенных в путь.'},
-// п.105-108
-{pt:'п.105',cat:'Приборы',q:'Какой прибор НЕ входит в сигнальные (п.105)?',a:['Светофоры','Флаги','Сирены','Сигнальные знаки'],c:2,e:'Сирены не входят в перечень сигнальных приборов.'},
-{pt:'п.106',cat:'Сигналы',q:'Какие три вида видимых сигналов (п.106)?',a:['Утренние, дневные, вечерние','Ночные, круглосуточные, дневные','Статические, динамические, мигающие','Основные, дополнительные, резервные'],c:1,e:'Ночные, круглосуточные, дневные.'},
-{pt:'п.106',cat:'Сигналы',q:'Квадратные щиты жёлтого и зелёного цвета со светоотражателями — это:',a:['Ночные сигналы','Дневные сигналы','Круглосуточные сигналы','Резервные сигналы'],c:2,e:'Круглосуточные — видны и днём, и ночью.'},
-{pt:'п.107',cat:'Сигналы',q:'При какой видимости дневных сигналов применяются ночные днём (п.107)?',a:['Менее 100 м','Менее 200 м','Менее 300 м','Менее 500 м'],c:1,e:'Менее 200 м.'},
-{pt:'п.108',cat:'Сигналы',q:'Что обязан не допускать перевозчик (п.108)?',a:['Движение поездов','Объекты, мешающие восприятию сигналов','Работу светофоров','Присутствие людей'],c:1,e:'Объектов (конструкций), мешающих восприятию или искажающих сигналы.'},
-// п.109-113
-{pt:'п.109',cat:'Светофоры',q:'Где устанавливается входной светофор (п.109)?',a:['На станции','Перед станцией','На перегоне','В депо'],c:1,e:'Перед станцией — для въезда с перегона.'},
-{pt:'п.109',cat:'Светофоры',q:'Где устанавливается выходной светофор (п.109)?',a:['Перед станцией','На станции','На перегоне','В тоннеле'],c:1,e:'На станции — для отправления на перегон.'},
-{pt:'п.109',cat:'Светофоры',q:'Где устанавливается проходной светофор (п.109)?',a:['Перед станцией','На станции','На перегоне','В депо'],c:2,e:'На перегоне — для проследования блок-участка.'},
-{pt:'п.110',cat:'Светофоры',q:'Какой светофор применяется для маневровой работы (п.110)?',a:['Входной','Выходной','Проходной','Маневровый'],c:3,e:'Маневровый.'},
-{pt:'п.111',cat:'Светофоры',q:'Сколько наклонных полос на табличке повторительного (п.119)?',a:['1','2','3','4'],c:0,e:'Одна полоса.'},
-{pt:'п.111',cat:'Светофоры',q:'Сколько наклонных полос на табличке резервного (п.120)?',a:['1','2','3','4'],c:1,e:'Две полосы.'},
-{pt:'п.111',cat:'Светофоры',q:'Сколько наклонных полос на табличке предупредительного (п.121)?',a:['1','2','3','4'],c:2,e:'Три полосы.'},
-{pt:'п.120',cat:'Светофоры',q:'Когда включается резервный светофор (п.120)?',a:['При перегрузке','При погасании сигналов на основном','При тумане','По команде'],c:1,e:'При погасании сигналов на основном; при исправном основном выключен.'},
-{pt:'п.111',cat:'Светофоры',q:'Где резервный светофор на правосторонних кривых (п.111)?',a:['Слева','Справа в створе с основным левосторонним','Над основным','Под основным'],c:1,e:'Справа в створе с основным левосторонним.'},
-{pt:'п.112',cat:'Светофоры',q:'Может ли один светофор совмещать назначения (п.112)?',a:['Нет','Да','Только входной+выходной','Только по разрешению'],c:1,e:'Да: входной+маневровый, проходной+ограждения, выходной+ограждения.'},
-// п.114-118
-{pt:'п.115',cat:'Обозначения',q:'Как обозначаются светофоры автоблокировки (п.115)?',a:['Буквами','Цифрами','Буквами с цифрами','Цветом'],c:1,e:'Цифрами; полуавтоматика — буквами.'},
-{pt:'п.115',cat:'Обозначения',q:'Какая буква для контрольно-габаритных устройств (п.115)?',a:['М','Г','К','Н'],c:1,e:'«Г».'},
-{pt:'п.116',cat:'Обозначения',q:'Как обозначается ограждение в неправильном направлении (п.116)?',a:['«М»+номер','«МК»+номер','«Н»+номер','«Г»+номер'],c:1,e:'«МК»+номер.'},
-{pt:'п.118',cat:'Обозначения',q:'Что означают «Н» и «Ч» (п.118)?',a:['Ночной/часовой','Нечётное/чётное направление','Новый/частичный','Нижний/верхний'],c:1,e:'Нечётное/чётное направление при двухстороннем движении.'},
-{pt:'п.117',cat:'Ограждение',q:'Какой сигнал подают светофоры ограждения (п.117)?',a:['Один жёлтый','Один красный (или два)','Один зелёный','Один белый'],c:1,e:'Один красный (допускается два) — «Стой!».'},
-{pt:'п.117',cat:'Ограждение',q:'Что означает один нормально горящий жёлтый на ограждении в неправильном направлении (п.117)?',a:['Стой','Металлоконструкция исправна, разрешается проезжать','Готовность к остановке','Манёвр'],c:1,e:'Разрешается проезжать, металлоконструкция исправна.'},
-// п.122-124
-{pt:'п.122',cat:'Опасность',q:'Как обозначается сигнал опасности (п.122)?',a:['«СО»','«ОП»','«ОС»','«СТ»'],c:1,e:'Табличкой «ОП».'},
-{pt:'п.122',cat:'Опасность',q:'Какой сигнал постоянно подаёт «ОП» (п.122)?',a:['Жёлтый','Красный','Зелёный','Два жёлтых'],c:1,e:'Постоянно один красный.'},
-{pt:'п.123',cat:'Опасность',q:'Какой сигнал подаёт «ДОП» при стрелке не по главному и занятом участке (п.123)?',a:['Красный постоянный','Красный мигающий','Жёлтый мигающий','Два красных'],c:1,e:'Один красный мигающий.'},
-{pt:'п.123',cat:'Опасность',q:'В каком состоянии «ДОП», когда стрелка по главному пути (п.123)?',a:['Красный мигающий','Жёлтый','Выключен и значения не имеет','Зелёный'],c:2,e:'По главному пути ДОП погашен.'},
-{pt:'п.124',cat:'Опасность',q:'Как закрепляются недействующие светофоры (п.124)?',a:['Одной планкой','Двумя планками','Тремя планками','Замком'],c:1,e:'Двумя планками.'},
-// п.125-126
-{pt:'п.125',cat:'АЛС-АРС',q:'Что показывает АЛС-АРС (п.125)?',a:['Текущую скорость','Максимально допустимую скорость','Расстояние','Время'],c:1,e:'Максимально допустимую скорость.'},
-{pt:'п.126',cat:'АЛС-АРС',q:'Что означает цифра на АЛС-АРС (п.126)?',a:['Стой','Разрешается движение со скоростью не выше указанной','Осторожно','Манёвр'],c:1,e:'Едь, но не выше цифры.'},
-{pt:'п.126',cat:'АЛС-АРС',q:'Что означает «0» на АЛС-АРС (п.126)?',a:['Движение разрешено','Стой! Требуется остановка','Уст. скорость','Готовность'],c:1,e:'«Стой! Требуется остановка».'},
-{pt:'п.126',cat:'АЛС-АРС',q:'Что означает «ОЧ» на АЛС-АРС (п.126)?',a:['Движение ≤20','Стой! + впереди путь занят/излом/неисправность/нет маршрута','Уст. скорость','Манёвр'],c:1,e:'Стой! Требуется остановка + причина.'},
-{pt:'п.126',cat:'АЛС-АРС',q:'Что означает чередование «0» и «ОЧ» (п.126)?',a:['Движение ≤10','Стой! Требуется остановка','Готовность','Осторожно'],c:1,e:'Стой! Требуется остановка.'},
-// п.127
-{pt:'п.127',cat:'Автоблокировка',q:'Что означает один зелёный (п.127)?',a:['Готовность остановиться','Движение с установленной скоростью','≤60 км/ч','Стой'],c:1,e:'Движение с установленной скоростью.'},
-{pt:'п.127',cat:'Автоблокировка',q:'Что означает один жёлтый (п.127)?',a:['Уст. скорость','С готовностью остановиться, следующий закрыт','Стой','≤60 км/ч'],c:1,e:'С готовностью остановиться, следующий закрыт.'},
-{pt:'п.127',cat:'Автоблокировка',q:'Скорость при жёлтом+зелёном в тоннеле (п.127)?',a:['≤25 км/ч','≤35 км/ч','≤60 км/ч','Уст. скорость'],c:2,e:'≤60 км/ч.'},
-{pt:'п.127',cat:'Автоблокировка',q:'Скорость при жёлтом+зелёном на наземных участках (п.127)?',a:['≤60 км/ч','≤35 км/ч','≤25 км/ч','Уст. скорость'],c:2,e:'≤25 км/ч.'},
-{pt:'п.127',cat:'Автоблокировка',q:'Что означает два жёлтых (п.127)?',a:['≤60, след. закрыт','≤35, отклонение по стрелке, след. закрыт','≤35, отклонение, след. открыт','Парковые пути'],c:1,e:'≤35, отклонение по стрелке, следующий закрыт.'},
-{pt:'п.127',cat:'Автоблокировка',q:'Что означает два жёлтых с мигающим верхним (п.127)?',a:['≤35, след. закрыт','≤35, отклонение, след. открыт','Парковые пути','Стой'],c:1,e:'≤35, отклонение по стрелке, следующий открыт.'},
-{pt:'п.127',cat:'Автоблокировка',q:'Что означает один жёлтый мигающий (п.127)?',a:['Готовность остановиться','На парковые пути, след. попутный открыт','≤35 с отклонением','Стой'],c:1,e:'На парковые (деповские) пути с уст. скоростью.'},
-{pt:'п.127',cat:'Автоблокировка',q:'Что означает красный+жёлтый (п.127)?',a:['Готовность','≤20 км/ч','Стой! Запрещается проезжать','Парковые пути'],c:2,e:'Стой! Запрещается проезжать сигнал.'},
-{pt:'п.127',cat:'Автоблокировка',q:'Что означает один красный (п.127)?',a:['Осторожно','Стой! Запрещается проезжать','≤20 км/ч','Готовность'],c:1,e:'Стой! Запрещается проезжать сигнал.'},
-{pt:'п.127',cat:'Приоритет',q:'Если показание АЛС-АРС превышает разрешённую светофором скорость (п.127)?',a:['Ехать по АЛС','Ехать по светофору','Средняя скорость','Остановка'],c:1,e:'Скорость должна соответствовать сигналу светофора.'},
-{pt:'п.127',cat:'Приоритет',q:'Как движется состав без АЛС-АРС (п.127)?',a:['По АЛС','По сигналам автоблокировки','≤20 км/ч','С остановкой у каждого'],c:1,e:'По сигналам автоблокировки.'},
-// п.128-130
-{pt:'п.128',cat:'Режим АЛС',q:'В каком состоянии автоблокировка, где АЛС-АРС основное средство (п.128)?',a:['Нормально включена','Нормально отключена','Только ночью','Только днём'],c:1,e:'Нормально отключена.'},
-{pt:'п.128',cat:'Режим АЛС',q:'Что означает синий сигнал для поезда с исправным АЛС (п.128)?',a:['Стой','Разрешается движение по показаниям АЛС-АРС','≤20 км/ч','Манёвр'],c:1,e:'Едем по показаниям АЛС-АРС.'},
-{pt:'п.128',cat:'Режим АЛС',q:'Скорость после остановки при синем и «0/ОЧ» на АЛС (п.128)?',a:['≤10 км/ч','≤20 км/ч','≤35 км/ч','≤60 км/ч'],c:1,e:'Не более 20 км/ч до разрешающего показания.'},
-{pt:'п.128',cat:'Режим АЛС',q:'Что означает синий для поезда с неисправным АЛС (п.128)?',a:['≤20 км/ч','Стой! Требуется включение автоблокировки','По светофору','Манёвр'],c:1,e:'Стой! Включить сигналы автоблокировки.'},
-{pt:'п.129',cat:'Пригласительный',q:'Как выглядит пригласительный сигнал (п.129)?',a:['Красный мигающий','Лунно-белый мигающий','Жёлтый мигающий','Зелёный мигающий'],c:1,e:'Один лунно-белый мигающий.'},
-{pt:'п.129',cat:'Пригласительный',q:'Скорость проезда по пригласительному (п.129)?',a:['≤10','≤20','≤25','≤35'],c:1,e:'Не более 20 км/ч.'},
-{pt:'п.129',cat:'Пригласительный',q:'Когда НЕ открывается пригласительный (п.129)?',a:['При зелёном','На главный путь в неправильном направлении и при стрелках без контроля','При жёлтом','В тоннелях'],c:1,e:'Два случая: неправильный главный + стрелки без контроля.'},
-{pt:'п.129',cat:'Пригласительный',q:'Чем заменяется пригласительный в тоннелях (п.129)?',a:['Красным фонарём','Немигающим фонарём «20 км» на молочно-белом стекле','Жёлтым фонарём','Звуком'],c:1,e:'Фонарь прямоугольной формы с надписью «20 км».'},
-{pt:'п.129',cat:'Пригласительный',q:'До чего разрешает ехать пригласительный при манёврах (п.129)?',a:['До конца перегона','До следующего светофора или конца маневрового маршрута','До станции','До депо'],c:1,e:'До следующего светофора или конца маршрута по ТРА.'},
-{pt:'п.130',cat:'Пригласительный',q:'Где пригласительный на мачтовом светофоре с маршрутным указателем (п.130)?',a:['В голове','Под основной головкой','Под маршрутным указателем','Над указателем'],c:2,e:'Под маршрутным указателем.'},
-// п.135-137
-{pt:'п.135',cat:'Двери',q:'Где установлен пульт управления дверьми станции (п.135)?',a:['На платформе','В тоннеле напротив знака «Остановка первого вагона»','В кабине машиниста','У входа на станцию'],c:1,e:'В тоннеле напротив знака «Остановка первого вагона» со стороны автодверей.'},
-{pt:'п.135',cat:'Двери',q:'Какой сигнал пульта означает «Открыть двери» (п.135)?',a:['Зелёный','Красный с сиреной','Жёлтый','Лунно-белый'],c:1,e:'Красный + сирена = немедленно открыть.'},
-{pt:'п.136',cat:'Двери',q:'Какой сигнал пульта означает «Закрыть двери» (п.136)?',a:['Красный','Зелёный','Жёлтый','Синий'],c:1,e:'Зелёный = разрешение закрыть двери.'},
-{pt:'п.137',cat:'Двери',q:'Какой звуковой сигнал при неисправности автодверей станции (п.137)?',a:['Один длинный','Два длинных и два коротких','Три коротких','Протяжная сирена'],c:1,e:'Два длинных и два коротких.'},
-{pt:'п.137',cat:'Двери',q:'Что делает работник при неисправности автодверей станции (п.137)?',a:['Ничего','Открывает первую действующую дверь, проверяет расположение напротив, открывает двери станции','Останавливает поезд','Вызывает пожарных'],c:1,e:'Открывает первую действующую дверь, убеждается в расположении напротив, открывает.'},
-// п.188
-{pt:'п.188',cat:'Оповестительный',q:'Какой оповестительный сигнал подаёт машинист (п.188)?',a:['Один короткий','Один длинный','Два длинных','Три коротких'],c:1,e:'Один длинный.'},
-{pt:'п.188',cat:'Оповестительный',q:'Подаётся ли оповестительный при проследовании станции без остановки (п.188)?',a:['Нет','Да','Только ночью','Только в тоннеле'],c:1,e:'Да, один длинный.'},
-{pt:'п.188',cat:'Оповестительный',q:'Как часто оповестительный при следовании в неправильном направлении/тумане (п.188)?',a:['Однократно','Повторяется периодически','Не подаётся','Три раза'],c:1,e:'Повторяется периодически.'},
-{pt:'п.188',cat:'Оповестительный',q:'Приближение к группе людей с каким сигналом фонаря требует оповестительного (п.188)?',a:['Красным','Прозрачно-белым','Зелёным','Жёлтым'],c:1,e:'С прозрачно-белым сигналом фонаря.'},
-// п.190-195
-{pt:'п.190',cat:'Тревоги',q:'Чем подаются сигналы тревоги (п.190)?',a:['Только сиренами','Гудками силовых установок, звуковыми сигналами, сиренами, рожками','Только свистками','Голосом'],c:1,e:'Все перечисленные средства.'},
-{pt:'п.191',cat:'Тревоги',q:'Формула сигнала «Общая тревога» (п.191)?',a:['1Д+2К','1Д+3К','1Д+1К','Сирена'],c:1,e:'Один длинный и три коротких.'},
-{pt:'п.191',cat:'Тревоги',q:'В каком случае подаётся «Общая тревога» (п.191)?',a:['При пожаре','При потере тормозного эффекта с угрозой наезда','При воздушной тревоге','При рад/хим'],c:1,e:'Препятствие, снятие напряжения, крушение, потеря тормозов.'},
-{pt:'п.192',cat:'Тревоги',q:'Формула сигнала «Пожарная тревога» (п.192)?',a:['1Д+1К','1Д+2К','1Д+3К','Сирена'],c:1,e:'Один длинный и два коротких.'},
-{pt:'п.193',cat:'Тревоги',q:'Как подаётся «Воздушная тревога» (п.193)?',a:['1Д+3К','Протяжное звучание сирен или ряд коротких ≥2 мин','1Д+1К','Свистки'],c:1,e:'Протяжные сирены или короткие звуки не менее 2 минут.'},
-{pt:'п.193',cat:'Тревоги',q:'Как повторяется воздушная тревога на станциях (п.193)?',a:['Не повторяется','Немедленно сиренами','Гудками','Молчание'],c:1,e:'Немедленно повторяется сиренами, объявляется по громкой связи.'},
-{pt:'п.194',cat:'Тревоги',q:'Формула «Радиационная опасность / Химическая тревога» на наземных путях (п.194)?',a:['1Д+2К','1Д+3К','1Д+1К свистками','Сирена'],c:2,e:'Свистками группами 1 длинный + 1 короткий, ≥2 мин.'},
-{pt:'п.195',cat:'Тревоги',q:'Как подаётся сигнал об окончании тревоги (п.195)?',a:['Гудками','По громкоговорящему оповещению','Миганием света','Свистками'],c:1,e:'Объявлением по сети громкоговорящего оповещения.'},
-// п.200-201
-{pt:'п.200',cat:'Аварийный',q:'Для чего служит аварийно-оповестительный сигнал (п.200)?',a:['Для отправления поезда','Для вызова работников в тоннеле при перерыве движения со снятием напряжения','Для манёвров','Для посадки пассажиров'],c:1,e:'Вызов работников в тоннеле в период перерыва со снятием напряжения.'},
-{pt:'п.201',cat:'Аварийный',q:'Как подаётся аварийно-оповестительный сигнал на перегон (п.201)?',a:['Гудками','Миганием рабочего освещения 1 минуту','Красными вспышками','Сиреной'],c:1,e:'Отключение/включение (мигание) освещения 1 минуту.'},
-{pt:'п.201',cat:'Аварийный',q:'Что должны сделать работники при аварийно-оповестительном сигнале (п.201)?',a:['Покинуть тоннель','Немедленно связаться с поездным диспетчером по тоннельной связи','Включить фонари','Ждать 5 минут'],c:1,e:'Немедленно связаться с диспетчером по тоннельной связи.'}
-];
-
-/* ================= РЕНДЕР ================= */
-function go(v,el){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(v).classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));el.classList.add('active')}
-
-function renderTheory(){
-const c=document.getElementById('theory');
-c.innerHTML=theory.map((b,i)=>`<div class="card">
-<h2>${b.title} <span class="ptag">${b.tags.join(' · ')}</span></h2>
-${b.intro||''}
-${b.fig?`<div class="fig">${b.fig}</div>`:''}
-${b.body}
-${b.mini?`<div class="mini"><h3>Мини-тест для закрепления</h3>${b.mini.map((m,j)=>`<div style="margin-bottom:14px"><div class="mini-q">${j+1}. ${m.q}</div><div class="mini-ans">${m.a.map((a,k)=>`<button class="mbtn" onclick="miniCheck(this,${k},${m.c})">${a}</button>`).join('')}</div><div class="mexp">💡 ${m.e}</div></div>`).join('')}</div>`:''}
-</div>`).join('');
-}
-function miniCheck(btn,k,c){const box=btn.parentElement;box.querySelectorAll('.mbtn').forEach(b=>b.disabled=true);btn.classList.add(k===c?'ok':'no');if(k!==c)box.children[c].classList.add('ok');box.nextElementSibling.classList.add('show')}
-
-function renderCheat(){
-document.getElementById('cheat').innerHTML=`<div class="card"><h2>📝 Что записать на бумагу</h2><p>Пропиши от руки эти ритмы и таблицы — моторная память при СДВГ закрепляет лучше чтения. Держи лист перед глазами.</p></div><div class="cheat-grid">${cheats.map(c=>`<div class="cheat"><h3>${c.t}</h3><div class="big">${c.big}</div><p>${c.p}</p></div>`).join('')}</div>`;
+function showView(n){
+var views=document.querySelectorAll('.view');
+for(var i=0;i<views.length;i++)views[i].classList.remove('active');
+var tabs=document.querySelectorAll('.tab');
+for(var i=0;i<tabs.length;i++)tabs[i].classList.remove('active');
+document.getElementById('view'+n).classList.add('active');
+document.getElementById('tab'+n).classList.add('active');
 }
 
-let qs=[],cur=0,sc=0,wr=0,ans=[];
-function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
-function startExam(){qs=shuffle(exam);cur=0;sc=0;wr=0;ans=[];document.getElementById('exam').innerHTML=`<div class="stats"><div class="stat"><div class="v" id="sC">0</div><div class="l">Верно</div></div><div class="stat"><div class="v" id="sW">0</div><div class="l">Ошибок</div></div><div class="stat"><div class="v" id="sP">0%</div><div class="l">Точность</div></div><div class="stat"><div class="v" id="sN">1/${qs.length}</div><div class="l">Вопрос</div></div></div><div class="pbar"><div class="pfill" id="pf"></div></div><div id="qArea"></div>`;renderQ()}
-function renderQ(){if(cur>=qs.length)return showRes();const q=qs[cur];const L=['А','Б','В','Г','Д'];document.getElementById('qArea').innerHTML=`<div class="card"><div class="qmeta"><span class="qb pt">📍 ${q.pt}</span><span class="qb cat">${q.cat}</span></div><div class="qtext">${q.q}</div><div class="ans">${q.a.map((a,i)=>`<button class="abtn" onclick="pick(${i})"><span class="lt">${L[i]}</span><span>${a}</span></button>`).join('')}</div><div class="exp" id="exp"><b>Пояснение:</b> ${q.e}</div><button class="nbtn" id="nb" onclick="nextQ()">${cur===qs.length-1?'🏁 Завершить':'Следующий →'}</button></div>`;upd()}
-function pick(i){const q=qs[cur];const b=document.querySelectorAll('#qArea .abtn');b.forEach(x=>x.disabled=true);if(i===q.c){b[i].classList.add('ok');sc++}else{b[i].classList.add('no');b[q.c].classList.add('ok');wr++}ans.push({q,ok:i===q.c,ua:i});document.getElementById('exp').classList.add('show');document.getElementById('nb').classList.add('show');upd()}
+var exam=[
+/* ===== ОПРЕДЕЛЕНИЕ ===== */
+{pt:"опред.",cat:"Сигнал",q:"Что такое сигнал по ПТЭ?",a:["Любой световой прибор","Условный видимый или звуковой знак, при помощи которого подается определенный приказ","Только показания светофора","Только звуковой гудок"],c:1,e:"Сигнал — условный видимый или звуковой знак, при помощи которого подается определенный приказ."},
+{pt:"опред.",cat:"Сигнал",q:"Какими бывают сигналы?",a:["Только видимыми","Только звуковыми","Видимыми и звуковыми","Тактильными"],c:2,e:"Сигналы бывают видимые и звуковые."},
+
+/* ===== П. 3.3 Уклоны ===== */
+{pt:"п.3.3",cat:"Уклоны",q:"На каком уклоне должны располагаться станции тоннельных и закрытых наземных участков строящихся линий?",a:["0,0015","0,003","0,005","Горизонтальной"],c:1,e:"На односкатном продольном уклоне 0,003."},
+{pt:"п.3.3",cat:"Уклоны",q:"Какой уклон допускается для трудных условий на станциях строящихся линий?",a:["до 0,003","до 0,005","до 0,008","до 0,01"],c:1,e:"Для трудных условий допускается уклон до 0,005."},
+{pt:"п.3.3",cat:"Уклоны",q:"При каком условии допускается расположение станций на горизонтальной площадке?",a:["При экономии материалов","При обеспечении отвода воды","По решению машиниста","Никогда"],c:1,e:"В обоснованных случаях — при условии обеспечения отвода воды."},
+{pt:"п.3.3",cat:"Уклоны",q:"На каком уклоне располагаются пути для оборота и отстоя подвижного состава?",a:["0,0015","0,003","0,005","0,008"],c:1,e:"На уклоне 0,003 с подъемом в сторону пассажирской платформы."},
+{pt:"п.3.3",cat:"Уклоны",q:"В какую сторону должен быть подъем на путях оборота и отстоя (общий случай)?",a:["В сторону тупиковых упоров","В сторону пассажирской платформы","В сторону перегона","Горизонтально"],c:1,e:"С подъемом в сторону пассажирской платформы."},
+{pt:"п.3.3",cat:"Уклоны",q:"На станциях до какого года пути оборота могут быть с подъемом в сторону тупиковых упоров?",a:["До 1970","До 1980","До 1985","До 1990"],c:1,e:"На станциях, построенных до 1980 года."},
+{pt:"п.3.3",cat:"Уклоны",q:"Какой максимальный уклон допускается на парковых путях?",a:["0,001","0,0015","0,003","0,005"],c:1,e:"Горизонтальная площадка или уклон не более 0,0015."},
+{pt:"п.3.3",cat:"Уклоны",q:"Парковые пути должны располагаться:",a:["На уклоне 0,003","На горизонтальной площадке или уклоне не более 0,0015","На уклоне 0,005","На односкатном уклоне 0,003"],c:1,e:"Горизонтальная площадка или уклон не более 0,0015."},
+
+/* ===== П. 5.1 Путевое развитие ===== */
+{pt:"п.5.1",cat:"Путевое разв.",q:"Что должно обеспечивать путевое развитие и техническое оснащение станций?",a:["Только пропускную способность","Пропускную способность, безопасность движения и производства маневров","Только безопасность","Только маневры"],c:1,e:"Заданную пропускную способность линий, безопасность движения поездов и производства маневров."},
+{pt:"п.5.1",cat:"Путевое разв.",q:"На сколько полезная длина пути оборота должна превышать расчетную длину поезда?",a:["Не менее 10 м","Не менее 20 м","Не менее 40 м","Не менее 60 м"],c:2,e:"Не менее чем на 40 м (на перспективное развитие)."},
+{pt:"п.5.1",cat:"Путевое разв.",q:"Полезная длина пути оборота измеряется от светофора до:",a:["Конца платформы","Изолирующего стыка у призмы тупикового упора","Входного светофора","Центра станции"],c:1,e:"До изолирующего стыка у призмы тупикового упора."},
+{pt:"п.5.1",cat:"Путевое разв.",q:"Полезная длина пути оборота рассчитывается по:",a:["Текущему парку поездов","Расчетной длине поезда на перспективное развитие","Длине платформы","Длине перегона"],c:1,e:"По расчетной длине поезда на перспективное развитие."},
+
+/* ===== П. 5.3 Платформы ===== */
+{pt:"п.5.3",cat:"Платформы",q:"На сколько длина платформы тоннельной станции должна превышать расчетную длину поезда?",a:["Не менее 4 м","Не менее 6 м","Не менее 10 м","Не менее 40 м"],c:1,e:"Не менее чем на 6 м."},
+{pt:"п.5.3",cat:"Платформы",q:"На сколько длина платформы станции на открытых наземных участках должна превышать расчетную длину поезда?",a:["6 м","10 м","4 м","12 м"],c:1,e:"Не менее чем на 10 м (для открытых и приравненных участков)."},
+{pt:"п.5.3",cat:"Платформы",q:"На каком расстоянии от открытого наземного участка станция считается приравненной к нему (по запасу платформы 10 м)?",a:["До 100 м","До 200 м","До 300 м","До 500 м"],c:2,e:"На расстоянии до 300 м от открытого наземного участка."},
+{pt:"п.5.3",cat:"Платформы",q:"На сколько длина платформы станций по проектам до 1981 г. должна превышать расчетную длину поезда?",a:["Не менее 4 м","Не менее 6 м","Не менее 10 м","Не менее 12 м"],c:0,e:"Не менее чем на 4 м (до реконструкции)."},
+{pt:"п.5.3",cat:"Платформы",q:"Какая высота пассажирской платформы от уровня головок рельсов?",a:["900 мм","1000 мм","1100 мм","1200 мм"],c:2,e:"1100 мм."},
+{pt:"п.5.3",cat:"Платформы",q:"Что может устанавливаться на пассажирской платформе для наблюдения за посадкой?",a:["Только камеры","Станционные зеркала или мониторы","Только мониторы","Ничего"],c:1,e:"Станционные зеркала или мониторы."},
+{pt:"п.5.3",cat:"Платформы",q:"Для чего устанавливаются зеркала/мониторы на платформе?",a:["Для рекламы","Для наблюдения за высадкой/посадкой и проследованием поезда","Для освещения","Для вентиляции"],c:1,e:"Для наблюдения за ходом высадки и посадки пассажиров, а также проследованием поезда по станции."},
+
+/* ===== П. 90 ===== */
+{pt:"п.90",cat:"Осмотры",q:"Как часто осматриваются сооружения станции?",a:["1 раз в квартал","1 раз в месяц","1 раз в год","1 раз в 2 месяца"],c:1,e:"Комиссией не реже 1 раза в месяц."},
+{pt:"п.90",cat:"Осмотры",q:"Как часто осматриваются узлы подвесных устройств?",a:["1 раз в месяц","1 раз в квартал","1 раз в год","1 раз в неделю"],c:1,e:"Не реже 1 раза в квартал."},
+{pt:"п.90",cat:"Осмотры",q:"Как часто проверяется план/профиль пути путеизмерителем?",a:["1 раз в квартал","1 раз в месяц","1 раз в год","1 раз в сутки"],c:1,e:"Не реже 1 раза в месяц."},
+{pt:"п.90",cat:"Осмотры",q:"Как часто проверяются габариты оборудования габвагоном?",a:["1 раз в месяц","1 раз в квартал","1 раз в год","1 раз в 2 года"],c:2,e:"Не реже 1 раза в год."},
+{pt:"п.90",cat:"Габариты",q:"Исключение из габарита приближения строений?",a:["Светофоры","Упоры тоннельных затворов","Кабели","Двери"],c:1,e:"Кроме упоров тоннельных затворов."},
+{pt:"п.90",cat:"Габариты",q:"Исключение из габарита приближения оборудования?",a:["Упоры затворов","Части устройств для непосредственного взаимодействия с составом","Фонари","Знаки"],c:1,e:"Кроме частей для взаимодействия с составом."},
+
+/* ===== П. 91 ===== */
+{pt:"п.91",cat:"Тоннель",q:"Что НЕ требуется к материалам обделки?",a:["Прочность","Долговечность","Звукоизоляция","Пожарная безопасность"],c:2,e:"Звукоизоляция не требуется."},
+{pt:"п.91",cat:"Тоннель",q:"Проверка обделки до 5 лет:",a:["1 раз в год","1 раз в 3 года","1 раз в 5 лет","1 раз в квартал"],c:0,e:"1 раз в год."},
+{pt:"п.91",cat:"Тоннель",q:"Проверка обделки 5-10 лет:",a:["1 раз в год","1 раз в 2 года","1 раз в 3 года","1 раз в 5 лет"],c:2,e:"1 раз в 3 года."},
+{pt:"п.91",cat:"Тоннель",q:"Проверка обделки более 10 лет:",a:["1 раз в 3 года","1 раз в 5 лет","1 раз в год","1 раз в 10 лет"],c:1,e:"1 раз в 5 лет."},
+{pt:"п.91",cat:"Тоннель",q:"Разрешается эксплуатация тоннелей с повреждённой обделкой?",a:["Да, с ограничением","Запрещается","Да, по распоряжению","Да, при ≤20 км/ч"],c:1,e:"Запрещается."},
+{pt:"п.91",cat:"Колея",q:"Номинальная ширина колеи:",a:["1500 мм","1520 мм","1524 мм","1548 мм"],c:1,e:"1520 мм."},
+{pt:"п.91",cat:"Колея",q:"Запрещённая ширина колеи:",a:["<1512 и >1548","<1520 и >1540","<1500 и >1550","<1515 и >1545"],c:0,e:"<1512 и >1548 мм."},
+{pt:"п.91",cat:"Колея",q:"Ширина колеи R>600 до 1200 м:",a:["1520 мм","1524 мм","1530 мм","1535 мм"],c:1,e:"1524 мм."},
+{pt:"п.91",cat:"Колея",q:"Ширина колеи R>400 до 600 м:",a:["1524 мм","1530 мм","1535 мм","1540 мм"],c:1,e:"1530 мм."},
+{pt:"п.91",cat:"Колея",q:"Ширина колеи R>125 до 400 м:",a:["1530 мм","1535 мм","1540 мм","1544 мм"],c:1,e:"1535 мм."},
+{pt:"п.91",cat:"Колея",q:"Ширина колеи R>100 до 125 м:",a:["1535 мм","1540 мм","1544 мм","1548 мм"],c:1,e:"1540 мм."},
+{pt:"п.91",cat:"Колея",q:"Ширина колеи R<100 м:",a:["1540 мм","1544 мм","1548 мм","1535 мм"],c:1,e:"1544 мм."},
+{pt:"п.91",cat:"Колея",q:"Отклонение по сужению:",a:["-2 мм","-4 мм","-6 мм","-8 мм"],c:1,e:"-4 мм."},
+{pt:"п.91",cat:"Колея",q:"Отклонение по уширению:",a:["+4 мм","+8 мм","+10 мм","+12 мм"],c:1,e:"+8 мм."},
+{pt:"п.91",cat:"Колея",q:"Отклонение по уширению на парковых:",a:["+8 мм","+10 мм","+12 мм","+6 мм"],c:1,e:"+10 мм."},
+{pt:"п.91",cat:"Рельсы",q:"Разница высот нитей на прямых:",a:["4 мм","6 мм","8 мм","10 мм"],c:1,e:"6 мм."},
+{pt:"п.91",cat:"Рельсы",q:"Возвышение наружной нити на кривых:",a:["60 мм","90 мм","120 мм","150 мм"],c:2,e:"120 мм."},
+{pt:"п.91",cat:"Рельсы",q:"Отклонение уровня нитей на кривых:",a:["2 мм","4 мм","6 мм","8 мм"],c:1,e:"4 мм."},
+{pt:"п.91",cat:"Рельсы",q:"Отступ рельсов от конструкций:",a:["10 мм","20 мм","30 мм","50 мм"],c:2,e:"30 мм."},
+{pt:"п.91",cat:"Рельсы",q:"Рельсы на деповских путях должны быть:",a:["Заземлены","Электрически изолированы","Сварены","Соединены с трубопроводами"],c:1,e:"Электрически изолированы от конструкций и заземлённых устройств."},
+
+/* ===== П. 92 ===== */
+{pt:"п.92",cat:"Стрелки",q:"Марка на всех путях, кроме парковых:",a:["1/5","1/6","1/9","2/9"],c:2,e:"Не круче 1/9."},
+{pt:"п.92",cat:"Стрелки",q:"Марка на парковых:",a:["1/9","1/6","1/5","2/9"],c:2,e:"Не круче 1/5."},
+{pt:"п.92",cat:"Стрелки",q:"Марка на всех, кроме главных:",a:["1/9","1/6","1/5","2/9"],c:1,e:"Допускается 1/6."},
+{pt:"п.92",cat:"Стрелки",q:"Марка глухих пересечений:",a:["1/9","1/6","1/5","2/9"],c:3,e:"Не круче 2/9."},
+{pt:"п.92",cat:"Стрелки",q:"Стрелочные переводы должны соответствовать:",a:["Скорости","Типу рельсов","Длине поезда","Напряжению"],c:1,e:"Типу рельсов, уложенных в путь."},
+
+/* ===== П. 105-108 ===== */
+{pt:"п.105",cat:"Приборы",q:"Что НЕ входит в сигнальные приборы?",a:["Светофоры","Флаги","Сирены","Знаки"],c:2,e:"Сирены не входят в перечень приборов п.105."},
+{pt:"п.106",cat:"Сигналы",q:"Три вида видимых сигналов:",a:["Утро, день, вечер","Ночь, круг, день","Стат, динам, миг","Осн, доп, рез"],c:1,e:"Ночные, круглосуточные, дневные."},
+{pt:"п.107",cat:"Сигналы",q:"При какой видимости ночные днём?",a:["<100 м","<200 м","<300 м","<500 м"],c:1,e:"<200 м."},
+{pt:"п.108",cat:"Сигналы",q:"Что обязан не допускать перевозчик?",a:["Движение поездов","Объекты, мешающие восприятию сигналов","Работу светофоров","Присутствие людей"],c:1,e:"Объектов, мешающих восприятию или искажающих сигналы."},
+
+/* ===== П. 109-113 ===== */
+{pt:"п.109",cat:"Светофоры",q:"Где входной светофор?",a:["На станции","Перед станцией","На перегоне","В депо"],c:1,e:"Перед станцией."},
+{pt:"п.109",cat:"Светофоры",q:"Где выходной светофор?",a:["Перед станцией","На станции","На перегоне","В тоннеле"],c:1,e:"На станции."},
+{pt:"п.109",cat:"Светофоры",q:"Где проходной светофор?",a:["Перед станцией","На станции","На перегоне","В депо"],c:2,e:"На перегоне."},
+{pt:"п.110",cat:"Светофоры",q:"Какой для манёвров?",a:["Входной","Выходной","Проходной","Маневровый"],c:3,e:"Маневровый."},
+{pt:"п.119",cat:"Светофоры",q:"Полос на табличке повторительного:",a:["1","2","3","4"],c:0,e:"1 полоса."},
+{pt:"п.120",cat:"Светофоры",q:"Полос на табличке резервного:",a:["1","2","3","4"],c:1,e:"2 полосы."},
+{pt:"п.121",cat:"Светофоры",q:"Полос на табличке предупредительного:",a:["1","2","3","4"],c:2,e:"3 полосы."},
+{pt:"п.120",cat:"Светофоры",q:"Когда включается резервный светофор?",a:["При перегрузке","При погасании сигналов на основном","При тумане","По команде"],c:1,e:"При погасании сигналов на основном."},
+{pt:"п.111",cat:"Светофоры",q:"Где резервный на правосторонних кривых?",a:["Слева","Справа в створе с основным левосторонним","Над основным","Под основным"],c:1,e:"Справа в створе с основным левосторонним."},
+{pt:"п.112",cat:"Светофоры",q:"Может ли один светофор совмещать назначения?",a:["Нет","Да","Только входной+выходной","По разрешению"],c:1,e:"Да: входной+маневровый, проходной+ограждения, выходной+ограждения."},
+
+/* ===== П. 114-118 ===== */
+{pt:"п.115",cat:"Обозначения",q:"Обозначение автоблокировки:",a:["Буквы","Цифры","Буквы+цифры","Цвет"],c:1,e:"Цифрами. Полуавтоматика — буквами."},
+{pt:"п.115",cat:"Обозначения",q:"Буква для габаритных устройств:",a:["М","Г","К","Н"],c:1,e:"«Г»."},
+{pt:"п.116",cat:"Обозначения",q:"Ограждение в неправильном направлении:",a:["М","МК","Н","Г"],c:1,e:"«МК»+номер."},
+{pt:"п.118",cat:"Обозначения",q:"Что означают «Н» и «Ч»?",a:["Ночной/часовой","Нечёт/чёт направление","Новый/частичный","Нижний/верхний"],c:1,e:"Нечётное/чётное направление при двухстороннем движении."},
+{pt:"п.117",cat:"Ограждение",q:"Сигнал светофоров ограждения:",a:["Жёлтый","Красный (или два)","Зелёный","Белый"],c:1,e:"Один красный (или два) — «Стой!»."},
+{pt:"п.117",cat:"Ограждение",q:"Жёлтый на ограждении в неправильном направлении означает:",a:["Стой","Металлоконструкция исправна, разрешается проезжать","Готовность","Манёвр"],c:1,e:"Металлоконструкция в исправном состоянии, разрешается проезжать."},
+
+/* ===== П. 122-124 ===== */
+{pt:"п.122",cat:"Опасность",q:"Обозначение сигнала опасности:",a:["СО","ОП","ОС","СТ"],c:1,e:"Табличкой «ОП»."},
+{pt:"п.122",cat:"Опасность",q:"Какой сигнал постоянно подаёт «ОП»?",a:["Жёлтый","Красный","Зелёный","Два жёлтых"],c:1,e:"Постоянно один красный — «Стой!»."},
+{pt:"п.123",cat:"Опасность",q:"Что подаёт ДОП при стрелке не по главному?",a:["Красный пост","Красный миг","Жёлтый миг","Два красных"],c:1,e:"Один красный мигающий."},
+{pt:"п.123",cat:"Опасность",q:"Состояние ДОП по главному пути:",a:["Красный миг","Жёлтый","Выключен и значения не имеет","Зелёный"],c:2,e:"Выключен и сигнального значения не имеет."},
+{pt:"п.124",cat:"Опасность",q:"Как закрепляются недействующие светофоры?",a:["1 планка","2 планки","3 планки","Замок"],c:1,e:"Двумя планками."},
+
+/* ===== П. 125-127 ===== */
+{pt:"п.125",cat:"АЛС",q:"Что показывает АЛС-АРС?",a:["Тек. скорость","Макс. допустимую","Расстояние","Время"],c:1,e:"Максимально допустимую скорость."},
+{pt:"п.126",cat:"АЛС",q:"Что означает «0»?",a:["Едь","Стой!","Уст. скорость","Готовность"],c:1,e:"«Стой! Требуется остановка»."},
+{pt:"п.126",cat:"АЛС",q:"Что означает «ОЧ»?",a:["≤20","Стой!+причина","Уст. скорость","Манёвр"],c:1,e:"Стой! + впереди беда (занято/излом/нет маршрута)."},
+{pt:"п.126",cat:"АЛС",q:"Что означает чередование «0» и «ОЧ»?",a:["≤10","Стой!","Готовность","Осторожно"],c:1,e:"Стой! Требуется остановка."},
+{pt:"п.127",cat:"АВ",q:"Один зелёный:",a:["Готовность","Уст. скорость","≤60","Стой"],c:1,e:"Установленная скорость."},
+{pt:"п.127",cat:"АВ",q:"Один жёлтый:",a:["Уст. скорость","Готовность, след. закрыт","Стой","≤60"],c:1,e:"С готовностью остановиться, следующий закрыт."},
+{pt:"п.127",cat:"АВ",q:"Ж+З в тоннеле:",a:["≤25","≤35","≤60","Уст."],c:2,e:"≤60 км/ч."},
+{pt:"п.127",cat:"АВ",q:"Ж+З на наземных:",a:["≤60","≤35","≤25","Уст."],c:2,e:"≤25 км/ч."},
+{pt:"п.127",cat:"АВ",q:"Два жёлтых:",a:["≤60","≤35, след. закрыт","≤35, след. открыт","Парк"],c:1,e:"≤35, отклонение по стрелке, следующий закрыт."},
+{pt:"п.127",cat:"АВ",q:"Два жёлтых, верх мигает:",a:["≤35, след. закрыт","≤35, след. открыт","Парк","Стой"],c:1,e:"≤35, отклонение, следующий открыт."},
+{pt:"п.127",cat:"АВ",q:"Жёлтый мигающий:",a:["Готовность","Парк, след. попутный открыт","≤35","Стой"],c:1,e:"На парковые (деповские) пути, следующий попутный открыт."},
+{pt:"п.127",cat:"АВ",q:"Красный+жёлтый:",a:["Готовность","≤20","Стой!","Парк"],c:2,e:"Стой! Запрещается проезжать."},
+{pt:"п.127",cat:"АВ",q:"Один красный:",a:["Осторожно","Стой!","≤20","Готовность"],c:1,e:"Стой! Запрещается проезжать."},
+{pt:"п.127",cat:"Приоритет",q:"Если АЛС > светофора:",a:["По АЛС","По светофору","Средняя","Стой"],c:1,e:"Скорость должна соответствовать сигналу светофора."},
+{pt:"п.127",cat:"Приоритет",q:"Состав без АЛС:",a:["По АЛС","По АВ","≤20","Стой"],c:1,e:"По сигналам автоблокировки."},
+
+/* ===== П. 128-130 ===== */
+{pt:"п.128",cat:"Режим",q:"АВ, где АЛС основное:",a:["Вкл","Откл","Ночь","День"],c:1,e:"Нормально отключена."},
+{pt:"п.128",cat:"Режим",q:"Синий с исправным АЛС:",a:["Стой","По АЛС","≤20","Манёвр"],c:1,e:"Разрешается движение по показаниям АЛС-АРС."},
+{pt:"п.128",cat:"Режим",q:"Скорость при синем и «0/ОЧ»:",a:["≤10","≤20","≤35","≤60"],c:1,e:"≤20 км/ч после остановки."},
+{pt:"п.128",cat:"Режим",q:"Синий со сломанным АЛС:",a:["≤20","Стой, включи АВ","По светофору","Манёвр"],c:1,e:"Стой! Требуется включение сигналов автоблокировки."},
+{pt:"п.129",cat:"Пригл",q:"Как выглядит пригласительный?",a:["Красный миг","Лунно-белый миг","Жёлтый миг","Зелёный миг"],c:1,e:"Один лунно-белый мигающий."},
+{pt:"п.129",cat:"Пригл",q:"Скорость пригласительного:",a:["≤10","≤20","≤25","≤35"],c:1,e:"≤20 км/ч."},
+{pt:"п.129",cat:"Пригл",q:"Когда НЕ открывается пригласительный?",a:["При зелёном","Неправ. главный + стрелки без контр.","При жёлтом","В тоннеле"],c:1,e:"Два случая: неправильный главный + стрелки без контроля."},
+{pt:"п.129",cat:"Пригл",q:"Замена в тоннелях:",a:["Красный фонарь","Фонарь «20 км»","Жёлтый фонарь","Звук"],c:1,e:"Немигающий фонарь «20 км» на молочно-белом стекле."},
+{pt:"п.129",cat:"Пригл",q:"До чего пригласительный при манёврах?",a:["До конца перегона","До след. светофора или конца маневр. маршрута","До станции","До депо"],c:1,e:"До следующего светофора или конца маневрового маршрута."},
+{pt:"п.130",cat:"Пригл",q:"Где на мачтовом с маршрутным?",a:["В голове","Под основной","Под маршрутным","Над маршрутным"],c:2,e:"Под маршрутным указателем."},
+
+/* ===== П. 135-137 ===== */
+{pt:"п.135",cat:"Двери",q:"Где пульт управления дверьми?",a:["Платформа","Тоннель напротив «Остановка первого вагона»","Кабина","Вход"],c:1,e:"В тоннеле напротив знака «Остановка первого вагона»."},
+{pt:"п.135",cat:"Двери",q:"Сигнал «Открыть двери»:",a:["Зелёный","Красный+сирена","Жёлтый","Лунно-белый"],c:1,e:"Красный сигнал лампы пульта с одновременным включением сирены."},
+{pt:"п.136",cat:"Двери",q:"Сигнал «Закрыть двери»:",a:["Красный","Зелёный","Жёлтый","Синий"],c:1,e:"Зелёный сигнал лампы пульта."},
+{pt:"п.137",cat:"Двери",q:"Сигнал при неисправности дверей:",a:["1 длинный","2Д+2К","3 коротких","Сирена"],c:1,e:"Два длинных и два коротких."},
+{pt:"п.137",cat:"Двери",q:"Что делает работник при неисправности дверей?",a:["Ничего","Открывает первую действующую дверь, проверяет расположение напротив, открывает","Останавливает поезд","Вызывает пожарных"],c:1,e:"Открывает первую действующую дверь, убеждается в расположении напротив, открывает двери станции."},
+
+/* ===== П. 188 ===== */
+{pt:"п.188",cat:"Оповест",q:"Оповестительный сигнал:",a:["1 короткий","1 длинный","2 длинных","3 коротких"],c:1,e:"Один длинный."},
+{pt:"п.188",cat:"Оповест",q:"При тумане/дыме:",a:["1 раз","Периодически","Не подаётся","3 раза"],c:1,e:"Повторяется периодически."},
+{pt:"п.188",cat:"Оповест",q:"Подаётся ли при проследовании станции без остановки?",a:["Нет","Да","Только ночью","Только в тоннеле"],c:1,e:"Да, один длинный."},
+{pt:"п.188",cat:"Оповест",q:"Приближение к группе людей с каким сигналом фонаря?",a:["Красным","Прозрачно-белым","Зелёным","Жёлтым"],c:1,e:"С прозрачно-белым сигналом фонаря."},
+
+/* ===== П. 190-195 ===== */
+{pt:"п.190",cat:"Тревоги",q:"Чем подаются сигналы тревоги?",a:["Только сиренами","Гудками, звуковыми сигналами, сиренами, рожками","Только свистками","Голосом"],c:1,e:"Все перечисленные средства."},
+{pt:"п.191",cat:"Тревоги",q:"Общая тревога:",a:["1Д+2К","1Д+3К","1Д+1К","Сирена"],c:1,e:"Один длинный + три коротких."},
+{pt:"п.191",cat:"Тревоги",q:"В каком случае подаётся «Общая тревога»?",a:["При пожаре","При потере тормозного эффекта с угрозой наезда","При воздушной","При рад/хим"],c:1,e:"Препятствие, снятие напряжения, крушение, потеря тормозов."},
+{pt:"п.192",cat:"Тревоги",q:"Пожарная тревога:",a:["1Д+1К","1Д+2К","1Д+3К","Сирена"],c:1,e:"Один длинный + два коротких."},
+{pt:"п.193",cat:"Тревоги",q:"Воздушная тревога:",a:["1Д+3К","Сирена ≥2 мин","1Д+1К","Свистки"],c:1,e:"Протяжное звучание сирен или ряд коротких ≥2 мин."},
+{pt:"п.193",cat:"Тревоги",q:"Как повторяется воздушная тревога на станциях?",a:["Не повторяется","Немедленно сиренами","Гудками","Молчание"],c:1,e:"Немедленно повторяется сиренами, объявляется по громкой связи."},
+{pt:"п.194",cat:"Тревоги",q:"Рад/Хим на наземных:",a:["1Д+2К","1Д+3К","1Д+1К свистками","Сирена"],c:2,e:"Свистками группами 1 длинный + 1 короткий, ≥2 мин."},
+{pt:"п.195",cat:"Тревоги",q:"Как подаётся отбой тревоги?",a:["Гудками","По громкоговорящему оповещению","Миганием","Свистками"],c:1,e:"Объявлением по сети громкоговорящего оповещения."},
+
+/* ===== П. 200-201 ===== */
+{pt:"п.200",cat:"Аварийн",q:"Для чего аварийно-оповестительный сигнал?",a:["Для отправления","Для вызова работников в тоннеле при перерыве со снятием напряжения","Для манёвров","Для посадки"],c:1,e:"Вызов работников в тоннеле в период перерыва со снятием напряжения."},
+{pt:"п.201",cat:"Аварийн",q:"Как подаётся аварийно-оповестительный на перегон?",a:["Гудками","Миганием освещения 1 мин","Красными вспышками","Сиреной"],c:1,e:"Отключение/включение (мигание) освещения 1 минуту."},
+{pt:"п.201",cat:"Аварийн",q:"Действия при аварийном сигнале?",a:["Покинуть тоннель","Немедленно связаться с поездным диспетчером по тоннельной связи","Включить фонари","Ждать 5 мин"],c:1,e:"Немедленно связаться с поездным диспетчером по тоннельной связи."}
+];
+
+var qs=[],cur=0,sc=0,wr=0,ans=[];
+
+function shuffle(a){var x=a.slice();for(var i=x.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=x[i];x[i]=x[j];x[j]=t}return x}
+
+function startTest(){
+qs=shuffle(exam);cur=0;sc=0;wr=0;ans=[];
+document.getElementById('startScreen').style.display='none';
+document.getElementById('testScreen').style.display='block';
+document.getElementById('resultScreen').style.display='none';
+renderQ();
+}
+
+function renderQ(){
+if(cur>=qs.length)return showRes();
+var q=qs[cur];
+var L=['А','Б','В','Г','Д'];
+var html='<div class="qcard"><div class="qmeta"><span class="qb pt">📍 '+q.pt+'</span><span class="qb cat">'+q.cat+'</span></div>';
+html+='<div class="qtext">'+q.q+'</div>';
+for(var i=0;i<q.a.length;i++){
+html+='<button class="abtn" onclick="pick('+i+')"><span style="display:inline-flex;width:22px;height:22px;border-radius:50%;background:#e0e0e0;align-items:center;justify-content:center;font-weight:700;font-size:12px;margin-right:8px">'+L[i]+'</span>'+q.a[i]+'</button>';
+}
+html+='<div class="exp" id="exp">💡 '+q.e+'</div>';
+html+='<button class="nbtn" id="nb" onclick="nextQ()">'+(cur===qs.length-1?'✓ Завершить':'Дальше →')+'</button></div>';
+document.getElementById('qArea').innerHTML=html;
+upd();
+}
+
+function pick(i){
+var q=qs[cur];
+var btns=document.querySelectorAll('#qArea .abtn');
+for(var j=0;j<btns.length;j++)btns[j].disabled=true;
+if(i===q.c){btns[i].classList.add('ok');sc++;ans.push({q:q,ok:true,ua:i})}
+else{btns[i].classList.add('no');btns[q.c].classList.add('ok');wr++;ans.push({q:q,ok:false,ua:i})}
+document.getElementById('exp').classList.add('show');
+document.getElementById('nb').classList.add('show');
+upd();
+}
+
 function nextQ(){cur++;renderQ()}
-function upd(){document.getElementById('sC').textContent=sc;document.getElementById('sW').textContent=wr;const t=sc+wr;document.getElementById('sP').textContent=(t?Math.round(sc/t*100):0)+'%';document.getElementById('sN').textContent=(cur+1)+'/'+qs.length;document.getElementById('pf').style.width=(cur/qs.length*100)+'%'}
-function showRes(){const pct=Math.round(sc/qs.length*100);let msg,em;if(pct>=90){msg='Отлично — готов к сдаче!';em='🏆'}else if(pct>=75){msg='Хорошо, есть пробелы';em='👍'}else if(pct>=60){msg='Неплохо, нужна повторка';em='⚠️'}else{msg='Нужно учить заново';em='📚'}
-const cats={};exam.forEach(q=>{if(!cats[q.cat])cats[q.cat]={n:0,c:0}});ans.forEach(a=>{cats[a.q.cat].n++;if(a.ok)cats[a.q.cat].c++});
-let bh='';for(const k in cats){const p=Math.round(cats[k].c/cats[k].n*100);const col=p>=80?'#10b981':p>=60?'#fbbf24':'#ef4444';bh+=`<div class="bstat"><div class="bi">📊</div><div class="bn">${k}<div class="bb"><div class="bf" style="width:${p}%;background:${col}"></div></div></div><div class="bs">${cats[k].c}/${cats[k].n}</div></div>`}
-const mis=ans.filter(a=>!a.ok);let mh='';if(mis.length){mh=`<h2 style="color:#fff;font-size:18px;margin:20px 0 12px">❌ Разбор ошибок</h2>`+mis.map(m=>`<div class="mist"><div class="mq">📍 ${m.q.pt} — ${m.q.q}</div><div class="ma">Твой ответ: ${m.q.a[m.ua]}</div><div class="mc">Правильно: ${m.q.a[m.q.c]}</div></div>`).join('')}else{mh=`<h2 style="color:#10b981;font-size:18px;margin:20px 0">🎯 Ошибок нет!</h2>`}
-document.getElementById('exam').innerHTML=`<div class="card res"><div class="circ"><div class="n">${sc}/${qs.length}</div><div class="p">${pct}%</div></div><h2>${em} ${msg}</h2><p class="msg">Всего вопросов: ${qs.length}</p>${bh}${mh}<button class="bigbtn" onclick="startExam()" style="margin-top:20px">🔄 Пройти заново (новый порядок)</button></div>`}
 
-function initExam(){document.getElementById('exam').innerHTML=`<div class="start"><h2>🎓 Экзамен по ПТЭ</h2><p>${exam.length} вопросов по пунктам 90–201.<br>Случайный порядок · указание пункта ПТЭ · разбор ошибок · статистика по темам.</p><button class="bigbtn" onclick="startExam()">Начать экзамен</button></div>`}
+function upd(){
+document.getElementById('sC').textContent=sc;
+document.getElementById('sW').textContent=wr;
+var t=sc+wr;
+document.getElementById('sP').textContent=(t?Math.round(sc/t*100):0)+'%';
+document.getElementById('sN').textContent=(cur+1);
+document.getElementById('pf').style.width=(cur/qs.length*100)+'%';
+}
 
-renderTheory();renderCheat();initExam();
+function showRes(){
+var pct=Math.round(sc/qs.length*100);
+var msg,em;
+if(pct>=90){msg='Отлично — готов к сдаче!';em='🏆'}
+else if(pct>=75){msg='Хорошо, есть пробелы';em='👍'}
+else if(pct>=60){msg='Неплохо, нужна повторка';em='⚠️'}
+else{msg='Нужно учить заново';em='📚'}
+var cats={};
+for(var i=0;i<exam.length;i++){var cat=exam[i].cat;if(!cats[cat])cats[cat]={n:0,c:0}}
+for(var i=0;i<ans.length;i++){cats[ans[i].q.cat].n++;if(ans[i].ok)cats[ans[i].q.cat].c++}
+var bh='<h2 style="font-size:16px;color:#007aff;margin:15px 0 10px;text-align:left">📊 Статистика по темам</h2>';
+for(var k in cats){
+var p=Math.round(cats[k].c/cats[k].n*100);
+var col=p>=80?'#4caf50':p>=60?'#ff9800':'#f44336';
+bh+='<div class="bstat"><div class="bn">'+k+'<div class="bb"><div class="bf" style="width:'+p+'%;background:'+col+'"></div></div></div><div class="bs">'+cats[k].c+'/'+cats[k].n+'</div></div>';
+}
+var mis=[];
+for(var i=0;i<ans.length;i++){if(!ans[i].ok)mis.push(ans[i])}
+var mh='';
+if(mis.length){
+mh='<h2 style="font-size:16px;color:#f44336;margin:15px 0 10px;text-align:left">❌ Разбор ошибок ('+mis.length+')</h2>';
+for(var i=0;i<mis.length;i++){
+var m=mis[i];
+mh+='<div class="mist"><div class="mq">📍 '+m.q.pt+' — '+m.q.q+'</div><div class="ma">Твой ответ: '+m.q.a[m.ua]+'</div><div class="mc">Правильно: '+m.q.a[m.q.c]+'</div></div>';
+}
+}else{
+mh='<h2 style="font-size:16px;color:#4caf50;margin:15px 0;text-align:left">🎯 Ошибок нет! Идеально!</h2>';
+}
+var html='<div class="circ"><div class="n">'+sc+'/'+qs.length+'</div><div class="p">'+pct+'%</div></div>';
+html+='<h2 style="font-size:18px;color:#007aff">'+em+' '+msg+'</h2>';
+html+='<p style="color:#666;margin:8px 0">Всего вопросов: '+qs.length+'</p>';
+html+=bh+mh;
+html+='<button class="bigbtn" onclick="startTest()" style="margin-top:15px">🔄 Пройти заново</button>';
+document.getElementById('testScreen').style.display='none';
+document.getElementById('resultScreen').style.display='block';
+document.getElementById('resultScreen').innerHTML=html;
+}
 </script>
 </body>
 </html>
