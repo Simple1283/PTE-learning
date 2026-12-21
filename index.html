@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05070b">
+<meta name="description" content="Учебный материал по выбранным пунктам Правил технической эксплуатации метрополитена и экзаменационный тренажёр.">
+<title>ПТЭ метрополитена — учебный материал и экзамен</title>
+<style>
+:root{--ink:#172b3b;--muted:#607384;--nav:#183b55;--nav2:#244e69;--teal:#087f78;--teal-soft:#e8f5f2;--gold:#d79b32;--red:#b9303e;--paper:#f4f7f9;--line:#dce5eb;--white:#fff;--shadow:0 8px 26px rgba(20,46,66,.07);--radius:15px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.62 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}button,select{font:inherit}button{cursor:pointer}.wrap{max-width:1160px;margin:auto;padding:0 22px}.top{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}.top-inner{padding:27px 0 25px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}.eyebrow{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--teal);font-weight:800}.top h1{font-size:clamp(25px,4vw,36px);line-height:1.12;margin:7px 0 8px;letter-spacing:-.03em}.top p{margin:0;color:var(--muted);max-width:720px}.summary{display:flex;gap:10px;flex-shrink:0}.summary div{border:1px solid var(--line);background:#f7fafb;border-radius:10px;padding:9px 13px;min-width:94px}.summary b{display:block;font-size:23px;line-height:1.2;color:var(--nav)}.summary span{font-size:11px;color:var(--muted)}.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 3px 12px rgba(15,35,50,.04)}.tabs-inner{display:flex;gap:8px;padding:9px 0}.tab{border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 15px;border-radius:10px;font-weight:700;font-size:14px}.tab.active{background:var(--teal-soft);border-color:#cce9e3;color:#075e59}.tab:hover{background:#f0f5f7}.view{display:none;padding:26px 0 54px}.view.active{display:block}.lead{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:19px 21px;box-shadow:var(--shadow);margin-bottom:20px}.lead h2{margin:0 0 5px;font-size:20px}.lead p{margin:0;color:var(--muted)}.module{margin:22px 0 27px}.module-head{display:flex;align-items:center;gap:12px;margin:0 0 12px}.module-num{width:34px;height:34px;border-radius:10px;background:var(--nav);color:white;display:grid;place-items:center;font-weight:800}.module-head h3{margin:0;font-size:19px}.module-head small{display:block;color:var(--muted);font-size:12px}.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.topic{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 17px;box-shadow:0 3px 13px rgba(25,49,66,.035)}.topic.full{grid-column:1/-1}.topic-top{display:flex;align-items:center;gap:9px;margin-bottom:8px}.point{background:#e8eef3;color:#25465c;border-radius:7px;padding:3px 7px;font-size:12px;font-weight:800;white-space:nowrap}.topic h4{margin:0;font-size:15px}.topic p{margin:6px 0;color:#42596a;font-size:13.5px}.topic ul{padding-left:19px;margin:7px 0;color:#42596a;font-size:13.5px}.topic li{margin:4px 0}.def{border-left:4px solid var(--teal);background:var(--teal-soft);padding:13px 15px;border-radius:0 11px 11px 0;margin-top:10px}.def strong{color:#075e59}.diagram{margin:12px 0 4px;background:#f7fafb;border:1px solid #e6edf1;border-radius:11px;padding:10px;overflow:hidden}.diagram svg{width:100%;height:auto;display:block}.keyline{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.key{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);padding:5px 8px;border-radius:8px;background:#fff;font-size:12px;color:#42596a}.dot{height:9px;width:9px;border-radius:50%;display:inline-block}.cheat-intro{display:flex;align-items:center;justify-content:space-between;gap:15px}.cheat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cheat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:0 3px 13px rgba(25,49,66,.035)}.cheat h3{font-size:14px;margin:0 0 7px}.cheat .big{font-size:22px;font-weight:850;letter-spacing:.02em;color:var(--teal);line-height:1.3;margin:5px 0}.cheat p{font-size:12.5px;color:var(--muted);margin:7px 0 0}.cheat .ref{margin-top:9px;font-size:11px;color:#84939e}.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--teal);color:white;font-weight:750}.btn:hover{filter:brightness(.96)}.btn.secondary{background:#edf3f6;color:#27485e;border:1px solid #dce5eb}.btn:disabled{opacity:.45;cursor:not-allowed}.exam-box{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow)}.exam-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}.control label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px}.control select{width:100%;border:1px solid #cedbe3;border-radius:9px;background:#fff;padding:10px;color:var(--ink)}.exam-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.empty{text-align:center;padding:30px 12px;color:var(--muted)}.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:5px}.stats{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px}.stat{background:#f0f5f7;border-radius:9px;padding:7px 11px;font-size:12px;color:#4f6574}.stat b{color:var(--ink)}.progress{height:6px;background:#e8eef2;border-radius:10px;overflow:hidden;margin:12px 0 18px}.progress span{height:100%;display:block;background:var(--teal);width:0;transition:width .2s}.question-meta{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.tag{font-size:11px;font-weight:800;padding:4px 8px;border-radius:7px;background:#eef3f6;color:#3d5a6e}.question h3{font-size:18px;line-height:1.45;margin:0 0 15px;color:#142d3e}.answers{display:grid;gap:8px}.answer{display:flex;align-items:flex-start;gap:10px;text-align:left;width:100%;border:1px solid #dbe5ea;background:#fff;border-radius:10px;padding:11px 12px;color:var(--ink)}.answer:hover:not(:disabled){border-color:#7bbdb4;background:#f7fcfb}.letter{width:25px;height:25px;border-radius:7px;background:#edf2f5;color:#486172;display:grid;place-items:center;font-weight:800;font-size:12px;flex-shrink:0}.answer.correct{border-color:#3c9b73;background:#eff9f3;color:#17633f}.answer.correct .letter{background:#3c9b73;color:#fff}.answer.wrong{border-color:#d66b72;background:#fff3f3;color:#92333a}.answer.wrong .letter{background:#c54d55;color:#fff}.answer:disabled{cursor:default}.explain{display:none;margin-top:13px;padding:12px 14px;background:#f2f7f8;border-left:3px solid var(--teal);border-radius:0 9px 9px 0;font-size:13px;color:#42596a}.explain.show{display:block}.explain b{color:var(--ink)}.question-nav{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:15px}.result{text-align:center;padding:22px 10px}.result-score{font-size:45px;font-weight:900;color:var(--teal);line-height:1.2}.result h3{margin:8px 0 4px;font-size:22px}.result p{margin:4px 0 16px;color:var(--muted)}.mistakes{text-align:left;margin-top:20px}.mistakes h4{font-size:15px}.mistake{padding:10px 12px;background:#fff5f5;border:1px solid #f1dada;border-radius:9px;margin:7px 0;font-size:13px}.mistake strong{display:block;margin-bottom:3px}.hide{display:none!important}
+@media(max-width:800px){.top-inner{align-items:flex-start;flex-direction:column}.summary{width:100%}.summary div{flex:1}.topic-grid{grid-template-columns:1fr}.topic.full{grid-column:auto}.cheat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.exam-controls{grid-template-columns:1fr 1fr}.exam-actions{grid-column:1/-1}}
+@media(max-width:520px){.wrap{padding:0 14px}.top-inner{padding:22px 0}.tabs-inner{gap:4px}.tab{flex:1;padding:9px 7px;font-size:12px}.view{padding-top:17px}.summary div{padding:8px 10px;min-width:0}.summary b{font-size:20px}.cheat-grid{grid-template-columns:1fr}.exam-controls{grid-template-columns:1fr}.exam-actions{grid-column:auto}.question h3{font-size:16px}.exam-box{padding:13px}}
+@media print{.tabs,.exam-actions,.btn{display:none!important}.view{display:block!important}.topic,.cheat{break-inside:avoid;box-shadow:none}.top{background:#fff;color:#111}.top p,.eyebrow{color:#444}.summary{display:none}.foot{break-before:page}}
+
+.marker-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.marker-card{background:#f7fafb;border:1px solid #e1e9ee;border-radius:10px;padding:12px;text-align:center}
+.marker-card svg{display:block;width:100%;max-width:140px;height:auto;margin:0 auto 8px}
+.marker-card b{display:block;font-size:13px;color:#233f53}
+.marker-card span{display:block;color:#607384;font-size:12px}
+.analysis{margin-top:15px;display:grid;gap:10px}
+.analysis-block{padding:13px 15px;border:1px solid #e0e8ed;border-radius:10px;background:#fbfcfd}
+.analysis-block h4{margin:0 0 5px;font-size:13px;color:#26485f}
+.analysis-block p{margin:0;color:#465e6e;font-size:13px;line-height:1.6}
+.analysis-block.good{background:#f0f8f3;border-color:#cfe7d8}
+.analysis-block.good h4{color:#17633f}
+.analysis-block.bad{background:#fff5f5;border-color:#efd6d8}
+.analysis-block.bad h4{color:#97343d}
+.analysis-status{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.analysis-status .status{font-weight:850;font-size:15px}
+.analysis-status .point-ref{font-weight:800;font-size:12px;color:#38586c;background:#edf3f6;border-radius:7px;padding:5px 8px}
+@media(max-width:600px){.marker-panel{grid-template-columns:1fr}.marker-card{display:flex;align-items:center;gap:14px;text-align:left}.marker-card svg{width:88px;margin:0}.marker-card span{font-size:12px}}
+
+
+/* Современная тёмная тема: чёрный графит, фиолетовый акцент, мягкое свечение */
+:root{
+ --ink:#e7edf5;--muted:#9aa8b8;--nav:#0d1621;--nav2:#111f2c;--teal:#a78bfa;--teal-soft:rgba(167,139,250,.12);
+ --gold:#e5b65c;--red:#f07178;--paper:#05070b;--line:#25313e;--white:#101720;
+ --shadow:0 12px 34px rgba(0,0,0,.32);--radius:15px
+}
+html{background:#05070b}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(91,55,155,.20),transparent 34%),radial-gradient(ellipse at 88% 12%,rgba(49,58,125,.16),transparent 32%),linear-gradient(180deg,#070a10 0%,#05070b 54%,#080d13 100%);background-attachment:fixed;color:#e7edf5}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.16;background-image:linear-gradient(rgba(118,157,184,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(118,157,184,.08) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
+.top{background:linear-gradient(115deg,rgba(12,19,28,.97),rgba(10,16,24,.94));color:var(--ink);border-bottom:1px solid #263541;box-shadow:0 10px 38px rgba(0,0,0,.24)}
+.top-inner{padding-top:31px;padding-bottom:29px}
+.eyebrow{color:#c4b5fd;letter-spacing:.15em}
+.top h1{color:#f2f6fb;text-shadow:0 0 24px rgba(167,139,250,.14)}
+.top p{color:#9eacba}
+.summary div{background:#111a24;border:1px solid #293744;box-shadow:inset 0 1px rgba(255,255,255,.025)}
+.summary b{color:#eaf3f8}
+.summary span{color:#92a3b2}
+.tabs{background:rgba(9,14,21,.94);border-bottom:1px solid #263440;box-shadow:0 5px 22px rgba(0,0,0,.28);backdrop-filter:blur(16px)}
+.tab{color:#a7b5c3}
+.tab.active{background:rgba(167,139,250,.14);border-color:rgba(167,139,250,.30);color:#d8ccff}
+.tab:hover{background:#16222d;color:#eef6fa}
+.view{color:var(--ink)}
+.lead,.topic,.cheat,.exam-box{background:linear-gradient(145deg,rgba(17,25,35,.98),rgba(12,18,26,.98));border:1px solid #263442;box-shadow:var(--shadow);color:#e6edf4}
+.lead h2,.module-head h3,.topic h4,.cheat h3,.question h3,.empty b,.result h3{color:#edf4fa}
+.lead p,.module-head small,.topic p,.topic ul,.cheat p,.cheat .ref,.empty,.result p{color:#a6b3c1}
+.module-num{background:linear-gradient(145deg,#173b49,#14263a);border:1px solid rgba(167,139,250,.32);color:#d7c9ff;box-shadow:0 0 20px rgba(167,139,250,.10)}
+.point,.tag{background:#1b2936;border:1px solid #304252;color:#b9d1df}
+.def{background:rgba(167,139,250,.11);border-left-color:#b69cff;color:#e2d9ff}
+.def strong{color:#d5c7ff}
+.diagram{background:#0b1118;border-color:#263541}
+.diagram svg text[fill="#20384a"],.diagram svg text[fill="#214a63"],.diagram svg text[fill="#435c6e"]{fill:#dce7f0!important}
+.diagram svg text[fill="#617686"]{fill:#a3b2c0!important}
+.diagram svg text[fill="#274d67"]{fill:#d6e5f1!important}
+.diagram svg rect[fill="#f0f4f6"],.diagram svg rect[fill="#edf2f5"],.diagram svg rect[fill="#f7fafb"]{fill:#18232e!important;stroke:#506273!important}
+.diagram svg rect[fill="#dceaf0"]{fill:#223341!important}
+.key{background:#131e28;border-color:#2b3b49;color:#bdcad6}
+.cheat .big{color:#c4b5fd;text-shadow:0 0 22px rgba(167,139,250,.12)}
+.btn{background:linear-gradient(135deg,#8b5cf6,#6d4bd1);color:#fff;box-shadow:0 5px 18px rgba(139,92,246,.20)}
+.btn:hover{filter:brightness(1.1);box-shadow:0 7px 22px rgba(139,92,246,.26)}
+.btn.secondary{background:#17232e;color:#d4e0e9;border:1px solid #354655;box-shadow:none}
+.btn.secondary:hover{background:#1d2c38}
+.control label{color:#a7b5c2}
+.control select{background:#0c141d;border:1px solid #344655;color:#e1eaf2;color-scheme:dark}
+.control select:focus{outline:2px solid rgba(167,139,250,.42);outline-offset:1px}
+.stat{background:#1a2733;color:#b5c4d0;border:1px solid #2a3a47}
+.stat b{color:#f0f5f9}
+.progress{background:#26333e}
+.progress span{background:linear-gradient(90deg,#8b5cf6,#c4b5fd);box-shadow:0 0 12px rgba(167,139,250,.30)}
+.question h3{color:#eef5fa}
+.answer{background:#111b25;border-color:#2d3d4b;color:#dce6ee}
+.answer:hover:not(:disabled){background:#14272c;border-color:#a78bfa}
+.letter{background:#23313d;color:#c8d6e0}
+.answer.correct{background:rgba(139,92,246,.17);border-color:#9b7bf7;color:#ded4ff}
+.answer.correct .letter{background:#7952df;color:#fff}
+.answer.wrong{background:rgba(183,61,73,.14);border-color:#bd5961;color:#ffc1c4}
+.answer.wrong .letter{background:#b94a55;color:#fff}
+.explain{background:#101a23;border-left-color:#a78bfa;color:#c2d0db}
+.analysis-block{background:#111b25;border-color:#2b3b48}
+.analysis-block h4{color:#d8e6ee}
+.analysis-block p{color:#b5c3ce}
+.analysis-block.good{background:rgba(139,92,246,.16);border-color:#7355c8}
+.analysis-block.good h4{color:#d4c6ff}
+.analysis-block.bad{background:rgba(145,47,56,.15);border-color:#7c3d46}
+.analysis-block.bad h4{color:#ffabb1}
+.analysis-status .point-ref{color:#c3dce7;background:#1a2a36}
+.analysis-status .status{color:#f0f6fa}
+.result-score{color:#c4b5fd;text-shadow:0 0 26px rgba(167,139,250,.20)}
+.mistake{background:rgba(127,41,50,.16);border-color:#693942;color:#f0c4c7}
+.mistake strong{color:#f6e5e6}
+.marker-card{background:#101a24;border-color:#2d3c49}
+.marker-card b{color:#edf4f8}
+.marker-card span{color:#a8b7c3}
+.marker-card svg rect[fill="#fff"]{fill:#18232d!important;stroke:#8799a8!important}
+.marker-card svg path[stroke="#20384a"]{stroke:#e5edf3!important}
+.hide{display:none!important}
+@media(max-width:800px){.top-inner{padding-top:24px;padding-bottom:22px}}
+@media(max-width:520px){.lead,.exam-box{border-radius:12px}.summary div{background:#111a24}}
+@media(prefers-reduced-motion:no-preference){.topic,.cheat,.exam-box{transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}.topic:hover,.cheat:hover{border-color:#3c5965;box-shadow:0 15px 34px rgba(0,0,0,.38);transform:translateY(-2px)}}
+@media print{body{background:#fff!important;color:#111!important}body:before{display:none}.top{background:#fff!important;color:#111!important}.top h1,.lead h2,.module-head h3,.topic h4,.cheat h3,.question h3{color:#111!important}.top p,.eyebrow,.topic p,.topic ul,.cheat p,.cheat .ref{color:#444!important}.lead,.topic,.cheat,.exam-box{background:#fff!important;color:#111!important;border:1px solid #ddd!important;box-shadow:none!important}.diagram,.marker-card,.analysis-block{background:#fff!important}}
+
+
+
+/* Переключатель цветовой темы */
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:stretch;min-height:54px;padding:8px 13px;border:1px solid #3c3358;border-radius:11px;background:linear-gradient(145deg,#211b34,#171426);color:#e5ddff;font-weight:750;font-size:12px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.2);transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.theme-toggle:hover{transform:translateY(-1px);border-color:#9b7bf7;background:#2a2142}
+.theme-icon{font-size:17px;line-height:1}
+
+/* Светлая тема — переключается кнопкой в шапке */
+body[data-theme="light"]{--ink:#172b3b;--muted:#607384;--nav:#263d57;--nav2:#35516f;--teal:#7045c5;--teal-soft:#f0eafe;--paper:#f3f5f9;--line:#dce2eb;--white:#fff;--shadow:0 8px 26px rgba(30,36,55,.07);background:radial-gradient(ellipse at 12% 0%,rgba(112,69,197,.07),transparent 34%),radial-gradient(ellipse at 88% 12%,rgba(55,91,150,.06),transparent 32%),linear-gradient(180deg,#f8f9fc 0%,#f1f3f8 100%);background-attachment:fixed;color:var(--ink)}
+body[data-theme="light"]:before{display:none}
+body[data-theme="light"] a{color:#7045c5}
+body[data-theme="light"] .top{background:rgba(255,255,255,.96);color:var(--ink);border-bottom-color:#dfe4ec;box-shadow:0 8px 28px rgba(35,42,60,.05)}
+body[data-theme="light"] .eyebrow{color:#7045c5}
+body[data-theme="light"] .top h1{color:#182a40;text-shadow:none}
+body[data-theme="light"] .top p,body[data-theme="light"] .summary span{color:#66778a}
+body[data-theme="light"] .summary div{background:#f8f9fc;border-color:#dfe5ed;box-shadow:none}
+body[data-theme="light"] .summary b{color:#263d57}
+body[data-theme="light"] .tabs{background:rgba(255,255,255,.96);border-bottom-color:#dfe5ed;box-shadow:0 3px 12px rgba(26,40,58,.05)}
+body[data-theme="light"] .tab{color:#64758a}
+body[data-theme="light"] .tab.active{background:#f0eafe;border-color:#ded2fb;color:#5a35a8}
+body[data-theme="light"] .tab:hover{background:#f3f0fa;color:#4e3583}
+body[data-theme="light"] .lead,body[data-theme="light"] .topic,body[data-theme="light"] .cheat,body[data-theme="light"] .exam-box{background:#fff;border-color:#dfe5ed;box-shadow:0 7px 22px rgba(31,45,65,.055);color:#172b3b}
+body[data-theme="light"] .lead h2,body[data-theme="light"] .module-head h3,body[data-theme="light"] .topic h4,body[data-theme="light"] .cheat h3,body[data-theme="light"] .question h3,body[data-theme="light"] .empty b,body[data-theme="light"] .result h3{color:#1d3046}
+body[data-theme="light"] .lead p,body[data-theme="light"] .module-head small,body[data-theme="light"] .topic p,body[data-theme="light"] .topic ul,body[data-theme="light"] .cheat p,body[data-theme="light"] .cheat .ref,body[data-theme="light"] .empty,body[data-theme="light"] .result p{color:#5d7084}
+body[data-theme="light"] .module-num{background:#263d57;border-color:#d9e0eb;color:#fff;box-shadow:none}
+body[data-theme="light"] .point,body[data-theme="light"] .tag{background:#edf1f6;border:1px solid #e0e6ee;color:#3d566e}
+body[data-theme="light"] .def{background:#f0eafe;border-left-color:#8056d6;color:#42345e}
+body[data-theme="light"] .def strong{color:#5836a2}
+body[data-theme="light"] .diagram{background:#f8f9fc;border-color:#e2e7ee}
+body[data-theme="light"] .diagram svg text[fill="#dce7f0"],body[data-theme="light"] .diagram svg text[fill="#a3b2c0"],body[data-theme="light"] .diagram svg text[fill="#d6e5f1"]{fill:#344b61!important}
+body[data-theme="light"] .diagram svg rect[fill="#18232e"],body[data-theme="light"] .diagram svg rect[fill="#223341"]{fill:#f0f3f7!important;stroke:#aab8c7!important}
+body[data-theme="light"] .key{background:#fff;border-color:#dfe5ed;color:#51667a}
+body[data-theme="light"] .cheat .big{color:#7045c5;text-shadow:none}
+body[data-theme="light"] .btn{background:linear-gradient(135deg,#7951ce,#5f3eae);color:#fff;box-shadow:0 5px 16px rgba(112,69,197,.16)}
+body[data-theme="light"] .btn:hover{filter:brightness(1.05);box-shadow:0 7px 20px rgba(112,69,197,.22)}
+body[data-theme="light"] .btn.secondary{background:#f1eef8;color:#4c3b6b;border:1px solid #e0d8f0;box-shadow:none}
+body[data-theme="light"] .control label{color:#5e7184}
+body[data-theme="light"] .control select{background:#fff;border-color:#ced9e4;color:#172b3b;color-scheme:light}
+body[data-theme="light"] .control select:focus{outline:2px solid rgba(112,69,197,.28)}
+body[data-theme="light"] .stat{background:#f0f3f7;color:#53697e;border:1px solid #e2e7ed}
+body[data-theme="light"] .stat b{color:#263d57}
+body[data-theme="light"] .progress{background:#e8edf3}
+body[data-theme="light"] .progress span{background:linear-gradient(90deg,#7951ce,#a78bfa);box-shadow:none}
+body[data-theme="light"] .answer{background:#fff;border-color:#dbe3eb;color:#24394d}
+body[data-theme="light"] .answer:hover:not(:disabled){background:#faf8ff;border-color:#9b7bd7}
+body[data-theme="light"] .letter{background:#edf1f5;color:#51677b}
+body[data-theme="light"] .answer.correct{background:#f1edfc;border-color:#9b7bd7;color:#4e3683}
+body[data-theme="light"] .answer.correct .letter{background:#7951ce;color:#fff}
+body[data-theme="light"] .answer.wrong{background:#fff3f3;border-color:#d66b72;color:#92333a}
+body[data-theme="light"] .answer.wrong .letter{background:#c54d55;color:#fff}
+body[data-theme="light"] .explain{background:#f7f5fc;border-left-color:#8056d6;color:#4e5365}
+body[data-theme="light"] .analysis-block{background:#fbfcfe;border-color:#e1e7ee}
+body[data-theme="light"] .analysis-block h4{color:#314a62}
+body[data-theme="light"] .analysis-block p{color:#52687d}
+body[data-theme="light"] .analysis-block.good{background:#f1edfc;border-color:#ded3f8}
+body[data-theme="light"] .analysis-block.good h4{color:#5b3b9e}
+body[data-theme="light"] .analysis-block.bad{background:#fff5f5;border-color:#efd6d8}
+body[data-theme="light"] .analysis-block.bad h4{color:#97343d}
+body[data-theme="light"] .analysis-status .point-ref{color:#435c75;background:#edf1f6}
+body[data-theme="light"] .analysis-status .status{color:#263d57}
+body[data-theme="light"] .result-score{color:#7045c5;text-shadow:none}
+body[data-theme="light"] .mistake{background:#fff5f5;border-color:#efd6d8;color:#70434a}
+body[data-theme="light"] .mistake strong{color:#6b3038}
+body[data-theme="light"] .marker-card{background:#f8f9fc;border-color:#e0e6ed}
+body[data-theme="light"] .marker-card b{color:#263d57}
+body[data-theme="light"] .marker-card span{color:#64788b}
+body[data-theme="light"] .marker-card svg rect[fill="#18232d"]{fill:#fff!important;stroke:#8293a3!important}
+body[data-theme="light"] .marker-card svg path[stroke="#e5edf3"]{stroke:#20384a!important}
+body[data-theme="light"] .theme-toggle{background:linear-gradient(145deg,#f0eafe,#e8e1f8);border-color:#d8c9f3;color:#563a91;box-shadow:0 4px 14px rgba(44,34,73,.07)}
+body[data-theme="light"] .theme-toggle:hover{background:#e9e0fb;border-color:#9b7bd7}
+@media(max-width:520px){.summary{flex-wrap:wrap}.theme-toggle{min-height:42px;flex:1 0 100%;padding:7px 10px}}
+@media print{.theme-toggle{display:none!important}}
+
+</style>
+</head>
+<body data-theme="dark">
+<header class="top"><div class="wrap top-inner"><div><div class="eyebrow">Учебный тренажёр · только выбранные пункты ПТЭ</div><h1>Правила технической эксплуатации метрополитена</h1><p>Учебный материал, шпаргалки и экзаменационный тренажёр. После каждого ответа — пункт ПТЭ и подробный разбор.</p></div><div class="summary"><div><b>47</b><span>пунктов</span></div><div><b>114</b><span>вопросов</span></div><button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить на светлую тему" title="Переключить тему"><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Светлая тема</span></button></div></div></header>
+<nav class="tabs"><div class="wrap tabs-inner"><button class="tab active" data-view="theory">Учебный материал</button><button class="tab" data-view="cheats">Шпаргалки</button><button class="tab" data-view="exam">Экзамен</button></div></nav>
+<main class="wrap">
+<section class="view active" id="theory">
+<div class="lead"><h2>Содержание курса</h2><p>Только выбранные пункты ПТЭ. Изучай правило, повторяй краткие схемы и проверяй себя на экзамене.</p><div class="def"><strong>Определение сигнала.</strong> Сигнал — условный видимый или звуковой знак, при помощи которого подаётся определённый приказ.</div></div>
+<div id="theoryContent"></div>
+</section>
+<section class="view" id="cheats">
+<div class="lead cheat-intro"><div><h2>Шпаргалки для повторения</h2><p>Короткие формулы, числа и сочетания сигналов из выбранных пунктов. Короткие памятки для быстрого повторения.</p></div><button class="btn secondary" onclick="window.print()">Распечатать</button></div>
+<div id="cheatContent" class="cheat-grid"></div>
+</section>
+<section class="view" id="exam">
+<div class="lead"><h2>Экзамен по выбранным пунктам</h2><p>Вопросы имеют один правильный ответ. Формулировки проверяются по соответствующему пункту ПТЭ. Варианты ответов перемешиваются.</p></div>
+<div class="exam-box"><div class="exam-controls"><div class="control"><label for="examSize">Количество вопросов</label><select id="examSize"><option value="20">20 вопросов</option><option value="40">40 вопросов</option><option value="60">60 вопросов</option><option value="100">100 вопросов</option><option value="all">Весь банк</option></select></div><div class="control"><label for="examTopic">Раздел</label><select id="examTopic"><option value="all">Все разделы</option><option value="Общие положения">Общие положения</option><option value="Инфраструктура">Инфраструктура</option><option value="Сигнализация">Сигнализация</option><option value="Двери станции">Двери станции</option><option value="Звуковые сигналы">Звуковые сигналы</option><option value="Определение">Определение сигнала</option></select></div><div class="control"><label for="examLevel">Уровень сложности</label><select id="examLevel"><option value="all">Все уровни</option><option value="Базовый">Базовый</option><option value="Средний">Средний</option><option value="Сложный">Сложный</option></select></div></div><div class="exam-actions"><button class="btn" id="startBtn">Начать экзамен</button><button class="btn secondary" id="mistakesBtn" disabled>Повторить ошибки</button><button class="btn secondary" id="resetBtn">Сбросить результат</button></div></div>
+<div id="examArea" class="exam-box" style="margin-top:14px"><div class="empty"><b>Готов проверить знания?</b>Выбери объём и раздел выше, затем нажми «Начать экзамен».</div></div>
+</section>
+</main>
+
+<script>
+const modules=[
+{title:'Общие положения',sub:'Назначение правил и полномочия работников',items:[
+{p:'1',t:'Что устанавливают ПТЭ',body:'ПТЭ устанавливают порядок движения подвижного состава и организации маневровой работы, функционирования объектов инфраструктуры, систему сигналов и типы сигнальных приборов, а также определяют действия работников при технической эксплуатации метрополитена в городе Москве.'},
+{p:'3',t:'Порядок движения подвижного состава',body:'Пункт определяет, какие процессы регулируют правила движения и маневровой работы:',list:['подготовку заключения о готовности электроподвижного состава и специального подвижного состава к движению;','приём, отправление и пропуск поездов, маневры при различных устройствах сигнализации и связи — в нормальных условиях и при неисправностях;','предупреждение машинистов об особых условиях движения;','подачу поездов на пути строящихся участков.']},
+{p:'4',t:'Уполномоченные работники',body:'Перечень лиц, управляющих сигнализацией, централизацией и блокировкой, а также открытием и закрытием сигналов светофоров (кроме автоматически действующих), устанавливает перевозчик. На станциях без диспетчерской централизации или при местном управлении стрелками и сигналами полномочия выполняет уполномоченный работник — дежурный поста централизации. При диспетчерском управлении централизацией стрелок и сигналов — поездной диспетчер. На определённых перевозчиком станциях обязанности дежурного поста централизации и дежурного по станции может выполнять одно лицо.'}
+]},
+{title:'Инфраструктура',sub:'Профиль пути, габариты, тоннельная обделка и стрелочные переводы',items:[
+{p:'3.3',t:'Уклоны станций и путей',body:'Для строящихся линий станции тоннельных и закрытых наземных участков располагают на односкатном продольном уклоне 0,003; для трудных условий допускается до 0,005. В обоснованных случаях допустима горизонтальная площадка, если обеспечен отвод воды. Пути оборота и отстоя — уклон 0,003 с подъёмом к пассажирской платформе. На отдельных станциях, построенных до 1980 года, допускается подъём к тупиковым упорам. Парковые пути — горизонтальная площадка или уклон не более 0,0015.',diagram:'slopes'},
+{p:'5.1',t:'Путевое развитие станций',body:'Путевое развитие и техническое оснащение станций должны обеспечивать заданную пропускную способность линий, безопасность движения поездов и безопасность маневров. Полезная длина пути оборота — от светофора, ограждающего выход с пути, до изолирующего стыка у призмы тупикового упора; она должна превышать расчётную длину поезда на перспективное развитие не менее чем на 40 м.',diagram:'turnout'},
+{p:'5.3',t:'Пассажирские платформы',body:'Длина платформы должна превышать расчётную длину поезда на перспективное развитие: для тоннельных и закрытых наземных участков — не менее чем на 6 м; для открытых наземных и приравненных участков (до 300 м от открытого наземного участка) — не менее чем на 10 м. Для станций, сооружённых по проектам до 1981 года, до реконструкции допускается запас не менее 4 м. Высота платформы от уровня головок рельсов — 1100 мм.'},
+{p:'90',t:'Осмотры и габариты',body:'Осмотры и инструментальные проверки выполняются с установленной периодичностью. Запоминалка М·К·М·Г: станционные сооружения и устройства — не реже раза в месяц; узлы крепления подвесных устройств — не реже раза в квартал; измерение плана, профиля пути и тоннельной обделки путеизмерителем/тележкой — не реже раза в месяц; проверка габаритов приближения оборудования габаритным вагоном/рамой — не реже раза в год. Проверяются три габарита: приближения строений, приближения оборудования и подвижного состава.',diagram:'gauges'},
+{p:'91',t:'Тоннельная обделка, колея и рельсы',body:'Полная проверка целостности и исправности тоннельной обделки сплошным нивелированием: возраст до 5 лет — ежегодно; от 5 до 10 лет — не реже раза в 3 года; более 10 лет — не реже раза в 5 лет. Номинальная ширина колеи на прямых и кривых радиусом 1200 м и более — 1520 мм; ширина менее 1512 мм и более 1548 мм не допускается. Допустимые отклонения, не требующие устранения: сужение −4 мм, уширение +8 мм, на парковых путях +10 мм. Запоминалка 6·120·4·30: перепад рельсовых нитей на прямых — до 6 мм; возвышение наружной рельсовой нити на кривых — до 120 мм; отклонение уровня рельсовых нитей на кривых — до 4 мм; минимальный зазор до металлических конструкций и оборудования — 30 мм.'},
+{p:'92',t:'Стрелочные переводы',body:'Стрелочные переводы и глухие пересечения должны соответствовать типу уложенных рельсов. Допускаемые марки: крестовины не круче 1/9 на путях, кроме парковых и прочих; на парковых и прочих — не круче 1/5. На путях, кроме главных, разрешается укладка стрелочных переводов марки 1/6. Глухие пересечения перекрёстных съездов — крестовины не круче 2/9.',diagram:'crossings'}
+]},
+{title:'Сигнализация',sub:'Сигнальные приборы, светофоры, АЛС-АРС и показания',items:[
+{p:'105',t:'Сигнальные приборы',body:'Для регулирования движения и организации маневровой работы применяются приборы для подачи видимых сигналов: светофоры, указатели АЛС-АРС, щиты, фонари, диски (в том числе ручные), флаги, сигнальные указатели и сигнальные знаки.'},
+{p:'106',t:'Три вида видимых сигналов',body:'Н·К·Д: ночные — в тоннелях и в тёмное время на наземных путях; круглосуточные — подаются и в светлое, и в тёмное время; дневные — применяются в светлое время суток на наземных путях. К круглосуточным относятся, в частности, световые сигналы светофоров и указателей АЛС-АРС, а также установленные сигнальные щиты и указатели.'},
+{p:'107',t:'Правило 200 м',body:'В дневное время на наземных путях ночные видимые сигналы применяются в неблагоприятных условиях (например, туман, метель), если видимость дневных видимых сигналов составляет менее 200 м.'},
+{p:'108',t:'Запрет на помехи сигналам',body:'Не допускается нахождение в тоннелях и на наземных участках объектов и конструкций, которые мешают восприятию сигналов или искажают их сигнальные показания.'},
+{p:'109',t:'Входные, выходные и проходные светофоры',body:'Входные светофоры устанавливаются перед станциями и разрешают или запрещают поезду следовать с перегона на станцию. Выходные — на станциях, разрешают или запрещают отправление со станции на перегон. Проходные — на перегонах, разрешают или запрещают проследование с одного блок-участка на другой.'},
+{p:'110',t:'Маневровые светофоры',body:'Для организации маневровой работы применяются светофоры, предназначенные для подачи сигналов, разрешающих или запрещающих выполнение маневров.'},
+{p:'111',t:'Повторительный, резервный и предупредительный',body:'Повторительный дублирует показание основного светофора, если его видимость не обеспечена. Резервный используется при отсутствии показаний на основном; в норме он выключен и сигнального значения не имеет. Предупредительный устанавливается, когда требуется предупредить о показании впереди расположенного светофора.'},
+{p:'112',t:'Совмещение назначений светофоров',body:'Один светофор может совмещать несколько назначений. В ПТЭ приведены, в частности, сочетания входного и маневрового, проходного и ограждения, выходного и ограждения.'},
+{p:'113',t:'Автоматическое и полуавтоматическое действие',body:'Светофоры автоматического действия изменяют показания автоматически под воздействием поезда на участок пути, без непосредственного участия работников. Светофоры полуавтоматического действия имеют запрещающее показание как нормальное; уполномоченный работник переводит их на разрешающее показание, а при воздействии поезда на участок пути показание автоматически становится запрещающим. Отдельно предусматриваются светофоры независимого действия для ограждения металлоконструкций.'},
+{p:'114',t:'Классификация сигналов светофоров',body:'Сигналы подразделяются на нормально включённые и нормально выключенные, а также на немигающие и мигающие (периодически включающиеся и отключающиеся).'},
+{p:'115',t:'Обозначения светофоров',body:'Светофоры автоблокировки (автоматического действия) обозначаются цифрами; светофоры полуавтоматического действия — буквами с цифрами или буквами. К обозначению светофоров, совмещённых со светофорами ограждения металлоконструкций, добавляется буква «М»; к обозначению светофоров, связанных с контрольно-габаритными устройствами, — буква «Г».'},
+{p:'116',t:'Обозначения ограждения',body:'Светофоры ограждения металлоконструкций в правильном направлении обозначаются буквой «М» с добавлением цифрового номера металлоконструкции; в неправильном направлении — буквами «МК» с добавлением цифрового номера.'},
+{p:'117',t:'Сигналы светофоров ограждения',body:'Один красный сигнал (допускается также два красных) означает: «Стой! Запрещается проезжать сигнал». Нормально светофоры ограждения сигнального показания и значения не имеют. На светофорах ограждения в неправильном направлении допускается дополнительный нормально горящий жёлтый сигнал: металлоконструкция исправна, разрешается проезжать сигнал.'},
+{p:'118',t:'Н/Ч направления при двухстороннем движении',body:'К основному обозначению светофоров, установленных для ограждения металлоконструкций на путях с двухсторонним движением, добавляется буква «Н» или «Ч» для обозначения нечётного или чётного направления движения соответственно.'},
+{p:'119',t:'Повторительный светофор — одна полоса',body:'Повторительный светофор дублирует показание основного светофора, видимость которого не обеспечена. Он имеет обозначение основного светофора и табличку с одной наклонной полосой.',diagram:'markerOne'},
+{p:'120',t:'Резервный светофор — две полосы',body:'Резервный светофор в нормальном состоянии не имеет показаний. Он включается при погасании сигналов на основном светофоре. Обозначается табличкой с двумя наклонными полосами.',diagram:'markerTwo'},
+{p:'121',t:'Предупредительный светофор — три полосы',body:'Предупредительный светофор служит для предупреждения о показании основного светофора. Обозначается табличкой с тремя наклонными полосами.',diagram:'markerThree'},
+{p:'122',t:'Сигнал опасности «ОП»',body:'Сигнал «ОП» устанавливается на станции с дополнительными группами путей для обозначения конца маршрута подачи составов на главный путь в неправильном направлении. Постоянно подаёт один красный сигнал: «Стой! Запрещается проезжать сигнал».'},
+{p:'123',t:'Дополнительный сигнал опасности «ДОП»',body:'Может устанавливаться на промежуточной станции с путевым развитием, если маршрут подачи составов на главный путь в неправильном направлении не предусмотрен таблицей взаимозависимости. При положении стрелки по главному пути выключен и значения не имеет. При положении стрелки не по главному пути и занятости изолированного участка перед ним подаёт один красный мигающий сигнал «Стой!».'},
+{p:'124',t:'Недействующие светофоры',body:'Недействующие светофоры должны быть выключены и закрыты двумя планками. Временное включение для проверки допускается до включения светофора в режим постоянной эксплуатации с проверкой его показаний.'},
+{p:'125',t:'АЛС-АРС — индикация скорости',body:'Указатель АЛС-АРС должен обеспечивать индикацию на пульте управления подвижным составом показаний максимально допустимой скорости следования.'},
+{p:'126',t:'Показания АЛС-АРС: цифра, 0, ОЧ',body:'Цифровое показание разрешает движение со скоростью не выше указанной. «0» — «Стой! Требуется остановка». «ОЧ» — «Стой! Требуется остановка»; впереди может быть занят путь, неисправны путевые устройства АЛС-АРС, имеется излом рельса или не задан маршрут, в том числе некодируемая рельсовая цепь.'},
+{p:'127',t:'Сигналы автоблокировки — восемь показаний',body:'Восемь показаний светофоров автоблокировки:',list:['один зелёный — движение с установленной скоростью;','один жёлтый — движение с готовностью остановиться, следующий светофор закрыт;','один жёлтый и один зелёный — проследование не более 60 км/ч; готовность к следующему жёлтому сигналу не более 35 км/ч, а на открытых и приравненных участках — не более 25 км/ч;','два жёлтых — не более 35 км/ч, отклонение по стрелочному переводу, следующий светофор закрыт;','два жёлтых, верхний мигающий — не более 35 км/ч, отклонение по стрелочному переводу, следующий светофор открыт;','один жёлтый мигающий — движение с установленной скоростью на парковые пути, следующий попутный светофор открыт;','один красный и один жёлтый — «Стой!»;','один красный — «Стой!».']},
+{p:'128',t:'АЛС-АРС как основное средство, синий сигнал',body:'На линиях, где АЛС-АРС — основное средство сигнализации, автоблокировка должна быть нормально отключена. При отключённой автоблокировке входные и выходные светофоры полуавтоматического действия подают один синий сигнал: разрешается движение по показаниям АЛС-АРС на пульте. При показании «0» или «ОЧ» после остановки движение разрешается не более 20 км/ч до появления разрешающего показания. Для состава с неисправными или отсутствующими устройствами АЛС-АРС синий сигнал означает запрет проезда и необходимость включения сигналов автоблокировки.'},
+{p:'129',t:'Пригласительный сигнал',body:'Пригласительный сигнал — один лунно-белый мигающий сигнал. После остановки он разрешает проследовать светофор с запрещающим показанием со скоростью не более 20 км/ч до появления разрешающего показания АЛС-АРС либо до следующего светофора, если АЛС-АРС неисправна/отсутствует. При манёврах — до следующего светофора или конца маневрового маршрута. В тоннеле допускается прямоугольный молочно-белый фонарь с надписью «20 км/ч».',diagram:'invitation'},
+{p:'130',t:'Размещение пригласительного сигнала',body:'Пригласительный сигнал размещается на карликовых светофорах и светофорах на кронштейнах и мостиках — в светофорной головке; на мачтовых светофорах — в дополнительной однозначной головке под основной. Если мачтовый светофор оборудован маршрутным указателем, дополнительная головка устанавливается под маршрутным указателем.'}
+]},
+{title:'Двери станции',sub:'Световая сигнализация пульта и действия при неисправности',items:[
+{p:'135',t:'Пульт управления дверьми станции',body:'Пульт дистанционного управления дверьми станции устанавливается в тоннеле напротив сигнального знака «Остановка первого вагона» со стороны автоматических дверей. На пульте есть красный и зелёный сигналы; управляет ими работник, уполномоченный перевозчиком. Красный сигнал лампы одновременно с сиреной означает «Открыть двери станции и поезда» и требует немедленного открытия дверей.'},
+{p:'136',t:'Зелёный сигнал — закрыть двери',body:'Зелёный сигнал сигнальной лампы пульта «Закрыть двери поезда и станции» даёт машинисту разрешение на закрытие дверей поезда и станции.'},
+{p:'137',t:'Неисправность автоматических дверей',body:'Если автоматические двери станции не открылись после нажатия соответствующей кнопки и отсутствует угроза безопасности пассажиров, машинист подаёт звуковой сигнал — два длинных и два коротких. Уполномоченный работник открывает первую действующую дверь станции, проверяет расположение дверей вагонов напротив дверей станции и открывает двери станции.',diagram:'doors'}
+]},
+{title:'Звуковые сигналы',sub:'Оповещение, тревоги и аварийно-оповестительный сигнал',items:[
+{p:'188',t:'Оповестительный сигнал — один длинный',body:'Один длинный сигнал машинист подаёт, в частности, при проследовании станции без остановки; при нахождении пассажиров у края платформы за ограничительной линией или людей в тоннеле; при приближении к группе людей с прозрачно-белым сигналом фонаря; к людям или съёмным подвижным единицам на пути; при следовании в неправильном направлении, а также в тумане, задымлении и иных условиях ограниченной видимости (периодически).'},
+{p:'190',t:'Средства подачи тревог',body:'Сигналы тревоги подаются гудками силовых установок, звуковыми сигналами подвижного состава, сиренами и рожками.'},
+{p:'191',t:'Общая тревога — 1Д + 3К',body:'Группы из одного длинного и трёх коротких звуков. Подаётся при обнаружении на пути/в тоннеле препятствия или неисправности, угрожающей безопасности движения; необходимости снять напряжение с контактного рельса; крушении (аварии) и в других случаях, когда нужна помощь; потере тормозного эффекта, если есть угроза наезда на препятствие или людей.'},
+{p:'192',t:'Пожарная тревога — 1Д + 2К',body:'Сигнал «Пожарная тревога» подаётся группами из одного длинного и двух коротких звуков.'},
+{p:'193',t:'Воздушная тревога',body:'Подаётся протяжным звучанием сирен, а также рядом коротких звуков непрерывно не менее 2 минут. На станциях сигнал, переданный по радиотрансляционной сети, немедленно повторяется сиренами; на наземных путях — звуковыми сигналами подвижного состава и гудками силовых установок, а также объявляется по громкоговорящей связи.'},
+{p:'194',t:'Радиационная/химическая тревога — 1Д + 1К',body:'На наземных путях сигнал «Радиационная опасность» или «Химическая тревога» подаётся поездами, подвижным составом и локомотивами группами из одного длинного и одного короткого звуков. На станциях, в электродепо и других объектах инфраструктуры сигнал подаётся по распоряжению уполномоченных работников и объявляется по сети громкоговорящего оповещения.'},
+{p:'195',t:'Отбой тревоги',body:'Окончание воздушной тревоги и минование угрозы поражения радиоактивными или отравляющими веществами объявляется на станциях, в электродепо и других объектах инфраструктуры по сети громкоговорящего оповещения и другим средствам связи. В поездах — по указанию уполномоченного работника через устройство громкоговорящего оповещения.'},
+{p:'200',t:'Назначение аварийно-оповестительного сигнала',body:'Сигнал предназначен для вызова определённых категорий работников, находящихся в тоннеле в период перерыва в движении пассажирских поездов со снятием напряжения с контактного рельса.'},
+{p:'201',t:'Мигание освещения в течение 1 минуты',body:'На перегоне аварийно-оповестительный сигнал подаётся отключением и включением (миганием) рабочего освещения в течение 1 минуты. Ответственные за производство работ, а также работники, единолично выполняющие работы (осмотры), должны немедленно связаться с поездным диспетчером по тоннельной связи.'}
+]}
+];
+
+const diagrams={
+slopes:`<div class="diagram"><svg viewBox="0 0 680 145" role="img" aria-label="Схема уклонов 0,003, 0,005 и 0,0015"><text x="10" y="18" fill="#435c6e" font-size="13" font-weight="700">Уклоны путей (схематично)</text><path d="M22 49 L280 39" stroke="#087f78" stroke-width="6" stroke-linecap="round"/><text x="22" y="72" fill="#20384a" font-size="14" font-weight="700">0,003</text><text x="85" y="72" fill="#617686" font-size="12">станции / оборот и отстой</text><path d="M22 91 L280 74" stroke="#d79b32" stroke-width="6" stroke-linecap="round"/><text x="22" y="119" fill="#20384a" font-size="14" font-weight="700">0,005</text><text x="85" y="119" fill="#617686" font-size="12">трудные условия</text><path d="M370 49 L646 47" stroke="#517b9b" stroke-width="6" stroke-linecap="round"/><text x="370" y="72" fill="#20384a" font-size="14" font-weight="700">≤ 0,0015</text><text x="462" y="72" fill="#617686" font-size="12">парковые пути</text><text x="370" y="119" fill="#617686" font-size="12">горизонтальная площадка также допускается</text></svg></div>`,
+turnout:`<div class="diagram"><svg viewBox="0 0 680 112" role="img" aria-label="Путь оборота и запас длины 40 метров"><path d="M22 40 H650 M22 70 H650" stroke="#647d8e" stroke-width="5"/><path d="M520 24 V86" stroke="#b9303e" stroke-width="3" stroke-dasharray="6 5"/><path d="M520 28 H640" stroke="#d79b32" stroke-width="7" stroke-linecap="round"/><path d="M530 16 H640" stroke="#d79b32" stroke-width="2"/><text x="22" y="20" fill="#20384a" font-size="13" font-weight="700">Светофор</text><text x="505" y="104" fill="#20384a" font-size="12">изолирующий стык у упора</text><text x="310" y="20" fill="#087f78" font-size="13" font-weight="800">расчётная длина поезда + 40 м минимум</text></svg></div>`,
+gauges:`<div class="diagram"><svg viewBox="0 0 680 165" role="img" aria-label="Три вида габарита: строений, оборудования и подвижного состава"><rect x="55" y="16" width="570" height="132" rx="8" fill="#f0f4f6" stroke="#b9c9d3"/><rect x="128" y="31" width="424" height="100" rx="2" fill="none" stroke="#087f78" stroke-width="3" stroke-dasharray="8 5"/><rect x="184" y="45" width="312" height="77" rx="2" fill="none" stroke="#d79b32" stroke-width="3" stroke-dasharray="5 4"/><rect x="242" y="59" width="196" height="60" rx="3" fill="#dceaf0" stroke="#315d76" stroke-width="3"/><text x="340" y="27" text-anchor="middle" fill="#087f78" font-size="12" font-weight="700">Габарит приближения строений</text><text x="340" y="51" text-anchor="middle" fill="#9a6b16" font-size="12" font-weight="700">Габарит приближения оборудования</text><text x="340" y="91" text-anchor="middle" fill="#214a63" font-size="13" font-weight="800">Габарит</text><text x="340" y="106" text-anchor="middle" fill="#214a63" font-size="13" font-weight="800">подвижного состава</text></svg></div>`,
+crossings:`<div class="diagram"><svg viewBox="0 0 680 130" role="img" aria-label="Марки крестовин стрелочных переводов"><g fill="#274d67" font-size="13" font-weight="700"><text x="85" y="24">1/9</text><text x="245" y="24">1/5</text><text x="405" y="24">1/6</text><text x="565" y="24">2/9</text></g><g stroke="#6e8798" stroke-width="4" stroke-linecap="round"><path d="M40 43 H140 M40 86 H140 M40 86 L140 43"/><path d="M200 43 H300 M200 86 H300 M200 86 L300 43"/><path d="M360 43 H460 M360 86 H460 M360 86 L460 43"/><path d="M520 43 H620 M520 86 H620 M520 86 L620 43"/></g><g fill="#617686" font-size="11"><text x="90" y="112" text-anchor="middle">кроме парковых</text><text x="250" y="112" text-anchor="middle">парковые / прочие</text><text x="410" y="112" text-anchor="middle">не главные пути</text><text x="570" y="112" text-anchor="middle">глухие пересечения</text></g></svg></div>`,
+markerOne:`<div class="marker-panel"><div class="marker-card"><svg viewBox="0 0 120 92" role="img" aria-label="Табличка с одной наклонной полосой"><rect x="12" y="7" width="96" height="72" rx="5" fill="#fff" stroke="#718493" stroke-width="2"/><path d="M39 69 L80 17" stroke="#20384a" stroke-width="9" stroke-linecap="square"/></svg><div><b>1 наклонная полоса</b><span>Повторительный · п. 119</span></div></div></div>`,
+markerTwo:`<div class="marker-panel"><div class="marker-card"><svg viewBox="0 0 120 92" role="img" aria-label="Табличка с двумя наклонными полосами"><rect x="12" y="7" width="96" height="72" rx="5" fill="#fff" stroke="#718493" stroke-width="2"/><path d="M27 69 L68 17 M52 69 L93 17" stroke="#20384a" stroke-width="9" stroke-linecap="square"/></svg><div><b>2 наклонные полосы</b><span>Резервный · п. 120</span></div></div></div>`,
+markerThree:`<div class="marker-panel"><div class="marker-card"><svg viewBox="0 0 120 92" role="img" aria-label="Табличка с тремя наклонными полосами"><rect x="12" y="7" width="96" height="72" rx="5" fill="#fff" stroke="#718493" stroke-width="2"/><path d="M20 69 L61 17 M45 69 L86 17 M70 69 L101 29" stroke="#20384a" stroke-width="8" stroke-linecap="square"/></svg><div><b>3 наклонные полосы</b><span>Предупредительный · п. 121</span></div></div></div>`,
+invitation:`<div class="diagram"><svg viewBox="0 0 680 105" role="img" aria-label="Пригласительный сигнал: мигающий лунно-белый"><rect x="22" y="12" width="160" height="80" rx="12" fill="#183b55"/><circle cx="102" cy="52" r="23" fill="#f4f1de" stroke="#d5d9d4" stroke-width="4"/><text x="211" y="42" fill="#20384a" font-size="14" font-weight="800">Один лунно-белый мигающий</text><text x="211" y="65" fill="#617686" font-size="13">После остановки · не более 20 км/ч</text><text x="211" y="84" fill="#617686" font-size="12">до следующего разрешающего показания / светофора</text></svg></div>`,
+doors:`<div class="diagram"><svg viewBox="0 0 680 112" role="img" aria-label="Сигналы пульта дверей"><rect x="25" y="12" width="275" height="88" rx="12" fill="#edf2f5" stroke="#cbd7df"/><circle cx="88" cy="54" r="20" fill="#c83a43"/><path d="M123 54 H160" stroke="#c83a43" stroke-width="2.5"/><text x="174" y="45" fill="#20384a" font-size="13" font-weight="800">Красный + сирена</text><text x="174" y="65" fill="#617686" font-size="12">Открыть немедленно</text><rect x="380" y="12" width="275" height="88" rx="12" fill="#edf2f5" stroke="#cbd7df"/><circle cx="443" cy="54" r="20" fill="#21875f"/><path d="M478 54 H510" stroke="#21875f" stroke-width="2.5"/><text x="522" y="45" fill="#20384a" font-size="13" font-weight="800">Зелёный</text><text x="522" y="65" fill="#617686" font-size="12">Закрыть</text></svg></div>`
+};
+
+function renderTheory(){
+ const host=document.getElementById('theoryContent');
+ host.innerHTML=modules.map((m,i)=>`<section class="module"><div class="module-head"><div class="module-num">${i+1}</div><div><h3>${m.title}</h3><small>${m.sub}</small></div></div><div class="topic-grid">${m.items.map(item=>`<article class="topic ${item.p==='127'||item.p==='91'||item.p==='90'?'full':''}"><div class="topic-top"><span class="point">п. ${item.p}</span><h4>${item.t}</h4></div><p>${item.body}</p>${item.list?`<ul>${item.list.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${item.diagram?diagrams[item.diagram]:''}</article>`).join('')}</div></section>`).join('');
+}
+const cheats=[
+['Уклоны','0,003 · 0,005 · 0,0015','Станции и пути оборота; трудные условия; парковые пути.','п. 3.3'],
+['Путь оборота','+40 м','Полезная длина пути оборота должна превышать расчётную длину поезда минимум на 40 м.','п. 5.1'],
+['Платформы','6 · 10 · 4 м','Тоннельные; открытые/приравненные; проекты до 1981 года до реконструкции. Высота — 1100 мм.','п. 5.3'],
+['Осмотры','М · К · М · Г','Месяц — осмотр сооружений; квартал — крепления; месяц — путеизмерение; год — габаритный вагон.','п. 90'],
+['Тоннельная обделка','1 · 3 · 5','До 5 лет — ежегодно; 5–10 лет — раз в 3 года; более 10 лет — раз в 5 лет.','п. 91'],
+['Колея','1520 мм','Минимум 1512 мм, максимум 1548 мм; допуски: −4 / +8 мм, парковые +10 мм.','п. 91'],
+['Рельсы','6 · 120 · 4 · 30','Перепад на прямых; возвышение наружной нити; отклонение уровня на кривых; минимальный зазор до конструкций. Все значения в мм.','п. 91'],
+['Стрелочные переводы','1/9 · 1/5 · 1/6 · 2/9','Крестовины; парковые/прочие; марка для непутей главных; глухие пересечения.','п. 92'],
+['Видимые сигналы','Н · К · Д','Ночные; круглосуточные; дневные. При видимости дневных сигналов менее 200 м днём применяют ночные видимые сигналы в условиях п. 107.','пп. 106–107'],
+['Полосы светофоров','1 · 2 · 3','Повторительный; резервный; предупредительный.','пп. 119–121'],
+['АЛС-АРС','цифра · 0 · ОЧ','Цифра — предел скорости; 0 и ОЧ — остановка.','п. 126'],
+['Пригласительный','Лунно-белый · ≤20','Один мигающий лунно-белый; после остановки, скорость не более 20 км/ч.','п. 129'],
+['Двери станции','Красный + сирена / зелёный','Открыть немедленно / разрешение на закрытие. При неисправности автодверей: 2 длинных + 2 коротких.','пп. 135–137'],
+['Общая тревога','1 Д + 3 К','Один длинный и три коротких звука.','п. 191'],
+['Пожарная тревога','1 Д + 2 К','Один длинный и два коротких звука.','п. 192'],
+['Воздушная тревога','сирена ≥ 2 мин','Протяжное звучание сирены и ряд коротких звуков непрерывно не менее 2 минут.','п. 193'],
+['Радиационная / химическая','1 Д + 1 К','На наземных путях — один длинный и один короткий звук.','п. 194'],
+['Аварийное оповещение','1 минута','На перегоне рабочее освещение мигает в течение 1 минуты.','п. 201']
+];
+function renderCheats(){document.getElementById('cheatContent').innerHTML=cheats.map(c=>`<article class="cheat"><h3>${c[0]}</h3><div class="big">${c[1]}</div><p>${c[2]}</p><div class="ref">${c[3]}</div></article>`).join('')}
+const q=(pt,cat,level,text,answers,correct,why)=>({pt,cat,level,text,answers,correct,why});
+const examData=[
+q('Определение','Определение','Базовый','Что такое сигнал по принятому в учебном материале определению?',['Условный видимый или звуковой знак, при помощи которого подаётся определённый приказ','Любое сообщение по радиосвязи','Только световое показание светофора','Знак, который можно не выполнять при отсутствии поезда'],0,'Сигнал — условный видимый или звуковой знак, при помощи которого подаётся определённый приказ.'),
+q('Определение','Определение','Базовый','К каким двум основным видам относится сигнал?',['Видимый и звуковой','Световой и цветовой','Ручной и автоматический','Постоянный и временный'],0,'В определении названы видимые и звуковые сигналы.'),
+q('1','Общие положения','Базовый','Что устанавливают ПТЭ метрополитена в городе Москве?',['Порядок движения, маневровой работы, функционирования инфраструктуры, систему сигналов и действия работников','Только расписание пассажирских поездов','Только порядок оплаты проезда','Только правила поведения пассажиров'],0,'Это перечень основных предметов регулирования, приведённый в пункте 1.'),
+q('1','Общие положения','Средний','Что из перечисленного прямо входит в предмет регулирования ПТЭ?',['Типы сигнальных приборов','Стоимость проездных билетов','Режим работы торговых объектов','Порядок размещения рекламы'],0,'Пункт 1 включает систему сигналов и типы приборов, которыми сигналы подаются.'),
+q('3','Общие положения','Базовый','Какой процесс охватывает п. 3 наряду с приёмом, отправлением и пропуском поездов?',['Производство маневров при различных устройствах сигнализации и связи','Только уборка пассажирских помещений','Только техническое обслуживание эскалаторов','Только продажа билетов'],0,'Пункт 3 регулирует приём, отправление, пропуск поездов и производство маневров.'),
+q('3','Общие положения','Средний','Что из перечисленного относится к порядку, устанавливаемому п. 3?',['Предупреждение машинистов об особых условиях движения','Утверждение стоимости проезда','Порядок работы касс','Правила перевозки ручной клади пассажирами'],0,'Предупреждение машинистов об особых условиях движения прямо названо в п. 3.'),
+q('4','Общие положения','Базовый','Кто устанавливает перечень лиц, управляющих приборами сигнализации, централизации и блокировки?',['Перевозчик','Любой машинист по своему усмотрению','Пассажирская служба','Строительная организация'],0,'Пункт 4 прямо возлагает это на перевозчика.'),
+q('4','Общие положения','Средний','Кто уполномочен управлять стрелками и сигналами при диспетчерском управлении электрической централизацией?',['Поездной диспетчер','Дежурный поста централизации на любой станции','Начальник поезда','Работник службы пути'],0,'Пункт 4 называет поездного диспетчера при диспетчерском управлении централизацией.'),
+q('3.3','Инфраструктура','Базовый','Какой продольный уклон предусмотрен для станций тоннельных и закрытых наземных участков строящихся линий?',['0,003','0,0015','0,005','0,01'],0,'Пункт 3.3: односкатный продольный уклон 0,003.'),
+q('3.3','Инфраструктура','Средний','Какой уклон допускается для трудных условий в п. 3.3?',['До 0,005','До 0,0015','До 0,01','До 0,03'],0,'Для трудных условий допускается уклон до 0,005.'),
+q('3.3','Инфраструктура','Базовый','Какой максимальный уклон допускается на парковых путях по п. 3.3?',['Не более 0,0015','Не более 0,003','Не более 0,005','Не более 0,01'],0,'Парковые пути располагаются на площадке или на уклоне не более 0,0015.'),
+q('3.3','Инфраструктура','Средний','В какую сторону должен быть подъём на путях оборота и отстоя подвижного состава?',['В сторону пассажирской платформы','В сторону тупиковых упоров во всех случаях','В сторону перегона','Направление подъёма не имеет значения'],0,'Общее правило п. 3.3 — подъём в сторону пассажирской платформы; для отдельных старых станций предусмотрено исключение.'),
+q('5.1','Инфраструктура','Базовый','Что должно обеспечивать путевое развитие и техническое оснащение станций?',['Пропускную способность, безопасность движения поездов и маневров','Только скорость движения поездов','Только оборот составов','Только удобство персонала'],0,'Пункт 5.1 перечисляет пропускную способность, безопасность движения и маневров.'),
+q('5.1','Инфраструктура','Средний','На сколько полезная длина пути оборота должна превышать расчётную длину поезда на перспективное развитие?',['Не менее чем на 40 м','Не менее чем на 10 м','Не менее чем на 20 м','Не менее чем на 6 м'],0,'Минимальный запас по п. 5.1 — 40 м.'),
+q('5.1','Инфраструктура','Сложный','Между какими точками измеряется полезная длина пути оборота?',['От светофора, ограждающего выход с пути, до изолирующего стыка у призмы тупикового упора','От начала платформы до её конца','От входного светофора до центра станции','От сигнального знака до конца состава'],0,'Именно так определены границы полезной длины пути оборота в п. 5.1.'),
+q('5.3','Инфраструктура','Базовый','Какой минимальный запас к расчётной длине поезда предусмотрен для платформ тоннельных и закрытых наземных участков?',['6 м','10 м','4 м','40 м'],0,'Для тоннельных и закрытых наземных участков — не менее 6 м.'),
+q('5.3','Инфраструктура','Базовый','Какой запас предусмотрен для платформ открытых наземных и приравненных к ним участков?',['10 м','6 м','4 м','40 м'],0,'Для открытых наземных и приравненных участков — не менее 10 м.'),
+q('5.3','Инфраструктура','Средний','На каком расстоянии от открытого наземного участка станция относится к приравненным к нему по норме платформы?',['До 300 м','До 100 м','До 500 м','До 1 км'],0,'Пункт 5.3 указывает расстояние до 300 м от открытого наземного участка.'),
+q('5.3','Инфраструктура','Средний','Какова высота пассажирской платформы от уровня головок рельсов по п. 5.3?',['1100 мм','1000 мм','1200 мм','1500 мм'],0,'Норма высоты — 1100 мм от уровня головок рельсов.'),
+q('90','Инфраструктура','Базовый','Как часто должны осматриваться сооружения и устройства станции комиссиями?',['Не реже одного раза в месяц','Не реже одного раза в год','Не реже одного раза в квартал','Ежедневно'],0,'Пункт 90 устанавливает осмотр станционных сооружений и устройств не реже раза в месяц.'),
+q('90','Инфраструктура','Средний','Как часто проводится осмотр узлов крепления подвесных устройств?',['Не реже одного раза в квартал','Не реже одного раза в месяц','Не реже одного раза в год','Раз в пять лет'],0,'Узлы крепления подвесных устройств осматривают не реже раза в квартал.'),
+q('90','Инфраструктура','Средний','Как часто габариты приближения оборудования проверяют габаритным вагоном или рамой?',['Не реже одного раза в год','Не реже одного раза в месяц','Не реже одного раза в квартал','Раз в пять лет'],0,'Габаритным вагоном или рамой проверяют габариты не реже раза в год.'),
+q('90','Инфраструктура','Базовый','Какие три габарита названы в п. 90?',['Приближения строений, приближения оборудования, подвижного состава','Пассажирский, грузовой, строительный','Станционный, перегонный, деповской','Верхний, боковой, нижний'],0,'Пункт 90 отсылает к трём габаритам: строений, оборудования и подвижного состава.'),
+q('91','Инфраструктура','Базовый','Какова номинальная ширина колеи на прямых участках и кривых радиусом 1200 м и более?',['1520 мм','1512 мм','1524 мм','1548 мм'],0,'Номинальный размер ширины колеи в указанных условиях — 1520 мм.'),
+q('91','Инфраструктура','Средний','Какая ширина колеи не допускается по нижней границе?',['Менее 1512 мм','Менее 1520 мм','Менее 1524 мм','Менее 1548 мм'],0,'Пункт 91 запрещает ширину колеи менее 1512 мм.'),
+q('91','Инфраструктура','Средний','Какое уширение колеи допускается на парковых путях без требования устранения?',['До +10 мм','До +8 мм','До +4 мм','До +6 мм'],0,'На парковых путях допуск по уширению — +10 мм.'),
+q('91','Инфраструктура','Средний','Что означает памятка «1–3–5» для проверки тоннельной обделки?',['До 5 лет — ежегодно; 5–10 лет — раз в 3 года; старше 10 лет — раз в 5 лет','Проверка через 1, 3 и 5 месяцев','Один осмотр в год для всех тоннелей','Проверка каждые 1, 3 или 5 дней в зависимости от длины'],0,'Периодичность полного нивелирования зависит от возраста тоннеля: 1 год, 3 года или 5 лет.'),
+q('91','Инфраструктура','Сложный','Какой максимальный перепад одной рельсовой нити над другой допускается на прямых участках?',['6 мм','4 мм','30 мм','120 мм'],0,'На прямых участках допускается содержание одной рельсовой нити не более чем на 6 мм выше другой.'),
+q('91','Инфраструктура','Сложный','Каково максимальное возвышение наружной рельсовой нити на кривых участках по общему правилу?',['120 мм','30 мм','6 мм','4 мм'],0,'Общее предельное возвышение — 120 мм.'),
+q('91','Инфраструктура','Средний','Какое минимальное расстояние должно быть между рельсами/элементами пути и металлическими конструкциями, оборудованием и кабельными оболочками в указанных ПТЭ местах?',['Не менее 30 мм','Не менее 4 мм','Не менее 6 мм','Не менее 120 мм'],0,'Пункт 91 устанавливает расстояние не менее 30 мм для указанных элементов.'),
+q('92','Инфраструктура','Базовый','Какой маркой крестовин должны быть стрелочные переводы на путях, кроме парковых и прочих?',['Не круче 1/9','Не круче 1/5','Не круче 1/6','Не круче 2/9'],0,'На этих путях допускаются крестовины не круче 1/9.'),
+q('92','Инфраструктура','Средний','Какая марка крестовин допускается на парковых и прочих путях?',['Не круче 1/5','Не круче 1/9','Не круче 1/6','Не круче 2/9'],0,'На парковых и прочих путях — не круче 1/5.'),
+q('92','Инфраструктура','Средний','Какую марку стрелочных переводов разрешается укладывать на всех путях, кроме главных?',['1/6','1/9','1/5','2/9'],0,'Для всех путей, кроме главных, допускается марка 1/6.'),
+q('92','Инфраструктура','Базовый','Какой маркой должны быть крестовины глухих пересечений перекрёстных съездов?',['Не круче 2/9','Не круче 1/9','Не круче 1/5','Не круче 1/6'],0,'Для глухих пересечений указана марка не круче 2/9.'),
+q('105','Сигнализация','Базовый','Какой прибор прямо назван в п. 105 среди средств подачи видимых сигналов?',['Указатель АЛС-АРС','Громкоговоритель пассажирской связи','Телефон диспетчера','Кнопка открытия дверей'],0,'В п. 105 названы светофоры, указатели АЛС-АРС, щиты, фонари, диски, флаги, указатели и знаки.'),
+q('106','Сигнализация','Базовый','Какие три вида видимых сигналов выделены в п. 106?',['Ночные, круглосуточные, дневные','Красные, жёлтые, зелёные','Постоянные, временные, аварийные','Ручные, звуковые, автоматические'],0,'Виды видимых сигналов: ночные, круглосуточные и дневные.'),
+q('106','Сигнализация','Средний','Где применяются ночные видимые сигналы?',['В тоннелях и в тёмное время суток на наземных путях','Только на открытых наземных путях днём','Только на парковых путях','Только в пассажирских залах'],0,'Такое применение ночных сигналов определено п. 106.'),
+q('107','Сигнализация','Базовый','При какой видимости дневных видимых сигналов применяются ночные сигналы днём в условиях п. 107?',['Менее 200 м','Менее 100 м','Менее 300 м','Менее 500 м'],0,'Порог видимости — менее 200 м.'),
+q('107','Сигнализация','Средний','Какое условие относится к правилу 200 м?',['Неблагоприятные условия днём на наземных путях, из-за которых видимость дневных сигналов менее 200 м','Любая поездка в тоннеле','Любое снижение скорости по приказу диспетчера','Ночная работа на парковых путях'],0,'Пункт 107 связан с дневным временем, неблагоприятной погодой и видимостью менее 200 м.'),
+q('108','Сигнализация','Базовый','Что запрещается в отношении восприятия сигналов?',['Допускать конструкции или объекты, мешающие восприятию сигналов или искажающие их показания','Использовать сигнальные щиты','Устанавливать светофоры на перегонах','Подавать звуковые сигналы'],0,'Пункт 108 запрещает помехи и искажения показаний сигналов.'),
+q('109','Сигнализация','Базовый','Для чего предназначены входные светофоры?',['Разрешать или запрещать следование с перегона на станцию','Разрешать отправление со станции на перегон','Разрешать проезд с одного блок-участка на другой','Разрешать выполнение маневров'],0,'Входные светофоры устанавливаются перед станциями.'),
+q('109','Сигнализация','Базовый','Для чего предназначены выходные светофоры?',['Разрешать или запрещать отправление со станции на перегон','Разрешать въезд с перегона на станцию','Ограждать металлические конструкции','Предупреждать о показании впереди расположенного светофора'],0,'Выходные светофоры подают сигналы отправления со станции на перегон.'),
+q('109','Сигнализация','Средний','Где устанавливаются проходные светофоры и что они регулируют?',['На перегонах; проследование с одного блок-участка на другой','Перед станциями; въезд на станцию','На платформах; закрытие дверей','В депо; подачу тревоги'],0,'Проходные светофоры устанавливаются на перегонах.'),
+q('110','Сигнализация','Базовый','Для чего применяются маневровые светофоры?',['Для разрешения или запрещения выполнения маневров','Для подачи только пожарной тревоги','Для обозначения конца пассажирской платформы','Для управления автоматическими дверями'],0,'Это назначение маневровых светофоров по п. 110.'),
+q('111','Сигнализация','Базовый','Какую функцию выполняет повторительный светофор?',['Повторяет показание основного светофора, если его видимость не обеспечена','Работает вместо любого выключенного светофора всегда','Подаёт только красный сигнал','Управляет положением стрелки'],0,'Повторительный светофор дублирует показание основного.'),
+q('111','Сигнализация','Средний','Каково нормальное состояние резервного светофора?',['Он выключен и не имеет сигнального значения','Он постоянно горит зелёным','Он постоянно горит красным','Он мигает жёлтым'],0,'Резервный светофор нормально не имеет показаний и включается при погасании основного.'),
+q('111','Сигнализация','Средний','Для чего устанавливается предупредительный светофор?',['Чтобы предупредить о показании светофора, расположенного впереди','Чтобы повторить звук сирены','Чтобы обозначить конец платформы','Чтобы сообщить о закрытии дверей'],0,'Предупредительный светофор сообщает о показании расположенного впереди светофора.'),
+q('112','Сигнализация','Средний','Может ли один светофор совмещать несколько назначений?',['Да, например входной и маневровый','Нет, каждый светофор имеет только одно назначение','Только в тоннеле','Только на парковых путях'],0,'Пункт 112 разрешает совмещение нескольких назначений одним светофором.'),
+q('113','Сигнализация','Средний','Чем автоматический светофор отличается от полуавтоматического по способу изменения показаний?',['Автоматический изменяет показания без непосредственного участия работника; полуавтоматический управляется с участием уполномоченного работника','Автоматический работает только вручную','Полуавтоматический не может иметь запрещающего показания','Различий нет'],0,'Так разграничены автоматическое и полуавтоматическое действие в п. 113.'),
+q('113','Сигнализация','Сложный','Что происходит с полуавтоматическим светофором при воздействии поезда на участок пути?',['Он автоматически изменяет показание на запрещающее','Он автоматически открывается','Он отключается навсегда','Он переключается на предупредительный сигнал'],0,'Пункт 113 предусматривает автоматическое изменение на запрещающее показание при воздействии поезда.'),
+q('114','Сигнализация','Базовый','На какие две группы делятся сигналы светофоров по нормальному состоянию?',['Нормально включённые и нормально выключенные','Входные и выходные','Ночные и дневные','Резервные и повторительные'],0,'Это одна из классификаций, прямо указанная в п. 114.'),
+q('114','Сигнализация','Средний','Что означает классификация «мигающие» сигналы?',['Сигналы, периодически включающиеся и отключающиеся','Сигналы, которые всегда горят постоянно','Сигналы, которые подаются только звуком','Сигналы, видимые только в тоннеле'],0,'Пункт 114 называет мигающими сигналы, периодически включающиеся и отключающиеся.'),
+q('115','Сигнализация','Базовый','Как обозначаются светофоры автоблокировки (автоматического действия)?',['Цифрами','Только буквами','Буквами «М» и «К»','Цветом корпуса'],0,'Пункт 115: светофоры автоматического действия обозначаются цифрами.'),
+q('115','Сигнализация','Средний','Что добавляется к обозначению светофора, связанного с контрольно-габаритными устройствами?',['Буква «Г»','Буква «М»','Буквы «МК»','Буква «Н»'],0,'Для таких светофоров добавляется буква «Г».'),
+q('116','Сигнализация','Базовый','Как обозначают светофор ограждения металлоконструкции в правильном направлении?',['Буквой «М» и цифровым номером металлоконструкции','Буквами «МК» без номера','Буквой «Г»','Только цифрой'],0,'Пункт 116 задаёт обозначение «М» с номером металлоконструкции.'),
+q('116','Сигнализация','Средний','Как обозначают светофор ограждения в неправильном направлении?',['Буквами «МК» и цифровым номером металлоконструкции','Буквой «М» без номера','Буквами «Н/Ч»','Только номером пути'],0,'Для неправильного направления используются буквы «МК» с номером.'),
+q('117','Сигнализация','Базовый','Какое значение имеет один красный сигнал светофора ограждения?',['Стой! Запрещается проезжать сигнал','Разрешается движение с установленной скоростью','Металлоконструкция исправна','Разрешается маневровое движение'],0,'Один красный сигнал означает запрет проезда.'),
+q('117','Сигнализация','Средний','Какое дополнительное показание может применяться на светофоре ограждения в неправильном направлении?',['Нормально горящий жёлтый — металлоконструкция исправна, разрешается проезжать','Мигающий зелёный — разрешается движение 60 км/ч','Лунно-белый — разрешается движение 20 км/ч','Синий — движение по АЛС-АРС'],0,'В п. 117 предусмотрено дополнительное нормально горящий жёлтый сигнал.'),
+q('118','Сигнализация','Базовый','Что обозначают буквы «Н» и «Ч» в обозначении светофоров при двухстороннем движении?',['Нечётное и чётное направления соответственно','Наземный и часовой режим','Нормально включённый и выключенный','Начало и конец перегона'],0,'Буквы указывают нечётное и чётное направление движения.'),
+q('118','Сигнализация','Средний','Какая буква соответствует чётному направлению?',['Ч','Н','М','Г'],0,'В обозначении п. 118 буква «Ч» соответствует чётному направлению.'),
+q('119','Сигнализация','Базовый','Сколько наклонных полос имеет табличка повторительного светофора?',['Одну','Две','Три','Четыре'],0,'Повторительный светофор — одна наклонная полоса.'),
+q('120','Сигнализация','Базовый','Сколько наклонных полос имеет табличка резервного светофора?',['Две','Одну','Три','Четыре'],0,'Резервный светофор — две наклонные полосы.'),
+q('121','Сигнализация','Базовый','Сколько наклонных полос имеет табличка предупредительного светофора?',['Три','Одну','Две','Четыре'],0,'Предупредительный светофор — три наклонные полосы.'),
+q('122','Сигнализация','Средний','Что постоянно подаёт сигнал опасности «ОП»?',['Один красный сигнал','Один жёлтый мигающий сигнал','Два зелёных сигнала','Лунно-белый сигнал'],0,'Сигнал «ОП» постоянно подаёт один красный сигнал «Стой!».'),
+q('122','Сигнализация','Сложный','Для чего устанавливается сигнал опасности «ОП»?',['Для указания конца маршрута подачи составов на главный путь в неправильном направлении','Для указания остановки первого вагона','Для обозначения резервного светофора','Для предупреждения о закрытых дверях'],0,'Это назначение сигнала опасности «ОП» в п. 122.'),
+q('123','Сигнализация','Средний','В каком случае дополнительный сигнал опасности «ДОП» выключен и не имеет сигнального значения?',['Когда стрелка находится по главному пути','Когда стрелка не по главному пути и участок перед сигналом занят','При включении автоблокировки','При закрытии дверей станции'],0,'При положении стрелки по главному пути «ДОП» выключен.'),
+q('123','Сигнализация','Сложный','Когда «ДОП» подаёт один красный мигающий сигнал?',['При положении стрелки не по главному пути и занятости изолированного участка перед сигналом','При положении стрелки по главному пути','При свободном участке перед сигналом','При включённом зелёном сигнале основного светофора'],0,'Оба условия должны выполняться одновременно.'),
+q('124','Сигнализация','Базовый','Как ограждаются недействующие светофоры?',['Выключаются и закрываются двумя планками','Закрываются одной планкой','Оставляются с красным сигналом','Обозначаются тремя наклонными полосами'],0,'Пункт 124: выключить и закрыть двумя планками.'),
+q('125','Сигнализация','Базовый','Что должен показывать указатель АЛС-АРС?',['Максимально допустимую скорость следования на пульте управления','Текущую скорость соседнего поезда','Расстояние до следующей станции','Время отправления'],0,'Указатель АЛС-АРС обеспечивает индикацию максимально допустимой скорости.'),
+q('126','Сигнализация','Базовый','Что означает цифровое показание на указателе АЛС-АРС?',['Движение разрешено со скоростью не выше указанной','Требуется немедленно закрыть двери','Разрешено движение с любой скоростью','Требуется подать пожарную тревогу'],0,'Цифровое значение устанавливает верхний предел разрешённой скорости.'),
+q('126','Сигнализация','Базовый','Что означает показание «0» на АЛС-АРС?',['Стой! Требуется остановка','Движение не более 20 км/ч','Движение с установленной скоростью','Разрешено проследовать следующий светофор'],0,'Показание «0» означает необходимость остановки.'),
+q('126','Сигнализация','Средний','Что означает показание «ОЧ»?',['Стой! Требуется остановка','Движение со скоростью 20 км/ч','Разрешается движение по главному пути','Следующий светофор открыт'],0,'Показание «ОЧ» требует остановки; возможны занятость пути, неисправность или отсутствие кодирования/маршрута.'),
+q('127','Сигнализация','Базовый','Какое значение имеет один зелёный сигнал автоблокировки?',['Разрешается движение с установленной скоростью','Разрешается движение с готовностью остановиться','Стой','Движение не более 35 км/ч'],0,'Один зелёный — движение с установленной скоростью.'),
+q('127','Сигнализация','Средний','Что означает один жёлтый сигнал автоблокировки?',['Разрешается движение с готовностью остановиться; следующий светофор закрыт','Разрешается движение с установленной скоростью; следующий открыт','Стой; проезд запрещён','Разрешается движение по парковой ветви'],0,'Один жёлтый требует готовности к остановке перед закрытым следующим светофором.'),
+q('127','Сигнализация','Средний','Какова максимальная скорость проследования сигнала «один жёлтый и один зелёный» в общем случае?',['Не более 60 км/ч','Не более 35 км/ч','Не более 25 км/ч','Не более 20 км/ч'],0,'В общем случае — не более 60 км/ч; дальше предусмотрены дополнительные ограничения в зависимости от следующего показания и участка.'),
+q('127','Сигнализация','Сложный','Что означает два жёлтых сигнала, верхний мигающий?',['Не более 35 км/ч, отклонение по стрелочному переводу, следующий светофор открыт','Не более 35 км/ч, следующий светофор закрыт','Движение с установленной скоростью по главному пути','Стой, проезд запрещён'],0,'При двух жёлтых, верхний мигающий, следующий светофор открыт.'),
+q('127','Сигнализация','Сложный','Какое показание разрешает движение с установленной скоростью на парковые (деповские) пути, когда следующий попутный светофор открыт?',['Один жёлтый мигающий','Один жёлтый','Два жёлтых','Один красный и один жёлтый'],0,'Это значение одного жёлтого мигающего сигнала.'),
+q('128','Сигнализация','Средний','Каково нормальное состояние автоблокировки на линии, где основным средством сигнализации является АЛС-АРС?',['Автоблокировка нормально отключена','Автоблокировка всегда включена','Автоблокировка отключается только ночью','Состояние определяется машинистом'],0,'На таких линиях автоблокировка должна быть нормально отключена.'),
+q('128','Сигнализация','Сложный','Что означает синий сигнал для состава с исправными устройствами АЛС-АРС при отключённой автоблокировке?',['Разрешается движение по показаниям указателя АЛС-АРС на пульте','Стой, запрещается проезд','Движение разрешено не более 60 км/ч','Требуется закрыть двери'],0,'Синий сигнал разрешает следовать по показаниям АЛС-АРС.'),
+q('129','Сигнализация','Базовый','Как выглядит пригласительный сигнал?',['Один лунно-белый мигающий сигнал','Один зелёный постоянный сигнал','Два жёлтых сигнала','Один синий постоянный сигнал'],0,'Пригласительный сигнал — один лунно-белый мигающий.'),
+q('129','Сигнализация','Средний','С какой скоростью разрешено проследовать запрещающий светофор по пригласительному сигналу после остановки?',['Не более 20 км/ч','Не более 35 км/ч','Не более 60 км/ч','С установленной скоростью без ограничения'],0,'Пункт 129 устанавливает скорость не более 20 км/ч.'),
+q('130','Сигнализация','Средний','Где размещается пригласительный сигнал на мачтовом светофоре?',['В дополнительной однозначной головке под основной головкой','На табличке с одной наклонной полосой','На уровне рельсов','На отдельном щите на платформе'],0,'Для мачтового светофора дополнительная однозначная головка размещается под основной.'),
+q('135','Двери станции','Базовый','Что означает красный сигнал лампы пульта дверей, включённый одновременно с сиреной?',['Немедленно открыть двери поезда и станции','Закрыть двери поезда и станции','Ожидать зелёного сигнала','Начать движение поезда'],0,'Красный сигнал вместе с сиреной — команда немедленно открыть двери поезда и станции.'),
+q('135','Двери станции','Средний','Кто управляет красным и зелёным сигналами пульта дистанционного управления дверьми станции?',['Работник, уполномоченный перевозчиком','Любой пассажир','Машинист без ограничений','Работник билетной кассы'],0,'Пункт 135 называет уполномоченного перевозчиком работника.'),
+q('136','Двери станции','Базовый','Что означает зелёный сигнал на пульте управления дверьми?',['Разрешение на закрытие дверей поезда и станции','Требование немедленно открыть двери','Запрет на отправление поезда','Сигнал общей тревоги'],0,'Зелёный сигнал разрешает закрыть двери поезда и станции.'),
+q('137','Двери станции','Базовый','Какой звуковой сигнал подаётся при неисправности автоматических дверей станции в условии п. 137?',['Два длинных и два коротких','Один длинный','Один длинный и три коротких','Два коротких и один длинный'],0,'Сочетание — два длинных и два коротких звука.'),
+q('137','Двери станции','Сложный','Что должен сделать уполномоченный работник после подачи машинистом сигнала при неисправности автоматических дверей?',['Открыть первую действующую дверь станции, проверить совпадение дверей вагонов с дверями станции и открыть двери станции','Немедленно отправить поезд','Включить автоблокировку','Открыть любые двери без проверки расположения вагонов'],0,'Пункт 137 предписывает открыть первую действующую дверь, проверить расположение дверей вагонов напротив дверей станции и открыть двери станции.'),
+q('188','Звуковые сигналы','Базовый','Какой сигнал является оповестительным по п. 188?',['Один длинный','Один короткий','Один длинный и три коротких','Два длинных и два коротких'],0,'Оповестительный сигнал — один длинный.'),
+q('188','Звуковые сигналы','Средний','В каком случае машинист подаёт оповестительный сигнал?',['При проследовании станции без остановки','Только при пожаре','Только при подаче напряжения на контактный рельс','При закрытии дверей станции'],0,'Проследование станции без остановки включено в перечень случаев п. 188.'),
+q('190','Звуковые сигналы','Базовый','Какие средства могут подавать сигналы тревоги по п. 190?',['Гудки силовых установок, звуковые сигналы подвижного состава, сирены и рожки','Только голосовое объявление','Только ручной фонарь','Только светофоры'],0,'В п. 190 перечислены гудки силовых установок, звуковые сигналы подвижного состава, сирены и рожки.'),
+q('191','Звуковые сигналы','Базовый','Какое сочетание означает общую тревогу?',['Один длинный и три коротких','Один длинный и два коротких','Один длинный и один короткий','Два длинных и два коротких'],0,'Общая тревога — 1 длинный + 3 коротких.'),
+q('191','Звуковые сигналы','Средний','Какой случай является основанием для общей тревоги по п. 191?',['Обнаружение препятствия или неисправности, угрожающей безопасности движения','Обычная остановка на станции','Закрытие дверей перед отправлением','Подача обычного оповестительного сигнала'],0,'Пункт 191 включает препятствие или неисправность, угрожающую безопасности движения.'),
+q('192','Звуковые сигналы','Базовый','Какое сочетание звуков означает пожарную тревогу?',['Один длинный и два коротких','Один длинный и три коротких','Один длинный и один короткий','Два длинных и два коротких'],0,'Пожарная тревога — 1 длинный + 2 коротких.'),
+q('193','Звуковые сигналы','Базовый','Какова минимальная продолжительность непрерывного сигнала воздушной тревоги?',['Не менее 2 минут','Не менее 1 минуты','Не менее 30 секунд','Не менее 5 минут'],0,'Воздушная тревога подаётся непрерывно не менее двух минут.'),
+q('193','Звуковые сигналы','Средний','Какой звуковой сигнал используется для воздушной тревоги?',['Протяжное звучание сирен и ряд коротких звуков','Один длинный и три коротких звука','Два длинных и два коротких звука','Один короткий сигнал'],0,'Так описан сигнал воздушной тревоги в п. 193.'),
+q('194','Звуковые сигналы','Базовый','Какое сочетание подаётся на наземных путях для радиационной опасности или химической тревоги?',['Один длинный и один короткий','Один длинный и два коротких','Один длинный и три коротких','Два длинных и два коротких'],0,'На наземных путях — группа из одного длинного и одного короткого звука.'),
+q('194','Звуковые сигналы','Средний','Как объявляется радиационная/химическая тревога на станциях, в электродепо и других объектах инфраструктуры?',['По распоряжению уполномоченных работников с объявлением по сети громкоговорящего оповещения','Только гудками поездов','Только миганием рабочего освещения','Только одним длинным звуком машиниста'],0,'Пункт 194 предусматривает распоряжение уполномоченных работников и громкоговорящее оповещение.'),
+q('195','Звуковые сигналы','Средний','Как объявляется отбой воздушной тревоги или минование угрозы поражения в поездах?',['По указанию уполномоченного работника через устройство громкоговорящего оповещения','Одним длинным и тремя короткими звуками','Миганием тоннельного освещения','Зелёным сигналом светофора'],0,'В поездах отбой объявляется по указанию уполномоченного работника через громкоговорящее устройство.'),
+q('200','Звуковые сигналы','Средний','Для чего предназначен аварийно-оповестительный сигнал?',['Для вызова определённых категорий работников, находящихся в тоннеле во время перерыва в движении пассажирских поездов со снятым напряжением с контактного рельса','Для вызова пассажиров на посадку','Для объявления обычной задержки поезда','Для подачи команды закрыть двери станции'],0,'Именно такое назначение установлено п. 200.'),
+q('201','Звуковые сигналы','Базовый','Как подаётся аварийно-оповестительный сигнал на перегоне по п. 201?',['Отключением и включением (миганием) рабочего освещения в течение 1 минуты','Постоянным красным светом в течение 2 минут','Одним длинным и тремя короткими звуками','Двумя длинными и двумя короткими звуками'],0,'Сигнал подаётся миганием рабочего освещения в течение одной минуты.'),
+q('201','Звуковые сигналы','Сложный','Что должны сделать работники, выполняющие работы единолично, после аварийно-оповестительного сигнала на перегоне?',['Немедленно связаться с поездным диспетчером по тоннельной связи','Продолжить работу без связи','Подать пожарную тревогу','Закрыть двери станции'],0,'Пункт 201 требует немедленно связаться с поездным диспетчером по тоннельной связи.')
+];
+
+// Дополнительные ситуационные формулировки по тем же пунктам ПТЭ.
+examData.push(
+q('4','Общие положения','Сложный','Станция оборудована диспетчерской централизацией, а стрелками и сигналами управляют диспетчерски. Кто является уполномоченным работником по п. 4?',['Поездной диспетчер','Дежурный поста централизации при любом режиме','Машинист первого поезда','Дежурный по платформе'],0,'При диспетчерском управлении электрической централизацией полномочия выполняет поездной диспетчер.'),
+q('3.3','Инфраструктура','Сложный','В обоснованном случае станция размещена на горизонтальной площадке. Какое условие должно быть обеспечено?',['Отвод воды со станции','Наличие двух главных путей','Обязательное направление подъёма к тупиковому упору','Установка дополнительного светофора'],0,'Горизонтальная площадка допустима при условии обеспечения отвода воды.'),
+q('90','Инфраструктура','Сложный','В какой последовательности читается памятка М·К·М·Г?',['Месяц — квартал — месяц — год','Месяц — месяц — квартал — год','Год — квартал — месяц — месяц','Квартал — месяц — год — месяц'],0,'Мнемоника отражает четыре периодичности из п. 90.'),
+q('91','Инфраструктура','Сложный','На прямом участке получено сужение колеи на 4 мм относительно нормального размера. Что говорит допуск п. 91?',['Это предельное отклонение, не требующее устранения','Это превышение допуска на 4 мм','Это допустимо только на парковых путях','Любое сужение колеи запрещено'],0,'Пункт 91 устанавливает допуск по сужению −4 мм.'),
+q('92','Инфраструктура','Сложный','Какой предел марки крестовины применяется для парковых и прочих путей?',['Не круче 1/5','Не круче 1/9','Не круче 1/6','Не круче 2/9'],0,'На парковых и прочих путях крестовины — не круче 1/5.'),
+q('107','Сигнализация','Сложный','Днём на наземном участке из-за тумана видимость дневных видимых сигналов составляет 180 м. Какой сигнал должен применяться по п. 107?',['Ночные видимые сигналы','Только дневные сигналы','Только звуковые сигналы','Сигналы не применяются'],0,'180 м — менее 200 м; в таких условиях днём применяются ночные видимые сигналы.'),
+q('123','Сигнализация','Сложный','Стрелка «ДОП» находится по главному пути. Каково значение дополнительного сигнала опасности в этой ситуации?',['Он выключен и сигнального значения не имеет','Он подаёт красный мигающий сигнал','Он всегда показывает жёлтый','Он разрешает движение до следующей станции'],0,'При положении стрелки по главному пути «ДОП» выключен.'),
+q('128','Сигнализация','Сложный','На линии с основным средством АЛС-АРС на пульте показание «ОЧ». После остановки появился синий сигнал на светофоре. Какова предельная скорость дальнейшего движения до разрешающего показания АЛС-АРС?',['Не более 20 км/ч','Не более 35 км/ч','Не более 60 км/ч','С установленной скоростью'],0,'При «0» или «ОЧ» после остановки допускается не более 20 км/ч до разрешающего показания.'),
+q('129','Сигнализация','Сложный','Поезд остановлен перед светофором с запрещающим показанием. Открыт пригласительный сигнал. Каков предел скорости по п. 129?',['Не более 20 км/ч','Не более 25 км/ч','Не более 35 км/ч','Не более 60 км/ч'],0,'Пригласительный сигнал разрешает после остановки проследовать со скоростью не более 20 км/ч.'),
+q('137','Двери станции','Сложный','При неисправности автоматических дверей машинист подал два длинных и два коротких. Что требуется проверить перед открытием дверей станции?',['Расположение дверей вагонов напротив дверей станции','Положение всех стрелок на станции','Показание предупредительного светофора','Наличие зелёного сигнала выходного светофора'],0,'Пункт 137 требует убедиться, что двери вагонов расположены напротив дверей станции.'),
+q('191','Звуковые сигналы','Сложный','Обнаружено препятствие в тоннеле, угрожающее безопасности движения. Какое сочетание звуков соответствует общей тревоге?',['Один длинный и три коротких','Один длинный и два коротких','Один длинный и один короткий','Два длинных и два коротких'],0,'Общая тревога — 1 длинный + 3 коротких.'),
+q('194','Звуковые сигналы','Сложный','На станции объявляют химическую тревогу. Должен ли сигнал обязательно подаваться поездом сочетанием 1Д+1К?',['Нет; на станции он подаётся по распоряжению уполномоченных работников и объявляется по громкоговорящей сети','Да, только поездом','Нет, только миганием освещения','Да, но только двумя длинными'],0,'Сочетание 1Д+1К указано для наземных путей; на станциях и объектах — распоряжение и громкоговорящее оповещение.'),
+q('201','Звуковые сигналы','Сложный','Кто должен немедленно связаться с поездным диспетчером по тоннельной связи после аварийно-оповестительного сигнала на перегоне согласно п. 201?',['Ответственные за производство работ и работники, единолично выполняющие работы (осмотры)','Только дежурный по станции','Только пассажиры, находящиеся на платформе','Работники, выполняющие работу группой, но не ответственные за неё'],0,'Пункт 201 прямо указывает ответственных за производство работ и работников, единолично выполняющих работы (осмотры). Они должны немедленно установить связь с поездным диспетчером именно по тоннельной связи.')
+);
+
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+renderTheory();renderCheats();
+
+let session=[],index=0,correct=0,wrong=0,missed=[],answered=false;
+const area=document.getElementById('examArea');
+function filteredQuestions(){const topic=document.getElementById('examTopic').value,level=document.getElementById('examLevel').value;return examData.filter(x=>(topic==='all'||x.cat===topic)&&(level==='all'||x.level===level))}
+function startExam(onlyMistakes=false){let pool=onlyMistakes?missed:filteredQuestions();if(!pool.length){area.innerHTML='<div class="empty"><b>Нет вопросов для выбранных условий</b>Измени раздел или сложность либо сначала пройди экзамен.</div>';return}let n=document.getElementById('examSize').value;session=shuffle(pool).slice(0,n==='all'?pool.length:Math.min(Number(n),pool.length)).map(item=>{const opts=shuffle(item.answers.map((text,i)=>({text,correct:i===item.correct})));return {...item,opts,answer:opts.findIndex(x=>x.correct)}});index=0;correct=0;wrong=0;missed=[];answered=false;renderQuestion()}
+function esc(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+const pointFocus={
+ 'Определение':'смысл понятия «сигнал» и два вида сигналов',
+ '1':'какие вопросы регулируют ПТЭ метрополитена',
+ '3':'какие процессы относятся к движению поездов и маневровой работе',
+ '4':'кто уполномочен управлять сигнализацией, централизацией и блокировкой',
+ '3.3':'разные нормы уклонов для станций, путей оборота и парковых путей',
+ '5.1':'назначение путевого развития и измерение полезной длины пути оборота',
+ '5.3':'длину платформы для разных типов участков и высоту платформы',
+ '90':'периодичность осмотров и три вида габаритов',
+ '91':'целостность тоннельной обделки, ширину колеи и параметры рельсов',
+ '92':'марки крестовин для разных категорий путей',
+ '105':'перечень приборов, которыми подаются сигналы',
+ '106':'виды видимых сигналов и условия их применения',
+ '107':'порог видимости дневных сигналов в 200 метров',
+ '108':'недопустимость помех и искажения показаний сигналов',
+ '109':'назначение входных, выходных и проходных светофоров',
+ '110':'назначение маневровых светофоров',
+ '111':'назначение повторительных, резервных и предупредительных светофоров',
+ '112':'совмещение нескольких назначений одним светофором',
+ '113':'различие автоматического и полуавтоматического действия светофоров',
+ '114':'классификацию сигналов по нормальному состоянию и характеру свечения',
+ '115':'буквенно-цифровые обозначения светофоров и добавочные буквы',
+ '116':'обозначения светофоров ограждения для двух направлений',
+ '117':'значение красного и дополнительного жёлтого сигналов светофора ограждения',
+ '118':'обозначение нечётного и чётного направлений',
+ '119':'одну наклонную полосу повторительного светофора',
+ '120':'две наклонные полосы и нормальное состояние резервного светофора',
+ '121':'три наклонные полосы предупредительного светофора',
+ '122':'назначение сигнала опасности «ОП» и его постоянное показание',
+ '123':'условия включения дополнительного сигнала опасности «ДОП»',
+ '124':'отключение и ограждение недействующего светофора двумя планками',
+ '125':'назначение указателя АЛС-АРС',
+ '126':'значение цифрового показания, «0» и «ОЧ»',
+ '127':'восемь показаний светофоров автоблокировки',
+ '128':'порядок движения при АЛС-АРС как основном средстве сигнализации и синем сигнале',
+ '129':'условия и скорость проследования по пригласительному сигналу',
+ '130':'место размещения пригласительного сигнала',
+ '135':'команду «Открыть двери станции и поезда»',
+ '136':'команду «Закрыть двери поезда и станции»',
+ '137':'порядок действий при неисправности автоматических дверей станции',
+ '188':'когда машинист подаёт оповестительный сигнал одним длинным звуком',
+ '190':'какими средствами подаются сигналы тревоги',
+ '191':'сочетание звуков и условия подачи общей тревоги',
+ '192':'звуковое сочетание пожарной тревоги',
+ '193':'способ и минимальную продолжительность воздушной тревоги',
+ '194':'порядок подачи сигнала радиационной опасности или химической тревоги',
+ '195':'порядок объявления отбоя тревоги или минования угрозы',
+ '200':'назначение аварийно-оповестительного сигнала',
+ '201':'мигание рабочего освещения и действия после аварийно-оповестительного сигнала'
+};
+function getRuleDetail(item){
+ if(item.pt==='Определение')return 'Сигнал — условный видимый или звуковой знак, при помощи которого подаётся определённый приказ. Сигналы по этому определению делятся на видимые и звуковые.';
+ const found=modules.flatMap(m=>m.items).find(x=>x.p===item.pt);
+ if(!found)return item.why||'См. формулировку соответствующего пункта ПТЭ.';
+ return [found.body,...(found.list||[])].join(' ');
+}
+function wrongChoiceReason(item,selected,correct){
+ const p=item.pt;
+ const focus=pointFocus[p]||'требование соответствующего пункта ПТЭ';
+ const selectedNums=(selected.match(/\d+(?:[,.]\d+)?/g)||[]).join(', ');
+ const correctNums=(correct.match(/\d+(?:[,.]\d+)?/g)||[]).join(', ');
+ if(selectedNums&&correctNums&&selectedNums!==correctNums){
+  return `В выбранном варианте указано значение ${selectedNums}, тогда как для условия вопроса пункт ${p} устанавливает: «${correct}». Числовые значения в ПТЭ относятся к конкретным условиям и не взаимозаменяемы. Поэтому выбранное значение нельзя переносить на ситуацию из вопроса.`;
+ }
+ if(['119','120','121'].includes(p)){
+  return `Здесь проверяется не просто наличие таблички, а точное количество наклонных полос. Вариант «${selected}» указывает другое обозначение. По пункту ${p} правильное обозначение — «${correct}». Не путай: одна полоса — повторительный, две — резервный, три — предупредительный светофор.`;
+ }
+ if(p==='3.3'||p==='5.3'||p==='91'||p==='92'){
+  return `Пункт ${p} различает несколько числовых требований в зависимости от объекта и условий. Вариант «${selected}» не соответствует именно тому условию, о котором спрашивает задание. Для этой ситуации применяется значение «${correct}». Ниже приведены связанные нормы пункта, чтобы можно было сравнить условия и не смешивать их.`;
+ }
+ if(p==='114'||p==='115'||p==='116'||p==='118'){
+  return `Вариант «${selected}» смешивает разные способы классификации или обозначения. В пункте ${p} для проверяемого случая установлено «${correct}». Важно различать назначение светофора, его направление и тип обозначения — это разные признаки.`;
+ }
+ if(p==='122'||p==='123'||p==='124'||p==='128'||p==='129'||p==='135'||p==='136'||p==='137'){
+  return `Вариант «${selected}» не соответствует условию или требуемой последовательности действий из пункта ${p}. Здесь важны точное показание/сигнал и условия, при которых он действует. ПТЭ устанавливают для этого вопроса: «${correct}». Полный учебный разбор пункта приведён ниже.`;
+ }
+ if(p==='191'||p==='192'||p==='193'||p==='194'||p==='195'||p==='200'||p==='201'){
+  return `Вариант «${selected}» не совпадает с установленным способом подачи тревоги или порядком действий. Для таких сигналов нельзя менять число и длительность звуков либо подменять звуковой сигнал другим способом оповещения. По пункту ${p} правильное требование: «${correct}».`;
+ }
+ return `Вариант «${selected}» не отвечает проверяемому требованию: пункт ${p} регулирует ${focus}. Правило устанавливает «${correct}». Выбранный вариант описывает другое действие, назначение или условие и поэтому не может считаться верным для данного вопроса.`;
+}
+function renderQuestion(){
+ if(index>=session.length){renderResult();return}
+ const item=session[index];answered=false;
+ area.innerHTML=`<div class="stats"><span class="stat">Вопрос <b>${index+1}/${session.length}</b></span><span class="stat">Верно <b>${correct}</b></span><span class="stat">Ошибки <b>${wrong}</b></span><span class="stat">Раздел <b>${esc(item.cat)}</b></span></div><div class="progress"><span style="width:${index/session.length*100}%"></span></div><div class="question"><div class="question-meta"><span class="tag">${item.pt==='Определение'?'Определение сигнала':'Пункт ПТЭ · '+esc(item.pt)}</span><span class="tag">${esc(item.level)}</span></div><h3>${esc(item.text)}</h3><div class="answers">${item.opts.map((a,i)=>`<button class="answer" data-answer="${i}"><span class="letter">${'АБВГ'[i]}</span><span>${esc(a.text)}</span></button>`).join('')}</div><div id="explain" class="explain"></div><div class="question-nav"><span class="stat">Выбери один ответ</span><button class="btn" id="nextBtn" disabled>${index===session.length-1?'Завершить':'Следующий вопрос →'}</button></div></div>`;
+ area.querySelectorAll('.answer').forEach(b=>b.addEventListener('click',()=>pickAnswer(Number(b.dataset.answer))));
+ document.getElementById('nextBtn').addEventListener('click',()=>{if(answered){index++;renderQuestion()}})
+}
+function pickAnswer(i){
+ if(answered)return;answered=true;
+ const item=session[index],buttons=[...area.querySelectorAll('.answer')],chosen=item.opts[i].text,correctText=item.opts[item.answer].text,isCorrect=i===item.answer;
+ buttons.forEach((b,j)=>{b.disabled=true;if(j===item.answer)b.classList.add('correct');if(j===i&&!isCorrect)b.classList.add('wrong')});
+ if(isCorrect)correct++;else{wrong++;missed.push(item)}
+ const detail=getRuleDetail(item);
+ const why=esc(item.why||'Этот вариант прямо следует из указанного требования ПТЭ.');
+ const chosenBlock=isCorrect
+  ? `<div class="analysis-block good"><h4>Почему ответ верен</h4><p>Выбранный вариант точно соответствует проверяемой норме. ${why}</p></div>`
+  : `<div class="analysis-block bad"><h4>Почему выбранный ответ неверен</h4><p>${esc(wrongChoiceReason(item,chosen,correctText))}</p></div>`;
+ const explain=document.getElementById('explain');
+ explain.classList.add('show');
+ explain.innerHTML=`<div class="analysis-status"><span class="status">${isCorrect?'Верно — правильный ответ':'Неверно — разберём ошибку'}</span><span class="point-ref">${item.pt==='Определение'?'Определение сигнала':'ПТЭ · пункт '+esc(item.pt)}</span></div>
+ <div class="analysis-block"><h4>Ваш ответ</h4><p>${esc(chosen)}</p></div>
+ ${!isCorrect?`<div class="analysis-block good"><h4>Правильный ответ</h4><p>${esc(correctText)}</p></div>`:''}
+ ${chosenBlock}
+ <div class="analysis-block"><h4>Содержание пункта ${item.pt==='Определение'?'(определение)':esc(item.pt)}</h4><p>${esc(detail)}</p></div>
+ <div class="analysis-block"><h4>Главное для запоминания</h4><p>${why}</p></div>`;
+ document.getElementById('nextBtn').disabled=false;document.getElementById('nextBtn').textContent=index===session.length-1?'Показать результат':'Следующий вопрос →';
+}
+function renderResult(){const pct=Math.round(correct/session.length*100);const heading=pct>=90?'Отличный результат':pct>=75?'Хорошая подготовка':pct>=60?'Есть темы для повторения':'Нужно повторить материал';area.innerHTML=`<div class="result"><div class="result-score">${pct}%</div><h3>${heading}</h3><p>Правильных ответов: ${correct} из ${session.length}. Ошибок: ${wrong}.</p><div class="exam-actions" style="justify-content:center"><button class="btn" onclick="startExam()">Пройти новый экзамен</button><button class="btn secondary" onclick="startExam(true)" ${missed.length?'':'disabled'}>Повторить ошибки (${missed.length})</button></div></div>${missed.length?`<div class="mistakes"><h4>Вопросы для повторения</h4>${missed.map(x=>`<div class="mistake"><strong>ПТЭ · п. ${x.pt} · ${x.text}</strong><div><b>Правильный ответ:</b> ${x.answers[x.correct]}</div><div>${x.why}</div></div>`).join('')}</div>`:''}`;document.getElementById('mistakesBtn').disabled=!missed.length}
+document.getElementById('startBtn').addEventListener('click',()=>startExam());
+document.getElementById('mistakesBtn').addEventListener('click',()=>startExam(true));
+document.getElementById('resetBtn').addEventListener('click',()=>{session=[];index=correct=wrong=0;missed=[];document.getElementById('mistakesBtn').disabled=true;area.innerHTML='<div class="empty"><b>Результаты сброшены</b>Выбери количество вопросов и начни новый экзамен.</div>'});
+
+
+// Переключение оформления: выбор сохраняется между открытиями страницы.
+(function(){
+ const body=document.body;
+ const toggle=document.getElementById('themeToggle');
+ if(!toggle)return;
+ const icon=toggle.querySelector('.theme-icon');
+ const label=toggle.querySelector('.theme-label');
+ const meta=document.querySelector('meta[name="theme-color"]');
+ function applyTheme(theme,save){
+  const dark=theme!=='light';
+  body.dataset.theme=dark?'dark':'light';
+  icon.textContent=dark?'☀':'☾';
+  label.textContent=dark?'Светлая тема':'Тёмная тема';
+  toggle.setAttribute('aria-label',dark?'Переключить на светлую тему':'Переключить на тёмную тему');
+  toggle.setAttribute('aria-pressed',String(!dark));
+  if(meta)meta.setAttribute('content',dark?'#080711':'#f3f5f9');
+  if(save){try{localStorage.setItem('pte-theme',dark?'dark':'light')}catch(e){}}
+ }
+ let preferred='dark';
+ try{preferred=localStorage.getItem('pte-theme')||'dark'}catch(e){}
+ applyTheme(preferred,false);
+ toggle.addEventListener('click',()=>applyTheme(body.dataset.theme==='dark'?'light':'dark',true));
+})();
+</script>
+</body>
+</html>
