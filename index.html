@@ -363,6 +363,97 @@ body[data-theme="light"] .pneu-facts>div{background:#f1edfc;border-color:#e0d6f7
 @media(max-width:850px){.pneu-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.pneu-hero-main{display:block}.pneu-hero-actions{justify-content:flex-start;margin-top:14px}}
 @media(max-width:600px){.pneu-toolbar{align-items:stretch;flex-direction:column}.pneu-toolbar input{width:100%}.pneu-section-head{align-items:flex-start;flex-direction:column}.pneu-facts b{font-size:14px}.pneu-hero{padding:16px}.pneu-topic>summary{padding:12px}.pneu-topic-body{padding:13px}}
 
+
+/* Адаптивная вёрстка: телефоны, планшеты и компьютеры */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { min-width: 320px; }
+img, video, canvas, svg { max-width: 100%; }
+button, input, select, textarea { max-width: 100%; }
+button, .tab, summary { touch-action: manipulation; }
+:focus-visible { outline: 3px solid rgba(8,127,120,.55); outline-offset: 2px; }
+.wrap { width: min(100% - 44px, 1160px); }
+table { max-width: 100%; }
+pre, code { overflow-wrap: anywhere; }
+p, li, td, th { overflow-wrap: break-word; }
+
+/* Планшеты и небольшие ноутбуки */
+@media (max-width: 900px) {
+  .wrap { width: min(100% - 32px, 1160px); }
+  .top-inner { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .summary { flex-wrap: wrap; }
+  .cheat-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .exam-controls { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .pneu-schematic { overscroll-behavior-inline: contain; }
+}
+
+/* Телефоны: стандартные 360–430 px и крупные модели */
+@media (max-width: 640px) {
+  html { scroll-padding-top: 66px; }
+  body { font-size: 14px; line-height: 1.55; }
+  .wrap { width: calc(100% - 28px); padding-left: 0; padding-right: 0; }
+  .top-inner { padding: 18px 0 16px; }
+  .top h1 { font-size: clamp(23px, 7vw, 30px); }
+  .top p { font-size: 13px; }
+  .summary { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); width: 100%; gap: 7px; }
+  .summary div { min-width: 0; padding: 8px; }
+  .summary b { font-size: 19px; }
+  .summary span { font-size: 10px; }
+  .tabs { top: 0; }
+  .tabs-inner { gap: 6px; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; padding: 7px 0; }
+  .tab { flex: 0 0 auto; padding: 9px 12px; font-size: 13px; min-height: 40px; }
+  .view { padding: 17px 0 36px; }
+  .lead { padding: 15px; margin-bottom: 15px; }
+  .lead h2 { font-size: 18px; }
+  .topic-grid, .cheat-grid, .exam-controls { grid-template-columns: minmax(0,1fr); }
+  .topic, .cheat, .exam-box { padding: 13px; }
+  .topic.full { grid-column: auto; }
+  .module { margin: 18px 0 22px; }
+  .module-head { align-items: flex-start; gap: 9px; }
+  .module-head h3 { font-size: 17px; }
+  .module-num { width: 30px; height: 30px; flex: 0 0 30px; }
+  .cheat-intro, .pneu-section-head, .pneu-toolbar { align-items: stretch; flex-direction: column; }
+  .cheat-intro { gap: 10px; }
+  .btn { min-height: 42px; padding: 10px 13px; }
+  .pneu-hero { padding: 15px; }
+  .pneu-facts { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; }
+  .pneu-facts>div { padding: 9px; }
+  .pneu-schematic-card { padding: 12px; margin: 13px 0; }
+  .pneu-schematic { max-width: 100%; }
+  .pneu-topic>summary, .pneu-ticket>summary { align-items: flex-start; gap: 8px; padding: 12px; }
+  .pneu-topic-title strong { font-size: 13px; }
+  .pneu-topic-body { font-size: 13px; overflow-wrap: anywhere; }
+  .pneu-topic-body table { display: block; width: 100%; overflow-x: auto; white-space: normal; }
+  .pneu-topic-body th, .pneu-topic-body td { min-width: 105px; }
+  .pneu-toolbar input { width: 100%; min-width: 0; min-height: 42px; }
+  .eb-ticket-head { flex-direction: column; align-items: stretch; }
+  .eb-ticket-head input { width: 100%; min-width: 0; }
+  .eb-answer { overflow-wrap: anywhere; }
+  .diagram { overflow-x: auto; overscroll-behavior-inline: contain; }
+  .diagram svg { min-width: 440px; }
+  .exam-controls > *, .exam-controls label { min-width: 0; }
+}
+
+/* Узкие телефоны: 320–359 px */
+@media (max-width: 359px) {
+  .wrap { width: calc(100% - 22px); }
+  .top h1 { font-size: 22px; }
+  .summary { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .tab { padding: 8px 10px; }
+  .pneu-facts { grid-template-columns: 1fr; }
+  .pneu-topic-num, .pneu-ticket-no { white-space: normal; }
+}
+
+/* Очень широкие мониторы */
+@media (min-width: 1440px) {
+  .wrap { max-width: 1240px; }
+  .view { padding-top: 32px; }
+}
+
+/* Уменьшение анимации по настройке устройства */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
 </style>
 </head>
 <body data-theme="dark">
