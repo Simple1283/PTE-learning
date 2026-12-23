@@ -883,7 +883,7 @@ const q=(pt,cat,level,text,answers,correct,why,wrongWhy='')=>{
  if(cat==='Электробезопасность') edit=ebEdits[pt];
  else if(cat==='Пневматика') edit=pneuEdits[Number(pt)];
  else edit=pteEdits[pteEditIndex++];
- return {pt,cat,level,text:edit?.[0]??text,answers,correct,why:edit?.[1]??why,wrongWhy,skip:!!edit?.skip};
+ return {pt,cat,level,text:edit?.[0]??edit?.text??text,answers,correct,why:edit?.[1]??edit?.why??why,wrongWhy,skip:!!edit?.skip};
 };
 const examData=[
 q('Определение','Определение','Базовый','Что такое сигнал по принятому в учебном материале определению?',['Условный видимый или звуковой знак, при помощи которого подаётся определённый приказ','Любое сообщение по радиосвязи','Только световое показание светофора','Знак, который можно не выполнять при отсутствии поезда'],0,'Сигнал — условный видимый или звуковой знак, при помощи которого подаётся определённый приказ.'),
