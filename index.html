@@ -1121,6 +1121,21 @@ q("ЭБ-52","Электробезопасность","Базовый","Кака�
 
 const pneumaticExamData=pneumaticTickets.filter(t=>![17,21,28,32,36,37].includes(t.n)).map(t=>({...q(String(t.n),'Пневматика',t.level,t.q,t.a,t.c,t.why,t.wrong),topicId:t.topicId}));
 
+const ebQuestionTopicMap={
+ 'ЭБ-01':'electricalSafety','ЭБ-02':'electricCurrent','ЭБ-03':'currentTypes','ЭБ-04':'currentTypes',
+ 'ЭБ-05':'shockFactors','ЭБ-06':'powerSystem','ЭБ-07':'tractionSubstation','ЭБ-08':'tractionNetwork',
+ 'ЭБ-09':'electricalStaff','ЭБ-10':'operationalStaff','ЭБ-11':'repairPersonnel','ЭБ-12':'operationalRepair',
+ 'ЭБ-13':'electrotechnological','ЭБ-14':'nonElectricalStaff','ЭБ-15':'touching','ЭБ-16':'touching',
+ 'ЭБ-17':'roomClass','ЭБ-18':'roomClass','ЭБ-19':'electricalRooms','ЭБ-20':'roomHumidity','ЭБ-21':'roomHumidity',
+ 'ЭБ-22':'stepVoltage','ЭБ-23':'stepMovement','ЭБ-24':'equipmentClasses','ЭБ-25':'equipmentClasses','ЭБ-26':'equipmentClasses',
+ 'ЭБ-27':'reliabilityClasses','ЭБ-28':'PEConductor','ЭБ-29':'wireMarkings',
+ 'ЭБ-30':'shortingLine','ЭБ-31':'shortingLine','ЭБ-32':'shortingLine','ЭБ-33':'shortingLine','ЭБ-34':'shortingLine','ЭБ-35':'shortingLine','ЭБ-36':'shortingLine',
+ 'ЭБ-37':'parkShortingLocation','ЭБ-38':'responsibleS3','ЭБ-39':'faultReport','ЭБ-40':'protectionTypes',
+ 'ЭБ-41':'storage','ЭБ-42':'preUseCheck','ЭБ-43':'safetySigns','ЭБ-44':'safetySigns',
+ 'ЭБ-45':'workDocuments','ЭБ-46':'workPermit','ЭБ-47':'workPermit','ЭБ-48':'workByOrder','ЭБ-49':'fuses',
+ 'ЭБ-50':'currentOperation','ЭБ-51':'technicalMeasures','ЭБ-52':'nonInsulatingProtection'
+};
+ebExamData.forEach(item=>{item.topicKey=ebQuestionTopicMap[item.pt]||'';});
 const allExamData=[...examData.filter(x=>!x.skip),...ebExamData.filter(x=>!x.skip),...pneumaticExamData.filter(x=>!x.skip)];
 
 document.getElementById('pointCount').textContent=modules.reduce((n,m)=>n+m.items.length,0);
@@ -1193,7 +1208,7 @@ const pointFocus={
 function getRuleDetail(item){
  if(item.cat==='Пневматика'&&item.topicId){const topic=pneumaticTopics.find(x=>x.id===item.topicId);return topic?`${topic.t}. ${topic.detail}`:item.why||'См. теорию пневматики.';}
  if(item.pt==='Определение')return 'Сигнал — условный видимый или звуковой знак, при помощи которого подаётся определённый приказ. Сигналы по этому определению делятся на видимые и звуковые.';
- const foundEB=ebModules.flatMap(m=>m.items).find(x=>x.p===item.pt);
+ const foundEB=ebModules.flatMap(m=>m.items).find(x=>x.key===(item.topicKey||ebQuestionTopicMap[item.pt]));
  if(foundEB)return `${foundEB.t}. ${foundEB.body}`;
  const found=modules.flatMap(m=>m.items).find(x=>x.p===item.pt);
  if(!found)return item.why||'См. формулировку соответствующего пункта или требования.';
