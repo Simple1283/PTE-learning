@@ -1275,7 +1275,7 @@ q("ЭБ-51","Электробезопасность","Сложный","Каки�
 q("ЭБ-52","Электробезопасность","Базовый","Какая группа средств защиты перечислена как неизолирующая на схеме в конце файла?",["ПЗУ, защитные ограждения, плакаты и знаки безопасности","Диэлектрические перчатки, штанги и клещи","Только каски и очки","Только диэлектрические ковры"],0,"На схеме на странице 40 эти средства показаны как неизолирующие.","Перчатки, штанги, клещи и ковры представлены в схеме среди изолирующих средств.")
 ];
 
-const pneumaticExamData=pneumaticTickets.filter(t=>![17,21,28,32,36,37].includes(t.n)).map(t=>({...q(String(t.n),'Пневматика',t.level,t.q,t.a,t.c,t.why,t.wrong),topicId:t.topicId}));
+const pneumaticExamData=pneumaticTickets.map(t=>({...q(String(t.n),'Пневматика',t.level,t.q,t.a,t.c,t.why,t.wrong),topicId:t.topicId}));
 
 const ebQuestionTopicMap={
  'ЭБ-01':'electricalSafety','ЭБ-02':'electricCurrent','ЭБ-03':'currentTypes','ЭБ-04':'currentTypes',
