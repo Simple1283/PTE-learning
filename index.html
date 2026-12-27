@@ -1421,7 +1421,6 @@ function renderQuestion(){
  document.getElementById('submitAnswer').addEventListener('click',()=>{if(selectedAnswer!==null&&selectedConfidence)pickAnswer(selectedAnswer)});
  document.getElementById('nextBtn').addEventListener('click',()=>{if(answered){index++;renderQuestion()}});
 }
-let selectedAnswer=null,selectedConfidence=0;
 function updateSubmitState(){const b=document.getElementById('submitAnswer');if(b)b.disabled=selectedAnswer===null||!selectedConfidence;}
 function pickAnswer(i){
  if(answered)return;answered=true;
