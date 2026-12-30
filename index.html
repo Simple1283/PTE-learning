@@ -506,6 +506,10 @@ body[data-theme="light"] .pneu-term span{color:#4d5e71}
 .drive-photo-card h4{margin:9px 0 4px}
 .drive-photo-card p{margin:0;color:var(--muted);font-size:13px}
 @media(max-width:700px){.drive-duty-grid,.drive-attention,.drive-photo-grid{grid-template-columns:1fr}.drive-actions{width:100%}.drive-actions .btn{flex:1 1 auto}}
+
+.drive-source-gallery{margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+.drive-source-gallery img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border-radius:8px}
+.drive-source-gallery p{margin:10px 0 0;text-align:center;color:var(--muted);font-size:13px}
 </style>
 </head>
 <body data-theme="dark">
@@ -577,6 +581,7 @@ body[data-theme="light"] .pneu-term span{color:#4d5e71}
 <script src="upravlenie-poezdom-manual-2.js"></script>
 <script src="upravlenie-poezdom-manual-3.js"></script>
 <script src="upravlenie-poezdom-manual-4.js"></script>
+<script src="upravlenie-poezdom-gallery.js"></script>
 <script>
 const modules=[
 {title:'Общие положения',sub:'Назначение правил и полномочия работников',items:[
@@ -2386,10 +2391,13 @@ async function renderDriveCourse(){
  </section>
  <section class="drive-section" id="drive-manual">
   <div class="drive-section-head"><h3>Методическое пособие «Управление поездом»</h3><p>Январь 2026 г. · программа «помощник машиниста электропоезда» · вагоны 81-765/766/767. Ниже — текст пособия, сохранённый по его темам.</p></div>
-  <div id="driveManualTopics"><p class="drive-note">Загружаю 14 тематических блоков пособия…</p></div>
+  <div class="drive-source-gallery"><a id="driveOriginalGalleryLink" target="_blank" rel="noopener"><img id="driveOriginalGalleryImage" alt="Контактный лист 27 фотографий и иллюстраций из методического пособия «Управление поездом»" loading="lazy"></a><p>27 иллюстраций и фотографий из исходного пособия. Нажми на изображение, чтобы открыть его крупнее.</p></div>
+ <div id="driveManualTopics"><p class="drive-note">Загружаю 14 тематических блоков пособия…</p></div>
  </section>`;
  root.innerHTML=html;
  try{
+  const photoB64=window.UpravleniePoezdomGalleryB64||'';
+  if(photoB64){const photoUrl='data:image/jpeg;base64,'+photoB64;document.getElementById('driveOriginalGalleryImage').src=photoUrl;document.getElementById('driveOriginalGalleryLink').href=photoUrl;}
   const encoded=(window.UpravleniePoezdomManualChunks||[]).join('');
   if(!encoded)throw new Error('Не найдены файлы методического пособия.');
   const manual=await decodeDriveAsset(encoded);
