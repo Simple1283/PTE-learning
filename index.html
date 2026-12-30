@@ -471,11 +471,46 @@ body[data-theme="light"] .pneu-term b{color:#6545a8}
 body[data-theme="light"] .pneu-term span{color:#4d5e71}
 @media(max-width:850px){.pneu-term-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.pneu-glossary{padding:12px}.pneu-glossary-head{flex-direction:column}.pneu-term-grid{grid-template-columns:1fr}}
+
+/* Управление поездом */
+.drive-lead{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.drive-lead h2{margin:0}
+.drive-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.drive-section{margin:22px 0 28px}
+.drive-section-head{margin-bottom:12px}
+.drive-section-head h3{margin:0 0 4px;font-size:21px}
+.drive-section-head p{margin:0;color:var(--muted)}
+.drive-duty-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.drive-duty{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:var(--shadow)}
+.drive-duty-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.drive-duty-num{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:9px;background:var(--teal-soft);color:var(--teal);font-weight:900}
+.drive-duty h4{margin:3px 0 0;font-size:15px;line-height:1.35}
+.drive-duty p{margin:7px 0 0;color:var(--muted)}
+.drive-duty ul{padding-left:19px;margin:8px 0}
+.drive-anchor{margin-top:11px;padding:9px 11px;border-left:3px solid var(--teal);background:rgba(127,145,160,.09);border-radius:7px;font-size:13px}
+.drive-attention{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.drive-attention div{padding:10px 12px;border:1px solid var(--line);background:var(--white);border-radius:10px}
+.drive-table-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--line);border-radius:12px}
+.drive-table{width:100%;border-collapse:collapse;min-width:420px}
+.drive-table th,.drive-table td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:left}
+.drive-table th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.drive-table tr:last-child td{border-bottom:0}
+.drive-quiz details,.drive-source-topic{background:var(--white);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:8px 0}
+.drive-quiz summary,.drive-source-topic summary{cursor:pointer;font-weight:750}
+.drive-answer{margin:10px 0 0;padding:10px 12px;background:rgba(127,145,160,.09);border-radius:8px}
+.drive-manual-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 2px;color:var(--ink);font:inherit;line-height:1.6}
+.drive-note{color:var(--muted);font-size:13px}
+.drive-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.drive-photo-card{padding:15px;border:1px solid var(--line);background:var(--white);border-radius:12px}
+.drive-photo-card svg{display:block;width:100%;height:auto;max-height:150px}
+.drive-photo-card h4{margin:9px 0 4px}
+.drive-photo-card p{margin:0;color:var(--muted);font-size:13px}
+@media(max-width:700px){.drive-duty-grid,.drive-attention,.drive-photo-grid{grid-template-columns:1fr}.drive-actions{width:100%}.drive-actions .btn{flex:1 1 auto}}
 </style>
 </head>
 <body data-theme="dark">
 <header class="top"><div class="wrap top-inner"><div><div class="eyebrow">Учебный тренажёр · только выбранные пункты ПТЭ</div><h1>Правила технической эксплуатации метрополитена</h1><p>Учебный материал, шпаргалки и экзаменационный тренажёр. После каждого ответа — пункт ПТЭ и подробный разбор.</p></div><div class="summary"><div><b id="pointCount">54</b><span>тем ПТЭ</span></div><div><b id="ebTopicCount">67</b><span>тем ЭБ</span></div><div><b id="questionCount">—</b><span>вопросов</span></div><button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить на светлую тему" title="Переключить тему"><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Светлая тема</span></button></div></div></header>
-<nav class="tabs"><div class="wrap tabs-inner"><button class="tab active" data-view="theory">Учебный материал ПТЭ</button><button class="tab" data-view="eb">Электробезопасность</button><button class="tab" data-view="pneumatics">Пневматика</button><button class="tab" data-view="cheats">Шпаргалки</button><button class="tab" data-view="exam">Экзамен</button></div></nav>
+<nav class="tabs"><div class="wrap tabs-inner"><button class="tab active" data-view="theory">Учебный материал ПТЭ</button><button class="tab" data-view="eb">Электробезопасность</button><button class="tab" data-view="pneumatics">Пневматика</button><button class="tab" data-view="drive">Управление поездом</button><button class="tab" data-view="cheats">Шпаргалки</button><button class="tab" data-view="exam">Экзамен</button></div></nav>
 <main class="wrap">
 <section class="view active" id="theory">
 <div class="lead"><h2>Содержание курса</h2><p>Изучай правило, повторяй краткие схемы и проверяй себя на экзамене. Новые материалы помечены ярлыком «НОВОЕ». Пункты 3.25, 3.28 и 6.22–6.25, а также пять терминов ниже относятся к ПТЭ метрополитенов РФ 2003 года. Дополнительные ограничения скорости приведены отдельно по распорядительным документам 2020–2024 годов.</p><div class="def"><strong>Определение сигнала.</strong> Сигнал — условный видимый или звуковой знак, при помощи которого подаётся определённый приказ.</div></div>
@@ -506,6 +541,20 @@ body[data-theme="light"] .pneu-term span{color:#4d5e71}
 <div id="pneuTheoryContent" class="pneu-topic-list"></div>
 <section class="pneu-ticket-section"><div class="pneu-toolbar"><div><h3>37 контрольных вопросов с развёрнутыми ответами</h3><p>Вопросы дисциплины № 8. Добавлены ситуационные условия, близкие варианты и пояснения, почему остальные ответы не подходят.</p></div><input id="pneuTicketSearch" type="search" placeholder="Поиск по вопросам 1–37…" aria-label="Поиск по вопросам пневматики"></div><div id="pneuTicketContent" class="pneu-ticket-list"></div></section>
 </section>
+
+<section class="view" id="drive">
+ <div class="lead drive-lead">
+  <div class="eyebrow">Серия 81-765 / 766 / 767</div>
+  <h2>Управление поездом</h2>
+  <p>Пункт 18.39 для заучивания и методическое пособие для помощника машиниста электропоезда. Материал пособия сгруппирован по темам и сопровождается иллюстрациями.</p>
+  <div class="drive-actions">
+   <button class="btn" type="button" onclick="document.getElementById('drive-1839').scrollIntoView({behavior:'smooth'})">Выучить п. 18.39</button>
+   <button class="btn secondary" type="button" onclick="document.getElementById('drive-manual').scrollIntoView({behavior:'smooth'})">Открыть методичку</button>
+   <button class="btn secondary" type="button" onclick="document.getElementById('drive-check').scrollIntoView({behavior:'smooth'})">Мини-проверка</button>
+  </div>
+ </div>
+ <div id="driveContent"></div>
+</section>
 <section class="view" id="cheats">
 <div class="lead cheat-intro"><div><h2>Шпаргалки и полный справочник</h2><p>Краткие формулы ПТЭ, полный справочник электробезопасности и развёрнутые ответы на все вопросы 30 экзаменационных билетов.</p></div><button class="btn secondary" onclick="window.print()">Распечатать</button></div>
 <div class="cheat-section-title"><div><h3>ПТЭ · краткие шпаргалки</h3><p>Формулы, числовые значения и сочетания сигналов по выбранным пунктам.</p></div></div>
@@ -524,6 +573,10 @@ body[data-theme="light"] .pneu-term span{color:#4d5e71}
 </section>
 </main>
 
+<script src="upravlenie-poezdom-manual-1.js"></script>
+<script src="upravlenie-poezdom-manual-2.js"></script>
+<script src="upravlenie-poezdom-manual-3.js"></script>
+<script src="upravlenie-poezdom-manual-4.js"></script>
 <script>
 const modules=[
 {title:'Общие положения',sub:'Назначение правил и полномочия работников',items:[
@@ -2264,9 +2317,93 @@ document.getElementById('pointCount').textContent=modules.reduce((n,m)=>n+m.item
 document.getElementById('questionCount').textContent=allExamData.length;document.getElementById('ebTopicCount').textContent=ebModules.reduce((n,m)=>n+m.items.length,0);
 
 function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+async function decodeDriveAsset(encoded){
+ const binary=atob(encoded);
+ const bytes=Uint8Array.from(binary,ch=>ch.charCodeAt(0));
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+ return JSON.parse(await new Response(stream).text());
+}
+async function renderDriveCourse(){
+ const root=document.getElementById('driveContent');if(!root)return;
+ const duties=[
+  {title:'Обеспечить безопасное движение',body:'Точно соблюдать расписание следования поезда. Для хозяйственных поездов — точно соблюдать план работ.',anchor:'Пассажирский = расписание · Хозяйственный = план работ'},
+  {title:'Следить за путём и обстановкой',body:'Контролировать свободность пути; сигналы, сигнальные указатели и знаки; правильное положение стрелок по маршруту; движение поездов и составов на смежных путях. При угрозе безопасности движения или жизни людей принимать меры к остановке.',anchor:'Свободность · Сигналы · Стрелки · Смежные пути → при угрозе стоп'},
+  {title:'Повторять вслух и выполнять сигналы',body:'Повторять показания светофоров, указанных в приказе начальника метрополитена; положение стрелок по маршруту; сигналы, требующие остановки или уменьшения скорости. Это обязательно и при управлении без помощника машиниста. Требования выполнять электрическим или служебным пневматическим торможением. При внезапной подаче сигнала остановки или возникновении препятствия — экстренное торможение.',anchor:'Вслух повторяем → выполняем. Обычный стоп = служебное/электрическое. Внезапный стоп/препятствие = экстренное'},
+  {title:'Содержать тормоза готовыми',body:'Содержать тормозные устройства готовыми к действию. Не допускать падения или повышения давления в напорной и тормозной магистралях против установленных норм.',anchor:'Тормоза готовы · Давление в норме'},
+  {title:'Проявлять особое внимание и бдительность',body:'Быть особенно внимательными при перечисленных в пункте условиях; быть готовыми немедленно остановить поезд, если встретится препятствие для дальнейшего следования.',anchor:'Запрещающий · Плохая видимость · Затопление · Предупреждения · Неправильное · Педаль · Препятствие'},
+  {title:'Осуществлять взаимный контроль',body:'Машинист и помощник машиниста взаимно контролируют действия друг друга по выполнению должностных обязанностей.',anchor:'Машинист ↔ Помощник = взаимный контроль'},
+  {title:'Следить за составом и устройствами управления',body:'Контролировать состояние подвижного состава; показания приборов, контролирующих его бесперебойную работу; работу устройств автоматического управления движением поездов.',anchor:'Состав · Приборы · Автоуправление'},
+  {title:'Подавать оповестительный сигнал',body:'Подавать оповестительный сигнал о приближении поезда при входе и следовании по главному пути станции, если люди находятся у края платформы за линией ограничения.',anchor:'Люди у края платформы за линией ограничения → один длинный гудок'}
+ ];
+ const attention=[
+  'Запрещающее сигнальное показание АЛС и светофоров',
+  'Снижение видимости светофоров и пути: сильный туман, ливень, метель или задымление',
+  'Затопление участков пути',
+  'Наличие письменных или устных предупреждений',
+  'Движение в неправильном направлении',
+  'Движение при нажатой педали (кнопке) бдительности',
+  'Препятствие на пути — готовность немедленно остановить поезд'
+ ];
+ const quiz=[
+  ['Что соблюдает машинист пассажирского поезда, а что — хозяйственного?','Пассажирский поезд — расписание; хозяйственный поезд — план работ.'],
+  ['За чем должен следить машинист в пути?','За свободностью пути, сигналами и знаками, положением стрелок по маршруту и движением поездов/составов на смежных путях.'],
+  ['Что требуется повторять вслух?','Показания светофоров, указанных в приказе начальника метрополитена; положение стрелок по маршруту; сигналы остановки или уменьшения скорости. Даже при управлении без помощника.'],
+  ['Когда применяется экстренное торможение?','При внезапной подаче сигнала остановки или возникновении препятствия для движения.'],
+  ['Что нельзя допускать в напорной и тормозной магистралях?','Падения или повышения давления против установленных норм.'],
+  ['Назови три ситуации особой бдительности.','Любые три из семи: запрещающее показание АЛС/светофора; туман, ливень, метель или задымление; затопление; предупреждение; неправильное направление; нажатая педаль бдительности; препятствие.'],
+  ['Кто осуществляет взаимный контроль?','Машинист и помощник машиниста.'],
+  ['За чем ещё нужно следить? Назови три пункта.','За состоянием подвижного состава, показаниями контролирующих приборов и работой устройств автоматического управления движением поездов.'],
+  ['Когда подаётся оповестительный сигнал на станции?','При входе и следовании по главному пути станции, если люди находятся у края платформы за линией ограничения.']
+ ];
+ let html=`
+ <section class="drive-section" id="drive-1839">
+  <div class="drive-section-head"><h3>П. 18.39 — обязанности машиниста и помощника машиниста при ведении поезда (состава)</h3><p>Выучи восемь обязанностей в правильной последовательности. Сначала прочитай формулировку, затем попробуй восстановить её по якорю.</p></div>
+  <div class="drive-duty-grid">${duties.map((d,i)=>`<article class="drive-duty"><div class="drive-duty-head"><span class="drive-duty-num">${i+1}</span><h4>${esc(d.title)}</h4></div><p>${esc(d.body)}</p><div class="drive-anchor"><b>Якорь:</b> ${esc(d.anchor)}</div></article>`).join('')}</div>
+ </section>
+ <section class="drive-section">
+  <div class="drive-section-head"><h3>7 ситуаций особой бдительности</h3><p>Запомни не только название, но и условие, которое должно заставить усилить наблюдение.</p></div>
+  <div class="drive-attention">${attention.map((x,i)=>`<div><b>${i+1}.</b> ${esc(x)}</div>`).join('')}</div>
+ </section>
+ <section class="drive-section">
+  <div class="drive-section-head"><h3>Какое торможение применять</h3><p>Различай обычное выполнение требования сигнала и внезапную опасность.</p></div>
+  <div class="drive-table-wrap"><table class="drive-table"><thead><tr><th>Ситуация</th><th>Торможение</th></tr></thead><tbody><tr><td>Обычная остановка / выполнение требования сигнала</td><td>Электрическое или служебное пневматическое</td></tr><tr><td>Внезапная подача сигнала остановки</td><td><b>Экстренное</b></td></tr><tr><td>Препятствие для движения</td><td><b>Экстренное</b></td></tr></tbody></table></div>
+ </section>
+ <section class="drive-section">
+  <div class="drive-section-head"><h3>Краткая схема восьми обязанностей</h3><p>Проверь, можешь ли назвать все пункты без подсказки.</p></div>
+  <div class="drive-table-wrap"><table class="drive-table"><thead><tr><th>№</th><th>Что запомнить</th></tr></thead><tbody>${duties.map((d,i)=>`<tr><td><b>${i+1}</b></td><td>${esc(d.anchor)}</td></tr>`).join('')}</tbody></table></div>
+ </section>
+ <section class="drive-section drive-quiz" id="drive-check">
+  <div class="drive-section-head"><h3>Мини-проверка — закрой ответ и произнеси вслух</h3><p>Сначала ответь самостоятельно. Затем раскрой карточку и сравни ответ с эталоном.</p></div>
+  ${quiz.map((q,i)=>`<details><summary>${i+1}. ${esc(q[0])}</summary><div class="drive-answer"><b>Ответ:</b> ${esc(q[1])}</div></details>`).join('')}
+ </section>
+ <section class="drive-section">
+  <div class="drive-section-head"><h3>Иллюстративные схемы для повторения</h3><p>Условные учебные схемы, не заменяющие фотографии и рисунки из исходного пособия.</p></div>
+  <div class="drive-photo-grid">
+   <article class="drive-photo-card"><svg viewBox="0 0 340 120" role="img" aria-label="Последовательность контроля маршрута"><path d="M25 72 H315" stroke="currentColor" stroke-width="4" fill="none"/><g fill="var(--teal)"><circle cx="45" cy="72" r="13"/><circle cx="125" cy="72" r="13"/><circle cx="205" cy="72" r="13"/><circle cx="295" cy="72" r="13"/></g><g fill="white" font-size="12" font-weight="bold" text-anchor="middle"><text x="45" y="76">1</text><text x="125" y="76">2</text><text x="205" y="76">3</text><text x="295" y="76">4</text></g><g fill="currentColor" font-size="12" text-anchor="middle"><text x="45" y="30">Путь</text><text x="125" y="30">Сигналы</text><text x="205" y="30">Стрелки</text><text x="295" y="30">Смежные</text></g></svg><h4>Контроль перед движением</h4><p>Свободность пути, сигналы, стрелки и движение на смежных путях.</p></article>
+   <article class="drive-photo-card"><svg viewBox="0 0 340 120" role="img" aria-label="Выбор вида торможения"><rect x="14" y="28" width="145" height="62" rx="10" fill="var(--teal-soft)" stroke="var(--teal)"/><rect x="181" y="28" width="145" height="62" rx="10" fill="#b9303e" fill-opacity=".12" stroke="#b9303e"/><g fill="currentColor" font-size="13" text-anchor="middle"><text x="86" y="52">Обычная</text><text x="86" y="70">остановка</text><text x="253" y="52">Внезапный стоп</text><text x="253" y="70">/ препятствие</text></g><path d="M86 91 V108 M253 91 V108" stroke="currentColor" stroke-width="2"/></svg><h4>Торможение</h4><p>Обычное требование — электрическое или служебное пневматическое; внезапный сигнал или препятствие — экстренное.</p></article>
+  </div>
+ </section>
+ <section class="drive-section" id="drive-manual">
+  <div class="drive-section-head"><h3>Методическое пособие «Управление поездом»</h3><p>Январь 2026 г. · программа «помощник машиниста электропоезда» · вагоны 81-765/766/767. Ниже — текст пособия, сохранённый по его темам.</p></div>
+  <div id="driveManualTopics"><p class="drive-note">Загружаю 14 тематических блоков пособия…</p></div>
+ </section>`;
+ root.innerHTML=html;
+ try{
+  const encoded=(window.UpravleniePoezdomManualChunks||[]).join('');
+  if(!encoded)throw new Error('Не найдены файлы методического пособия.');
+  const manual=await decodeDriveAsset(encoded);
+  const host=document.getElementById('driveManualTopics');
+  host.innerHTML=manual.map((part,i)=>`<details class="drive-source-topic"><summary>${i+1}. ${esc(part.title)}</summary><pre class="drive-manual-text">${esc(part.text)}</pre></details>`).join('');
+ }catch(e){
+  document.getElementById('driveManualTopics').innerHTML='<p class="drive-note">Не удалось автоматически открыть текст пособия. Обнови страницу или проверь подключение файлов данных.</p>';
+  console.error('Управление поездом: загрузка пособия',e);
+ }
+}
+
 function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
-renderTheory();renderCheats();renderEB();renderEBCheats();renderEBTickets();renderPneumatics();renderPneuTickets();renderPneuCheats();
+renderTheory();renderCheats();renderEB();renderEBCheats();renderEBTickets();renderPneumatics();renderPneuTickets();renderPneuCheats();renderDriveCourse();
 const ebTicketSearch=document.getElementById('ebTicketSearch');if(ebTicketSearch)ebTicketSearch.addEventListener('input',()=>renderEBTickets(ebTicketSearch.value));
 const ebCheatTheorySearch=document.getElementById('ebCheatTheorySearch');if(ebCheatTheorySearch)ebCheatTheorySearch.addEventListener('input',()=>renderEBCheats(ebCheatTheorySearch.value));
 const pneuSearch=document.getElementById('pneuSearch');if(pneuSearch)pneuSearch.addEventListener('input',()=>renderPneumatics(pneuSearch.value));
